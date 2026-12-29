@@ -83,7 +83,7 @@ is no longer flagged by this rule however many flat arms it has.
 
 A nested named or anonymous callable is scored separately, as its own violation, and is never
 folded into the enclosing callable's count. This includes Python lambdas, F# function expressions,
-TypeScript arrows and function expressions, Kotlin and C++ lambdas, C# lambdas and anonymous methods, and Rust closures.
+TypeScript arrows and function expressions, Kotlin and C++ lambdas, C# lambdas and anonymous methods, Rust closures, and Ruby `->` lambdas. A Ruby block is part of what surrounds it.
 
 Two functions with the same number of `if`s score the same whether those `if`s are sequential or nested five deep. This metric measures *independent control-flow paths*, rather than every possible execution.
 [Cognitive complexity](cognitive-complexity.md) estimates reading effort through breaks in

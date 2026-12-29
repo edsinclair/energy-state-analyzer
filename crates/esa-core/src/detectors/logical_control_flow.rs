@@ -4,10 +4,10 @@
 //! so the operator is there only to run its right side conditionally, which an `if` says openly.
 
 use crate::analyze::Document;
-use crate::languages::BooleanOperator;
-use crate::traversal::{Step, walk};
+use crate::languages::{BooleanOperator, LanguageAdapter};
+use crate::traversal::{Step, code_children, has_kind, is_one_of, walk};
 use crate::violation::{Rule, Severity, Violation};
-use esa_grammars::NodeKind;
+use esa_grammars::Node;
 
 /// How the message spells each operator, whatever the language's own spelling.
 fn spelling(operator: BooleanOperator) -> &'static str {
@@ -22,17 +22,32 @@ fn spelling(operator: BooleanOperator) -> &'static str {
 ///
 /// invariant: conditions and value-producing expressions are never reported — only an operation
 /// that is itself the whole statement.
+/// The clauses a body carries after its statements, which leave the last of them its value.
+const TRAILING_CLAUSES: [&str; 3] = ["rescue", "else", "ensure"];
+
+/// Whether a node is a statement whose value nothing reads.
+fn drops_value(language: &LanguageAdapter, parent: Node, node: Node) -> bool {
+    if has_kind(parent, language.kinds.expression_statement) {
+        return true;
+    }
+    is_one_of(parent, language.statement_bodies)
+        && code_children(parent)
+            .into_iter()
+            .rfind(|part| !is_one_of(*part, &TRAILING_CLAUSES))
+            .is_some_and(|last| last != node)
+}
+
 pub fn logical_control_flow(document: &Document) -> Vec<Violation> {
     let language = document.language;
     let mut findings = Vec::new();
     let mut steps = walk(document.parsed.tree().root_node());
     while let Some(step) = steps.next() {
         let Step::Enter(node) = step else { continue };
-        let is_statement = steps
+        let dropped = steps
             .ancestors()
             .last()
-            .is_some_and(|parent| Some(parent.kind_name()) == language.kinds.expression_statement);
-        if !is_statement {
+            .is_some_and(|parent| drops_value(language, *parent, node));
+        if !dropped || (language.is_guard_exit)(node, document.parsed) {
             continue;
         }
         if let Some(operator) = (language.boolean_operator)(node, document.parsed) {

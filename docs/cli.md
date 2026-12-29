@@ -3,7 +3,7 @@
 The same detectors also run headlessly, without VS Code, useful for CI or for an AI coding agent that wants to fix findings in code it just generated and verify the result. Published to npm, so no clone or install step is required:
 
 ```bash
-npx energy-state-analyzer path/to/file.py   # or .fs / .fsx / .ts / .tsx / .kt / .cpp / .cs / .erl / .rs
+npx energy-state-analyzer path/to/file.py   # or .fs / .fsx / .ts / .tsx / .kt / .cpp / .cs / .erl / .rb / .rs
 ```
 
 Or install it as a project/global dependency and call it directly:
@@ -92,6 +92,7 @@ These flags are the CLI's counterpart to the editor's per-detector `enabled` set
 | C# | `.cs`, `.csx` |
 | Erlang | `.erl`, `.hrl` |
 | Rust | `.rs` |
+| Ruby | `.rb`, `.rake`, `.gemspec` |
 | Kotlin | `.kt`, `.kts` |
 | C++ | `.cpp`, `.cppm`, `.cc`, `.ccm`, `.cxx`, `.cxxm`, `.c++`, `.c++m`, `.hpp`, `.hh`, `.hxx`, `.h++`, `.h`, `.ii`, `.ino`, `.inl`, `.ipp`, `.ixx`, `.mpp`, `.mxx`, `.tpp`, `.txx`, `.hpp.in`, `.h.in` |
 

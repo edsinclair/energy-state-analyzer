@@ -1,0 +1,22 @@
+{
+  "filePath": "ruby/logical_control_flow.rb",
+  "score": 1,
+  "counts": {
+    "low": 1,
+    "medium": 0,
+    "high": 0
+  },
+  "byType": {
+    "logical-control-flow": 1
+  },
+  "violations": [
+    {
+      "line": 2,
+      "column": 2,
+      "type": "logical-control-flow",
+      "severity": "low",
+      "message": "If-statement disguised as '&&'. Consider an explicit if-statement instead.",
+      "hotspots": []
+    }
+  ]
+}

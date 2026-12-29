@@ -54,9 +54,10 @@ struct Scope {
 pub(crate) fn is_import_node(document: &Document, node: Node) -> bool {
     let kinds = &document.language.kinds;
     let kind = node.kind_name();
-    kinds.import_statement == Some(kind)
+    (kinds.import_statement == Some(kind)
         || kinds.import_from_statement == Some(kind)
-        || kinds.additional_import_kinds.contains(&kind)
+        || kinds.additional_import_kinds.contains(&kind))
+        && (document.language.is_import)(node, document.parsed)
 }
 
 /// The imports of an import statement that is not a re-export. An import whose source the adapter

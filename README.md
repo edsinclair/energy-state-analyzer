@@ -15,7 +15,7 @@ The fixes the analyzer asks for tend to make code easier to test. Splitting a ma
 
 The same detectors also run in your editor and in CI, with the same configuration, so humans and agents work to one standard.
 
-Supports **Python, F#, TypeScript (including TSX), JavaScript (including JSX), Kotlin, C++, C#, Erlang, and Rust**. It bundles its own parsers, so no compiler or external tooling is needed, and analysis runs locally. Your source code is not uploaded anywhere.
+Supports **Python, F#, TypeScript (including TSX), JavaScript (including JSX), Kotlin, C++, C#, Erlang, Ruby, and Rust**. It bundles its own parsers, so no compiler or external tooling is needed, and analysis runs locally. Your source code is not uploaded anywhere.
 
 ![Energy State Analyzer screenshot](https://raw.githubusercontent.com/cardamomcode/energy-state-analyzer/99f806f/images/energy-state-analyzer.png)
 
@@ -31,7 +31,7 @@ write or edit code  →  analyze  →  triage findings  →  fix valid findings 
 4. The exit code gates the loop. A scan exits `1` when it finds a medium- or high-severity finding, and `--fail-on` moves that line.
 
 ```bash
-npx energy-state-analyzer path/to/file.py --report json   # or .fs / .fsx / .js / .jsx / .ts / .tsx / .kt / .cpp / .cs / .erl / .rs
+npx energy-state-analyzer path/to/file.py --report json   # or .fs / .fsx / .js / .jsx / .ts / .tsx / .kt / .cpp / .cs / .erl / .rb / .rs
 ```
 
 Findings are advice to review, not a score to game. A finding can be a false positive, and a lower number can still hide a worse design. The agent skill below teaches this distinction explicitly. See [docs/agent-integration.md](docs/agent-integration.md) for output formats, exit codes, and example workflows.
@@ -236,7 +236,7 @@ Every detector has an `enabled` toggle that defaults to `true`, except `impedanc
 | `energyStateAnalyzer.scope.maxFilesPerPackage` | `500` |
 | `energyStateAnalyzer.hotspots.refreshOnSave` | `true` (update Hotspots, High Energy Files and Duplicates a few seconds after files change) |
 
-The `<detector>` segment is one of: `nesting`, `cyclomaticComplexity`, `cognitiveComplexity`, `coherence`, `matchOpportunity`, `parameterCount`, `primitiveObsession`, `parseDontValidate`, `opaqueBoolean`, `logicalControlFlow`, `inversion`, `oversizedBlock`, `impedanceMismatch`, `magicNumber`, `magicString`.
+The `<detector>` segment is one of: `nesting`, `cyclomaticComplexity`, `cognitiveComplexity`, `coherence`, `matchOpportunity`, `parameterCount`, `primitiveObsession`, `parseDontValidate`, `opaqueBoolean`, `logicalControlFlow`, `inversion`, `oversizedBlock`, `impedanceMismatch`, `nestedConditional`, `typeDispatch`, `magicNumber`, `magicString`.
 
 ### Excluding files
 
@@ -260,6 +260,7 @@ Analysis is syntax-based. It does not compile, resolve imports, or perform type 
 - **All languages.** Cyclomatic complexity, cognitive complexity, and parameter count cover anonymous callables. File-coherence analysis still counts only named definitions and methods.
 - **TypeScript.** TSX uses a dedicated JSX-aware grammar and the same detectors as TypeScript. JSX markup itself does not count as control-flow nesting.
 - **JavaScript.** `.js`, `.jsx`, `.mjs`, and `.cjs` files are parsed with the TSX grammar, so `a < b > (c)` is read as a generic call. Rules that read type annotations report nothing. CommonJS `require` is a call, not an import, so it adds nothing to file coherence.
+- **Ruby.** `.rb`, `.rake`, and `.gemspec` files are analyzed; `Rakefile` and `Gemfile` have no suffix and are not. Ruby states no types, so the rules that need a type annotation, including god class and parse-don't-validate, report nothing. Constants that Rails autoloads are not seen as imports. The grammar does not read an endless method whose body calls without parentheses (`def a = raise "x"`), and reports a syntax error.
 - **C++.** The analyzer does not preprocess macros, resolve includes, or instantiate templates, so macro-generated callable syntax is invisible. The CLI recognizes the full VS Code C++ suffix set, including compound suffixes such as `.hpp.in`; see [supported file suffixes](docs/cli.md#supported-file-suffixes).
 - **Erlang.** Each named function clause is analyzed independently, so complexity and parameter count are reported per clause. Type-based parameter checks are not implemented. Parse-don't-validate recognizes local `case`/`if` validators with an explicit rejecting clause, but not validation spread across function clauses. The oversized-block rule skips `try ... of` because its success clauses continue the protected work.
 - **Rust.** The analyzer recognizes functions, closures, typed parameters, `use` imports, and branch expressions including `match`. Macro-expanded code and type resolution are outside the parser. `Result` and `Option` validation and error propagation do not yet participate in the parse-don't-validate rule.

@@ -89,6 +89,7 @@ const EQUALITY_OPERATORS: ComparisonOperators = ComparisonOperators {
 const TYPESCRIPT: LanguageAdapter = LanguageAdapter {
     grammar: Grammar::TypeScript,
     import_info,
+    is_import: |_, _| true,
     is_re_export,
     is_type_only_import,
     is_standard_library_import: is_node,
@@ -140,7 +141,9 @@ const TYPESCRIPT: LanguageAdapter = LanguageAdapter {
         export_statement: Some(EXPORT_STATEMENT),
         string_literals: &[STRING, TEMPLATE_STRING],
         block: Some("statement_block"),
+        branch_blocks: &[],
         if_statement: Some(IF_STATEMENT),
+        unless_statement: None,
         else_clause: Some("else_clause"),
         import_statement: Some(IMPORT_STATEMENT),
         // `import_statement` covers every import form.
@@ -154,9 +157,11 @@ const TYPESCRIPT: LanguageAdapter = LanguageAdapter {
     // An enum member names its value. `const` only scopes a binding to its block; it does not
     // mark a compile-time constant.
     is_explicit_constant: |node, _| node.kind_name() == "enum_assignment",
+    statement_bodies: &[],
     is_default_parameter_value,
     // invariant: a multi-way branch is a level, as it is in every other language: what is in
     // one of its cases is indented under it.
+    flat_nesting_kinds: |_| &[],
     nesting_control_kinds: &[
         IF_STATEMENT,
         FOR_STATEMENT,
@@ -179,6 +184,7 @@ const TYPESCRIPT: LanguageAdapter = LanguageAdapter {
     callable_views,
     is_function_definition,
     boolean_operator,
+    is_guard_exit: |_, _| false,
     // A `try` statement has no `else` in this language.
     is_try_else_clause: |_| false,
     dispatch: arms::dispatch,

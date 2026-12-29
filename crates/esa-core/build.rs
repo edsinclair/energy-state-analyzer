@@ -3,13 +3,14 @@
 //! A unit test that parses source in several languages carries `#[cfg(all_languages)]`, so that
 //! `cargo test --no-default-features --features <language>` runs the tests that language can run.
 
-const LANGUAGES: [&str; 8] = [
+const LANGUAGES: [&str; 9] = [
     "CPP",
     "CSHARP",
     "ERLANG",
     "FSHARP",
     "KOTLIN",
     "PYTHON",
+    "RUBY",
     "RUST",
     "TYPESCRIPT",
 ];

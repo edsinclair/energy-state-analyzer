@@ -1,0 +1,38 @@
+{
+  "filePath": "ruby/magic_string.rb",
+  "score": 3,
+  "counts": {
+    "low": 3,
+    "medium": 0,
+    "high": 0
+  },
+  "byType": {
+    "magic": 3
+  },
+  "violations": [
+    {
+      "line": 8,
+      "column": 23,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic string: \"paid\" is compared/keyed against directly 2 time(s). Consider extracting to a frozen UPPER_CASE constant, or using a frozen constant set of symbols where the strings form a fixed set.",
+      "hotspots": []
+    },
+    {
+      "line": 14,
+      "column": 6,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic string: \"kind\" is compared/keyed against directly 2 time(s). Consider extracting to a frozen UPPER_CASE constant, or using a frozen constant set of symbols where the strings form a fixed set.",
+      "hotspots": []
+    },
+    {
+      "line": 20,
+      "column": 7,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic string: \"void\" is compared/keyed against directly 2 time(s). Consider extracting to a frozen UPPER_CASE constant, or using a frozen constant set of symbols where the strings form a fixed set.",
+      "hotspots": []
+    }
+  ]
+}

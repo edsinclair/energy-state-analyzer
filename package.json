@@ -1,7 +1,7 @@
 {
   "name": "energy-state-analyzer",
   "displayName": "Energy State Analyzer",
-  "description": "Visualize code energy states in real-time (Python, F#, TypeScript, JavaScript, Kotlin, C++, C#, Erlang, Rust)",
+  "description": "Visualize code energy states in real-time (Python, F#, TypeScript, JavaScript, Kotlin, C++, C#, Erlang, Rust, Ruby)",
   "version": "2.7.0",
   "publisher": "cardamom-code",
   "license": "MIT",
@@ -27,6 +27,7 @@
     "csharp",
     "erlang",
     "rust",
+    "ruby",
     "code quality",
     "cyclomatic complexity",
     "cognitive complexity",
@@ -45,7 +46,8 @@
     "onLanguage:cpp",
     "onLanguage:csharp",
     "onLanguage:erlang",
-    "onLanguage:rust"
+    "onLanguage:rust",
+    "onLanguage:ruby"
   ],
   "main": "./dist/extension.js",
   "bin": {
@@ -65,6 +67,14 @@
         "id": "rust",
         "extensions": [
           ".rs"
+        ]
+      },
+      {
+        "id": "ruby",
+        "extensions": [
+          ".rb",
+          ".rake",
+          ".gemspec"
         ]
       }
     ],

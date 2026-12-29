@@ -1,0 +1,39 @@
+{
+  "filePath": "ruby/opaque_boolean.rb",
+  "score": 9,
+  "counts": {
+    "low": 1,
+    "medium": 2,
+    "high": 0
+  },
+  "byType": {
+    "opaque-boolean": 1,
+    "parameters": 2
+  },
+  "violations": [
+    {
+      "line": 2,
+      "column": 15,
+      "type": "opaque-boolean",
+      "severity": "low",
+      "message": "Opaque boolean literal: a bare 'true' passed positionally among other arguments tells the reader nothing without checking the callee's signature. Name it at the call site with a keyword argument — or better, split into two clearly named functions (e.g. enableX()/disableX()) or use an enum.",
+      "hotspots": []
+    },
+    {
+      "line": 1,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 6,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    }
+  ]
+}

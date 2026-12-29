@@ -18,7 +18,7 @@ _Scores use the familiar [CVSS 0–10 severity bands](https://www.first.org/cvss
 
 _Cyclomatic complexity describes independent control-flow paths; cognitive complexity estimates reading effort. The report applies the same numeric curve to both as a prioritization heuristic, not evidence that they measure equivalent effort. A file with no complexity violations instead gets a fixed score from its worst other finding (Low 2.0 / Medium 5.0 / High 7.5)._
 
-**300 files scanned** — 68 with no findings, 232 flagged
+**318 files scanned** — 72 with no findings, 246 flagged
 
 ## python/anonymous_callable_analysis.py — Critical (score 10.0)
 
@@ -118,6 +118,10 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 ## python/parameter_count.py — High (score 7.5)
 
 - **Parameter count**: 2 findings (1 high, 1 medium) — a function with enough parameters that call sites are easy to get wrong.
+
+## ruby/oversized_block.rb — High (score 7.5)
+
+- **Oversized blocks**: 3 findings (3 high) — a nested block that holds too many steps of its own.
 
 ## rust/coherence/flat_module.rs — High (score 7.5)
 
@@ -276,6 +280,11 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 - **Cyclomatic complexity**: 1 function scores 12 — score 4.5 (Medium): becoming harder to understand and test; simplify branching or nesting.
 - **Nesting depth**: 2 findings (2 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
 
+## ruby/cognitive.rb — High (score 7.0)
+
+- **Cognitive complexity**: 1 function scores 21 — score 7.0 (High): complex and difficult to verify; separate responsibilities and test decisions independently.
+- **Nesting depth**: 2 findings (2 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
+
 ## rust/adapter.rs — High (score 7.0)
 
 - **Primitive obsession**: 13 findings (13 medium) — adjacent same-typed values a caller could silently swap without the compiler noticing.
@@ -347,16 +356,7 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 
 - **Primitive obsession**: 1 finding (1 medium) — adjacent same-typed values a caller could silently swap without the compiler noticing.
 
-## cpp/cognitive_rules.cpp — Medium (score 5.0)
-
-- **Primitive obsession**: 20 findings (20 medium) — adjacent same-typed values a caller could silently swap without the compiler noticing.
-- **Inversion opportunities**: 1 finding (1 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
-
-## cpp/coherence/clean.cpp — Medium (score 5.0)
-
-- **Primitive obsession**: 1 finding (1 medium) — adjacent same-typed values a caller could silently swap without the compiler noticing.
-
-_Showing the 50 highest-scoring of 232 flagged files; the evaluation below counts all of them. Use `--top N` for another number of files or `--full` for every file._
+_Showing the 50 highest-scoring of 246 flagged files; the evaluation below counts all of them. Use `--top N` for another number of files or `--full` for every file._
 
 ## Total evaluation
 
@@ -366,10 +366,10 @@ This is the _maximum_ file score, not an average across files — see the note a
 
 | Risk | Files |
 | --- | --- |
-| None | 68 |
-| Low | 64 |
-| Medium | 128 |
-| High | 39 |
+| None | 72 |
+| Low | 72 |
+| Medium | 132 |
+| High | 41 |
 | Critical | 1 |
 
-**3411 total findings** (140 high, 892 medium, 2379 low) — breadth of issues across the scan, independent of peak severity.
+**3455 total findings** (143 high, 903 medium, 2409 low) — breadth of issues across the scan, independent of peak severity.

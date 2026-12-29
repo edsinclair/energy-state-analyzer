@@ -11,7 +11,7 @@ use super::callables::{Measure, MeasuredRule, callables, finding_above, has_call
 use crate::analyze::Document;
 use crate::languages::dispatch_syntax::{Arm, Dispatch};
 use crate::languages::{CallableView, CognitiveStructure};
-use crate::traversal::{Step, named_children, walk};
+use crate::traversal::{Step, is_one_of, named_children, walk};
 use crate::violation::{Hotspot, Rule, Violation};
 
 /// The complexity of a callable without any decision: one path from entry to exit.
@@ -33,7 +33,7 @@ const MOST_FLAT_STEPS: usize = 1;
 /// invariant: the complexity and the hotspots use this one predicate, so they agree on what counts.
 fn is_decision(document: &Document, node: Node) -> bool {
     let language = document.language;
-    language.decision_kinds.contains(&node.kind_name())
+    is_one_of(node, language.decision_kinds)
         || (language.boolean_operator)(node, document.parsed).is_some()
         || (language.is_try_else_clause)(node)
 }

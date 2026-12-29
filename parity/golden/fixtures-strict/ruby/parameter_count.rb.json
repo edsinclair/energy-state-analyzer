@@ -1,0 +1,30 @@
+{
+  "filePath": "ruby/parameter_count.rb",
+  "score": 18,
+  "counts": {
+    "low": 0,
+    "medium": 0,
+    "high": 2
+  },
+  "byType": {
+    "parameters": 2
+  },
+  "violations": [
+    {
+      "line": 1,
+      "column": 0,
+      "type": "parameters",
+      "severity": "high",
+      "message": "Parameter explosion: 5 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 4,
+      "column": 0,
+      "type": "parameters",
+      "severity": "high",
+      "message": "Parameter explosion: 6 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    }
+  ]
+}

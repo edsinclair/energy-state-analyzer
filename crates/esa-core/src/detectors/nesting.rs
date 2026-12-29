@@ -4,10 +4,11 @@
 //! threshold allows.
 
 use super::callables::{Measure, MeasuredRule, finding_above};
+use esa_grammars::Node;
+
 use crate::analyze::Document;
-use crate::traversal::{Step, walk};
+use crate::traversal::{Step, is_one_of, walk};
 use crate::violation::{Rule, Violation};
-use esa_grammars::NodeKind;
 
 /// Report every control node whose depth, the number of control nodes enclosing it, exceeds the
 /// medium threshold; severity is high when the depth also exceeds the high threshold.
@@ -26,13 +27,17 @@ pub fn nesting(document: &Document) -> Vec<Violation> {
             )
         },
     };
-    let is_control = |kind: &str| document.language.nesting_control_kinds.contains(&kind);
+    let language = document.language;
+    let flat_kinds = (language.flat_nesting_kinds)(document.file_name);
+    let is_control = |node: Node| {
+        is_one_of(node, language.nesting_control_kinds) && !is_one_of(node, flat_kinds)
+    };
     let mut depth: i64 = 0;
     let mut findings = Vec::new();
 
     for step in walk(document.parsed.tree().root_node()) {
         match step {
-            Step::Enter(node) if is_control(node.kind_name()) => {
+            Step::Enter(node) if is_control(node) => {
                 let measure = Measure {
                     value: depth,
                     hotspots: Vec::new(),
@@ -40,7 +45,7 @@ pub fn nesting(document: &Document) -> Vec<Violation> {
                 findings.extend(finding_above(document, &rule, node, measure));
                 depth += 1;
             }
-            Step::Leave(node) if is_control(node.kind_name()) => depth -= 1,
+            Step::Leave(node) if is_control(node) => depth -= 1,
             Step::Enter(_) | Step::Leave(_) => {}
         }
     }

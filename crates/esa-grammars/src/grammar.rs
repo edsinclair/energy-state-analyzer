@@ -18,6 +18,7 @@ pub enum Grammar {
     CSharp,
     Erlang,
     Rust,
+    Ruby,
 }
 
 /// File-name suffix to grammar.
@@ -26,7 +27,7 @@ pub enum Grammar {
 /// compares the two.
 /// decision: C (`.c`, `.i`), CUDA, and Objective-C++ suffixes are absent on purpose — they are not
 /// routed to the C++ grammar.
-const SUFFIXES: [(&str, Grammar); 41] = [
+const SUFFIXES: [(&str, Grammar); 44] = [
     (".py", Grammar::Python),
     (".fs", Grammar::FSharp),
     (".fsx", Grammar::FSharp),
@@ -42,6 +43,9 @@ const SUFFIXES: [(&str, Grammar); 41] = [
     (".erl", Grammar::Erlang),
     (".hrl", Grammar::Erlang),
     (".rs", Grammar::Rust),
+    (".rb", Grammar::Ruby),
+    (".rake", Grammar::Ruby),
+    (".gemspec", Grammar::Ruby),
     (".kt", Grammar::Kotlin),
     (".kts", Grammar::Kotlin),
     (".cpp", Grammar::Cpp),
@@ -72,7 +76,7 @@ const SUFFIXES: [(&str, Grammar); 41] = [
 
 impl Grammar {
     /// Every grammar, in the order the reference registry lists them.
-    pub const ALL: [Grammar; 11] = [
+    pub const ALL: [Grammar; 12] = [
         Grammar::Python,
         Grammar::FSharp,
         Grammar::JavaScript,
@@ -84,6 +88,7 @@ impl Grammar {
         Grammar::CSharp,
         Grammar::Erlang,
         Grammar::Rust,
+        Grammar::Ruby,
     ];
 
     /// The grammar for a file name or path, or `None` when its suffix is not supported.
@@ -117,6 +122,7 @@ impl Grammar {
             Grammar::CSharp => "csharp",
             Grammar::Erlang => "erlang",
             Grammar::Rust => "rust",
+            Grammar::Ruby => "ruby",
         }
     }
 
@@ -152,6 +158,8 @@ impl Grammar {
             Grammar::Erlang => Some(tree_sitter_erlang::LANGUAGE.into()),
             #[cfg(feature = "rust")]
             Grammar::Rust => Some(tree_sitter_rust::LANGUAGE.into()),
+            #[cfg(feature = "ruby")]
+            Grammar::Ruby => Some(tree_sitter_ruby::LANGUAGE.into()),
             // Reached only in a build that leaves a language out.
             #[allow(unreachable_patterns)]
             _ => None,
@@ -180,6 +188,10 @@ mod tests {
             ("Api.fsi", Some(Grammar::FSharp)),
             ("build.gradle.kts", Some(Grammar::Kotlin)),
             ("MAIN.PY", Some(Grammar::Python)),
+            ("app/models/order.rb", Some(Grammar::Ruby)),
+            ("lib/tasks/db.rake", Some(Grammar::Ruby)),
+            ("esa.gemspec", Some(Grammar::Ruby)),
+            ("Rakefile", None),
             ("config.hpp.in", Some(Grammar::Cpp)),
             ("config.h.in", Some(Grammar::Cpp)),
             ("config.py.in", None),

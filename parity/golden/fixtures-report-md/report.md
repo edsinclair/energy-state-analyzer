@@ -1,6 +1,6 @@
 # Energy State Report
 
-**300 files scanned** — 68 with no findings, 232 with findings
+**318 files scanned** — 72 with no findings, 246 with findings
 
 | File | Score | High | Medium | Low |
 | --- | --- | --- | --- | --- |
@@ -225,6 +225,24 @@
 | python/suppressions_file.py | 8 | 0 | 2 | 0 |
 | python/syntax_error.py | 9 | 0 | 2 | 1 |
 | python/syntax_error_unrecovered.py | 1 | 0 | 0 | 1 |
+| ruby/class_shapes.rb | 0 | 0 | 0 | 0 |
+| ruby/cognitive.rb | 12 | 0 | 3 | 0 |
+| ruby/cyclomatic.rb | 16 | 0 | 1 | 12 |
+| ruby/endless_method.rb | 1 | 0 | 0 | 1 |
+| ruby/impedance_mismatch.rb | 0 | 0 | 0 | 0 |
+| ruby/inversion.rb | 8 | 0 | 2 | 0 |
+| ruby/logical_control_flow.rb | 1 | 0 | 0 | 1 |
+| ruby/magic_number.rb | 1 | 0 | 0 | 1 |
+| ruby/magic_string.rb | 3 | 0 | 0 | 3 |
+| ruby/match_opportunity.rb | 3 | 0 | 0 | 3 |
+| ruby/nesting.rb | 20 | 0 | 4 | 4 |
+| ruby/opaque_boolean.rb | 1 | 0 | 0 | 1 |
+| ruby/oversized_block.rb | 27 | 3 | 0 | 0 |
+| ruby/parameter_count.rb | 4 | 0 | 1 | 0 |
+| ruby/parse_dont_validate.rb | 0 | 0 | 0 | 0 |
+| ruby/primitive_obsession.rb | 3 | 0 | 0 | 3 |
+| ruby/suppressions.rb | 0 | 0 | 0 | 0 |
+| ruby/syntax_error.rb | 1 | 0 | 0 | 1 |
 | rust/adapter.rs | 117 | 0 | 22 | 29 |
 | rust/cognitive_rules.rs | 2 | 0 | 0 | 2 |
 | rust/coherence/active/mod.rs | 4 | 0 | 1 | 0 |
@@ -305,4 +323,4 @@
 | typescript/parseDontValidate.ts | 58 | 0 | 11 | 14 |
 | typescript/primitiveObsession.ts | 19 | 0 | 4 | 3 |
 
-**Total score: 7207** (140 high, 892 medium, 2379 low)
+**Total score: 7308** (143 high, 903 medium, 2409 low)

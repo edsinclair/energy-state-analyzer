@@ -1,0 +1,39 @@
+{
+  "filePath": "ruby/magic_number.rb",
+  "score": 9,
+  "counts": {
+    "low": 1,
+    "medium": 2,
+    "high": 0
+  },
+  "byType": {
+    "magic": 1,
+    "parameters": 2
+  },
+  "violations": [
+    {
+      "line": 6,
+      "column": 2,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 2 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 13,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 14,
+      "column": 6,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 37. Consider extracting to a frozen UPPER_CASE constant.",
+      "hotspots": []
+    }
+  ]
+}

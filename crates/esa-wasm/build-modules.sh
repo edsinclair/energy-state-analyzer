@@ -9,7 +9,7 @@ set -eu
 
 target=wasm32-unknown-unknown
 out=target/wasm-modules
-languages="cpp csharp erlang fsharp kotlin python rust typescript"
+languages="cpp csharp erlang fsharp kotlin python ruby rust typescript"
 modules="$languages hotspots"
 
 # The grammars are C, and this target has no C library. The tree-sitter runtime links the subset

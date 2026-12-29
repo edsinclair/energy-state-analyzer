@@ -3,7 +3,7 @@
 ## Project overview
 
 Energy State Analyzer is a VS Code extension and CLI that analyze Python, F#, TypeScript, JavaScript,
-Kotlin, C++, C#, Erlang, and Rust with tree-sitter grammars. The analyzer is a Rust workspace in `crates/`:
+Kotlin, C++, C#, Erlang, Ruby, and Rust with tree-sitter grammars. The analyzer is a Rust workspace in `crates/`:
 the CLI runs it natively, and the extension runs it as WebAssembly modules. The extension's host
 code is F#, compiled by Fable 5 to JavaScript and packaged by webpack.
 

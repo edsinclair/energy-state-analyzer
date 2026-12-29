@@ -25,7 +25,7 @@
       "paths": [
         "python/impedance_mismatch.py", "typescript/impedanceMismatch.ts", "rust/impedance_mismatch.rs",
         "kotlin/ImpedanceMismatch.kt", "csharp/ImpedanceMismatch.cs", "cpp/impedance_mismatch.cpp",
-        "erlang/ImpedanceMismatch.erl", "fsharp/ImpedanceMismatch.fs"
+        "erlang/ImpedanceMismatch.erl", "fsharp/ImpedanceMismatch.fs", "ruby/impedance_mismatch.rb"
       ],
       "report": "json",
       "args": ["--enable", "impedance-mismatch"]

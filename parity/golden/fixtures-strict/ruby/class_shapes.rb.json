@@ -1,0 +1,30 @@
+{
+  "filePath": "ruby/class_shapes.rb",
+  "score": 8,
+  "counts": {
+    "low": 0,
+    "medium": 2,
+    "high": 0
+  },
+  "byType": {
+    "parameters": 2
+  },
+  "violations": [
+    {
+      "line": 6,
+      "column": 6,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 11,
+      "column": 12,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    }
+  ]
+}

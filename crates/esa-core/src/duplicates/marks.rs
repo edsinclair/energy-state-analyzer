@@ -50,9 +50,10 @@ impl Reader<'_> {
     fn is_import(&self, node: Node) -> bool {
         let kinds = &self.language.kinds;
         let kind = node.kind_name();
-        kinds.import_statement == Some(kind)
+        (kinds.import_statement == Some(kind)
             || kinds.import_from_statement == Some(kind)
-            || kinds.additional_import_kinds.contains(&kind)
+            || kinds.additional_import_kinds.contains(&kind))
+            && (self.language.is_import)(node, self.parsed)
     }
 
     fn is_string(&self, node: Node) -> bool {

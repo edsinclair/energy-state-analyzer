@@ -3,10 +3,11 @@
 //! The branches of a conditional, read the same way from every grammar: what runs when the
 //! condition holds, and each alternative after it. And the body of a loop.
 
+use super::NodeKinds;
 use esa_grammars::{Node, NodeKind};
 
 use super::LanguageAdapter;
-use crate::traversal::{code_children, has_kind, is_comment, named_children};
+use crate::traversal::{code_children, has_kind, is_comment, is_one_of, named_children};
 
 /// Field names under which grammars store the condition of a conditional.
 const CONDITION_FIELDS: [&str; 2] = ["condition", "guard"];
@@ -14,7 +15,19 @@ const CONDITION_FIELDS: [&str; 2] = ["condition", "guard"];
 const ELIF_KINDS: [&str; 2] = ["elif_clause", "elif_expression"];
 /// Field names under which an `else if` clause stores what runs when it holds.
 const ELIF_BODY_FIELDS: [&str; 2] = ["consequence", "then"];
+/// Ruby's `else if`, which holds its own condition and alternative.
+const ELSIF: &str = "elsif";
 const ELSE_CLAUSE: &str = "else_clause";
+
+/// Whether a node is a conditional statement, negated or not.
+pub fn is_conditional(kinds: &NodeKinds, node: Node) -> bool {
+    has_kind(node, kinds.if_statement) || has_kind(node, kinds.unless_statement)
+}
+
+/// Whether a node holds a list of statements.
+pub fn is_block_kind(kinds: &NodeKinds, node: Node) -> bool {
+    has_kind(node, kinds.block) || is_one_of(node, kinds.branch_blocks)
+}
 
 /// The tested expression of a node of one of the kinds `conditionals`, read from the field
 /// `field`; `None` for any other node.
@@ -64,6 +77,9 @@ fn alternatives<'tree>(language: &LanguageAdapter, part: Node<'tree>) -> Vec<Alt
             .map(Alternative::Body)
             .into_iter()
             .collect();
+    }
+    if part.is_named() && part.kind_name() == ELSIF {
+        return vec![Alternative::ElseIf(part)];
     }
     if part.kind_name() == ELSE_CLAUSE {
         return code_children(part).into_iter().map(classify).collect();
@@ -115,7 +131,7 @@ pub fn loop_body<'tree>(language: &LanguageAdapter, node: Node<'tree>) -> Option
             parts
                 .iter()
                 .copied()
-                .find(|part| has_kind(*part, language.kinds.block))
+                .find(|part| is_block_kind(&language.kinds, *part))
         })
         .or_else(|| parts.last().copied())
 }

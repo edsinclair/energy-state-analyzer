@@ -75,6 +75,7 @@ const MEMBER_IMPORT_FAN_OUT_BAR: i64 = 30;
 pub static ADAPTER: LanguageAdapter = LanguageAdapter {
     grammar: Grammar::Kotlin,
     import_info,
+    is_import: |_, _| true,
     is_re_export: |_, _, _| false,
     is_type_only_import: |_| false,
     is_standard_library_import: is_kotlin,
@@ -120,7 +121,9 @@ pub static ADAPTER: LanguageAdapter = LanguageAdapter {
         export_statement: None,
         string_literals: &[STRING_LITERAL, "multiline_string_literal"],
         block: Some("block"),
+        branch_blocks: &[],
         if_statement: Some(IF_EXPRESSION),
+        unless_statement: None,
         else_clause: None,
         import_statement: Some("import"),
         import_from_statement: None,
@@ -131,9 +134,11 @@ pub static ADAPTER: LanguageAdapter = LanguageAdapter {
     numeric_literal_text: |node, parsed| parsed.text_of(node),
     is_structural_number: |_, _| false,
     is_explicit_constant,
+    statement_bodies: &[],
     is_default_parameter_value,
     // invariant: a multi-way branch is a level, as it is in every other language: what is in
     // one of its cases is indented under it.
+    flat_nesting_kinds: |_| &[],
     nesting_control_kinds: &[
         IF_EXPRESSION,
         FOR_STATEMENT,
@@ -153,6 +158,7 @@ pub static ADAPTER: LanguageAdapter = LanguageAdapter {
     callable_views,
     is_function_definition,
     boolean_operator,
+    is_guard_exit: |_, _| false,
     // A `try` expression has no `else` in this language.
     is_try_else_clause: |_| false,
     dispatch: arms::dispatch,

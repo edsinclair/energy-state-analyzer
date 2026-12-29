@@ -209,7 +209,7 @@ mod tests_in_any_build {
     use super::*;
 
     /// One file of each language, by the name that selects its grammar.
-    const SAMPLES: [(&str, &str); 8] = [
+    const SAMPLES: [(&str, &str); 9] = [
         ("a.py", "x = 1\n"),
         ("A.fs", "module A\nlet x = 1\n"),
         ("a.ts", "const x = 1;\n"),
@@ -218,6 +218,7 @@ mod tests_in_any_build {
         ("A.cs", "class A { }\n"),
         ("a.erl", "-module(a).\n"),
         ("a.rs", "const X: i32 = 1;\n"),
+        ("a.rb", "x = 1\n"),
     ];
 
     /// invariant: a language is either analyzed or refused by name; a module never answers for
@@ -248,6 +249,7 @@ mod tests_in_any_build {
             feature = "fsharp",
             feature = "kotlin",
             feature = "python",
+            feature = "ruby",
             feature = "rust",
             feature = "typescript"
         ));

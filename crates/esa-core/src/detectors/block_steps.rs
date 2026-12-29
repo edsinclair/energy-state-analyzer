@@ -3,6 +3,7 @@
 //! The size of a body in steps, as the oversized block rule measures it: its statements or
 //! expressions, and those of everything nested in it.
 
+use crate::languages::branch_syntax::{is_block_kind, is_conditional};
 use std::collections::HashSet;
 
 use esa_grammars::{Node, NodeKind};
@@ -12,7 +13,7 @@ use super::cyclomatic::is_flat;
 use crate::analyze::Document;
 use crate::languages::branch_syntax::{chain_branches, loop_body};
 use crate::languages::{Arm, CognitiveStructure, LanguageAdapter};
-use crate::traversal::{Step, has_kind, is_comment, named_children, walk};
+use crate::traversal::{Step, is_comment, is_one_of, named_children, walk};
 
 /// Whether a node is a callable of its own: a function definition or an anonymous function.
 pub fn is_callable(document: &Document, node: Node) -> bool {
@@ -24,7 +25,7 @@ pub fn is_callable(document: &Document, node: Node) -> bool {
 }
 
 pub fn is_block(language: &LanguageAdapter, node: Node) -> bool {
-    has_kind(node, language.kinds.block)
+    is_block_kind(&language.kinds, node)
 }
 
 /// Whether the steps of a body are counted where its block is walked: the body is one block, or
@@ -175,7 +176,7 @@ fn steps_of_bodies(document: &Document, node: Node, counted: &mut Counted) -> us
     if let Some(dispatch) = (language.dispatch)(node, document.parsed) {
         return steps_of_arms(document, node, dispatch.arms, counted);
     }
-    if has_kind(node, language.kinds.if_statement) && !counted.continued.contains(&node.id()) {
+    if is_conditional(&language.kinds, node) && !counted.continued.contains(&node.id()) {
         let (branches, chain) = chain_branches(language, node);
         counted.continued.extend(chain.iter().map(Node::id));
         return branches
@@ -183,7 +184,7 @@ fn steps_of_bodies(document: &Document, node: Node, counted: &mut Counted) -> us
             .filter(|branch| !is_block(language, *branch))
             .count();
     }
-    if language.loop_kinds.contains(&node.kind_name()) {
+    if is_one_of(node, language.loop_kinds) {
         return loop_body(language, node).map_or(0, |body| steps_of_bare_body(language, &[body]));
     }
     if let Some(region) = (language.error_handling_region)(node) {

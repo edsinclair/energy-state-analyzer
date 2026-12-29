@@ -9,6 +9,10 @@ This is legal in every language whose grammar has a statement-level boolean expr
 Runs on Python, TypeScript, and C++, including C++'s alternative `and`/`or` tokens as well as
 `&&`/`||`. Not on F#, which has no such statement-level idiom in its grammar.
 
+Runs on Ruby too (`&&`, `||`, `and`, `or`), except where the right side leaves: `x or raise`,
+`x || return`, `render :new and return`, or a `next`, `break`, `fail`, `abort`, `exit` or `throw`.
+That is how Ruby writes a guard. Such a line still counts toward cyclomatic complexity.
+
 ## Example
 
 ```typescript
