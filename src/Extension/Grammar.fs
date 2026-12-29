@@ -29,6 +29,8 @@ let moduleNames =
             "fsharp", "fsharp"
             "typescript", "typescript"
             "typescriptreact", "typescript"
+            "javascript", "typescript"
+            "javascriptreact", "typescript"
             "kotlin", "kotlin"
             "cpp", "cpp"
             "csharp", "csharp"

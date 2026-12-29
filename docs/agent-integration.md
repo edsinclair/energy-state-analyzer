@@ -47,7 +47,7 @@ that line). That exit code lets an agent gate a
 refinement loop; `2` and `3` are errors, not findings:
 
 ```bash
-npx energy-state-analyzer path/to/file.py --report json   # or .fs / .ts / .kt / .cpp / .cs / .erl / .rs
+npx energy-state-analyzer path/to/file.py --report json   # or .fs / .js / .ts / .kt / .cpp / .cs / .erl / .rs
 echo $?   # 0 = no blocking findings; 1 = blocking findings; 2 = usage error; 3 = analysis failure
 ```
 

@@ -1,6 +1,6 @@
 # Energy State Analyzer for Zed
 
-Shows the findings of [Energy State Analyzer](../../README.md) in Zed as diagnostics, as you type: excessive nesting, cyclomatic and cognitive complexity, magic values, parameter explosion, and [the other rules](../../README.md#what-it-detects). It covers Python, Rust, TypeScript and TSX, C++, C#, Kotlin, F#, and Erlang.
+Shows the findings of [Energy State Analyzer](../../README.md) in Zed as diagnostics, as you type: excessive nesting, cyclomatic and cognitive complexity, magic values, parameter explosion, and [the other rules](../../README.md#what-it-detects). It covers Python, Rust, TypeScript and TSX, JavaScript and JSX, C++, C#, Kotlin, F#, and Erlang.
 
 The extension starts the analyzer's language server, `energy-state-analyzer --lsp`, and holds no analysis of its own. What the server reports, and what it leaves to the command line, is described in [Findings in an editor](../../docs/cli.md#findings-in-an-editor---lsp).
 

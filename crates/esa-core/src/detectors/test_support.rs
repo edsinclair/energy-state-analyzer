@@ -66,6 +66,15 @@ pub fn python_findings_in(
     findings_in(Grammar::Python, file_name, detector, source, options)
 }
 
+#[cfg(feature = "typescript")]
+pub fn javascript_findings(
+    detector: fn(&Document) -> Vec<Violation>,
+    source: &str,
+    options: &Options,
+) -> Vec<Reported> {
+    findings_in(Grammar::JavaScript, "module.js", detector, source, options)
+}
+
 /// The findings of one detector for TypeScript source in a file with a name no test-file rule
 /// matches.
 #[cfg(feature = "typescript")]

@@ -516,6 +516,8 @@ impl FieldSlot {
 pub fn adapter_for(grammar: Grammar) -> &'static LanguageAdapter {
     match grammar {
         Grammar::Python => &python::ADAPTER,
+        Grammar::JavaScript => &typescript::javascript::ADAPTER,
+        Grammar::Jsx => &typescript::javascript::JSX_ADAPTER,
         Grammar::TypeScript => &typescript::ADAPTER,
         Grammar::Tsx => &typescript::TSX_ADAPTER,
         Grammar::Kotlin => &kotlin::ADAPTER,

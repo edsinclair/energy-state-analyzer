@@ -1,7 +1,7 @@
 {
   "name": "energy-state-analyzer",
   "displayName": "Energy State Analyzer",
-  "description": "Visualize code energy states in real-time (Python, F#, TypeScript, Kotlin, C++, C#, Erlang, Rust)",
+  "description": "Visualize code energy states in real-time (Python, F#, TypeScript, JavaScript, Kotlin, C++, C#, Erlang, Rust)",
   "version": "2.7.0",
   "publisher": "cardamom-code",
   "license": "MIT",
@@ -39,6 +39,8 @@
     "onLanguage:fsharp",
     "onLanguage:typescript",
     "onLanguage:typescriptreact",
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
     "onLanguage:kotlin",
     "onLanguage:cpp",
     "onLanguage:csharp",
