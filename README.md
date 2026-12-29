@@ -187,6 +187,8 @@ Each detector has its own page with examples, rationale, and known limitations. 
 | [Parse, don't validate](docs/detectors/parse-dont-validate.md) | Checks whose successful result does not preserve the domain constraint |
 | [Opaque boolean literal](docs/detectors/opaque-boolean-literal.md) | An unlabeled `true` or `false` at a call site |
 | [Impedance mismatch](docs/detectors/impedance-mismatch.md) | A function that a file defines and whose callers in that file adapt to it in the same way, before the call or after it. Opt-in: `--enable impedance-mismatch` |
+| [Nested conditional](docs/detectors/nested-conditional.md) | A conditional inside another, or an `if` that only filters an iteration. Ruby only |
+| [Type dispatch](docs/detectors/type-dispatch.md) | A `case` or `if` chain that picks a branch by type. Ruby only |
 
 ## The idea behind it
 

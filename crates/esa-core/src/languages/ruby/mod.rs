@@ -5,6 +5,7 @@
 //! decision: Ruby states no types, so the rules that need a stated type report nothing.
 
 mod control_flow;
+mod idioms;
 mod literals;
 mod structure;
 
@@ -122,6 +123,8 @@ pub static ADAPTER: LanguageAdapter = LanguageAdapter {
     ],
     is_default_parameter_value,
     // decision: every block nests, not only one that loops.
+    nested_conditional: idioms::nested_conditional,
+    type_dispatch: idioms::type_dispatch,
     flat_nesting_kinds,
     nesting_control_kinds: &[
         control_flow::IF,

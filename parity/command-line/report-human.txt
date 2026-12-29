@@ -18,7 +18,7 @@ _Scores use the familiar [CVSS 0–10 severity bands](https://www.first.org/cvss
 
 _Cyclomatic complexity describes independent control-flow paths; cognitive complexity estimates reading effort. The report applies the same numeric curve to both as a prioritization heuristic, not evidence that they measure equivalent effort. A file with no complexity violations instead gets a fixed score from its worst other finding (Low 2.0 / Medium 5.0 / High 7.5)._
 
-**318 files scanned** — 72 with no findings, 246 flagged
+**320 files scanned** — 72 with no findings, 248 flagged
 
 ## python/anonymous_callable_analysis.py — Critical (score 10.0)
 
@@ -287,6 +287,7 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 
 ## ruby/cognitive.rb — High (score 7.0)
 
+- **Nested conditionals**: 1 finding (1 medium) — a conditional inside another, or one that only filters an iteration.
 - **Cognitive complexity**: 1 function scores 21 — score 7.0 (High): complex and difficult to verify; separate responsibilities and test decisions independently.
 - **Nesting depth**: 2 findings (2 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
 
@@ -357,7 +358,7 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 - **Cyclomatic complexity**: 2 functions score 17, 12 (worst: 17) — score 6.0 (Medium): becoming harder to understand and test; simplify branching or nesting.
 - **Nesting depth**: 19 findings (15 high, 4 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
 
-_Showing the 50 highest-scoring of 246 flagged files; the evaluation below counts all of them. Use `--top N` for another number of files or `--full` for every file._
+_Showing the 50 highest-scoring of 248 flagged files; the evaluation below counts all of them. Use `--top N` for another number of files or `--full` for every file._
 
 ## Total evaluation
 
@@ -368,9 +369,9 @@ This is the _maximum_ file score, not an average across files — see the note a
 | Risk | Files |
 | --- | --- |
 | None | 72 |
-| Low | 72 |
-| Medium | 131 |
+| Low | 73 |
+| Medium | 132 |
 | High | 42 |
 | Critical | 1 |
 
-**3462 total findings** (144 high, 909 medium, 2409 low) — breadth of issues across the scan, independent of peak severity.
+**3471 total findings** (144 high, 915 medium, 2412 low) — breadth of issues across the scan, independent of peak severity.

@@ -1,0 +1,30 @@
+{
+  "filePath": "ruby/nested_conditional.rb",
+  "score": 5,
+  "counts": {
+    "low": 1,
+    "medium": 1,
+    "high": 0
+  },
+  "byType": {
+    "nested-conditional": 2
+  },
+  "violations": [
+    {
+      "line": 3,
+      "column": 4,
+      "type": "nested-conditional",
+      "severity": "medium",
+      "message": "Nested conditional: this `if` is inside another conditional. Consider a guard clause, or a method of its own for the inner decision.",
+      "hotspots": []
+    },
+    {
+      "line": 9,
+      "column": 24,
+      "type": "nested-conditional",
+      "severity": "low",
+      "message": "Filtering inside `each`: the `if` only skips items. Consider `select` or `reject` before the loop.",
+      "hotspots": []
+    }
+  ]
+}

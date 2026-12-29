@@ -138,6 +138,8 @@ pub static ADAPTER: LanguageAdapter = LanguageAdapter {
     is_default_parameter_value,
     // invariant: a multi-way branch is a level, as it is in every other language: what is in
     // one of its cases is indented under it.
+    nested_conditional: |_, _, _| None,
+    type_dispatch: |_, _| None,
     flat_nesting_kinds: |_| &[],
     nesting_control_kinds: &[
         IF_EXPRESSION,

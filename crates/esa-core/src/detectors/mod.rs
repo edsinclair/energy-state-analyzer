@@ -8,6 +8,7 @@ pub mod callbacks;
 pub mod cognitive;
 pub mod coherence;
 pub mod cyclomatic;
+pub mod idioms;
 pub mod impedance_mismatch;
 pub mod inversion;
 pub mod logical_control_flow;
@@ -40,10 +41,11 @@ pub struct Detector {
 /// The detectors in the order their findings appear in a result.
 ///
 /// invariant: this order is part of the report contract: primitive obsession,
-/// parse-don't-validate, impedance mismatch, opaque boolean, logical control flow, match opportunity, inversion,
+/// parse-don't-validate, impedance mismatch, opaque boolean, logical control flow, type dispatch, nested conditional, match
+/// opportunity, inversion,
 /// oversized block, parameter count, magic string, magic number, coherence, cognitive, cyclomatic, and
 /// nesting. A new detector is placed where its findings should appear among these.
-pub const DETECTORS: [Detector; 15] = [
+pub const DETECTORS: [Detector; 17] = [
     Detector {
         rules: &[Rule::PrimitiveObsession],
         run: primitive_obsession::primitive_obsession,
@@ -63,6 +65,14 @@ pub const DETECTORS: [Detector; 15] = [
     Detector {
         rules: &[Rule::LogicalControlFlow],
         run: logical_control_flow::logical_control_flow,
+    },
+    Detector {
+        rules: &[Rule::TypeDispatch],
+        run: idioms::type_dispatch,
+    },
+    Detector {
+        rules: &[Rule::NestedConditional],
+        run: idioms::nested_conditional,
     },
     Detector {
         rules: &[Rule::MatchOpportunity],

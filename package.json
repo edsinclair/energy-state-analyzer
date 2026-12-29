@@ -285,6 +285,16 @@
           "default": true,
           "description": "Whether to flag nested blocks that hold too many steps of their own: match arms, if branches, loop bodies, try bodies, handlers, cleanup blocks, and anonymous functions. Thresholds are set in .esaconfig.json."
         },
+        "energyStateAnalyzer.nestedConditional.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to flag a conditional inside another, or one that only filters an iteration (Ruby)."
+        },
+        "energyStateAnalyzer.typeDispatch.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to flag branches chosen by the type of a value (Ruby)."
+        },
         "energyStateAnalyzer.impedanceMismatch.enabled": {
           "type": "boolean",
           "default": false,

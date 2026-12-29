@@ -66,7 +66,7 @@ impl Default for RuleSelection {
 ///
 /// decision: `suppression` and `syntax-error` are absent — both describe how far the report itself
 /// can be trusted, so no selection may hide them. `naming` is absent because no detector emits it.
-pub const SELECTABLE_RULES: [Rule; 14] = [
+pub const SELECTABLE_RULES: [Rule; 16] = [
     Rule::Nesting,
     Rule::Complexity,
     Rule::Cognitive,
@@ -81,6 +81,8 @@ pub const SELECTABLE_RULES: [Rule; 14] = [
     Rule::ParseDontValidate,
     Rule::OversizedBlock,
     Rule::ImpedanceMismatch,
+    Rule::NestedConditional,
+    Rule::TypeDispatch,
 ];
 
 /// The rules that run only when a host asks for them.

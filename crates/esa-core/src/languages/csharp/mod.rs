@@ -146,6 +146,8 @@ pub static ADAPTER: LanguageAdapter = LanguageAdapter {
     is_explicit_constant,
     statement_bodies: &[],
     is_default_parameter_value,
+    nested_conditional: |_, _, _| None,
+    type_dispatch: |_, _| None,
     flat_nesting_kinds: |_| &[],
     nesting_control_kinds: &[
         IF_STATEMENT,

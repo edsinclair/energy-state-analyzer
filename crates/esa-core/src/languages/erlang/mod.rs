@@ -112,6 +112,8 @@ pub static ADAPTER: LanguageAdapter = LanguageAdapter {
     is_explicit_constant: |node, _| node.kind_name() == "pp_define",
     statement_bodies: &[],
     is_default_parameter_value: |_| false,
+    nested_conditional: |_, _, _| None,
+    type_dispatch: |_, _| None,
     flat_nesting_kinds: |_| &[],
     nesting_control_kinds: &[CASE_EXPR, IF_EXPR, RECEIVE_EXPR, TRY_EXPR],
     decision_kinds: &[CASE_EXPR, IF_EXPR, RECEIVE_EXPR, CATCH_CLAUSE],

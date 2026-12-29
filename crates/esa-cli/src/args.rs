@@ -658,7 +658,7 @@ mod tests {
         );
         assert_eq!(
             parse_words("src --enable wat").map(|_| ()),
-            Err("--enable: unknown rule wat (expected one of: nesting, complexity, cognitive, coherence, magic, parameters, inversion, primitive-obsession, match-opportunity, logical-control-flow, opaque-boolean, parse-dont-validate, oversized-block, impedance-mismatch)".to_owned())
+            Err("--enable: unknown rule wat (expected one of: nesting, complexity, cognitive, coherence, magic, parameters, inversion, primitive-obsession, match-opportunity, logical-control-flow, opaque-boolean, parse-dont-validate, oversized-block, impedance-mismatch, nested-conditional, type-dispatch)".to_owned())
         );
     }
 
@@ -699,7 +699,7 @@ mod tests {
         );
         assert_eq!(
             parse_words("src --disable nesting --disable wat"),
-            Err("--disable: unknown rule wat (expected one of: nesting, complexity, cognitive, coherence, magic, parameters, inversion, primitive-obsession, match-opportunity, logical-control-flow, opaque-boolean, parse-dont-validate, oversized-block, impedance-mismatch)".to_owned())
+            Err("--disable: unknown rule wat (expected one of: nesting, complexity, cognitive, coherence, magic, parameters, inversion, primitive-obsession, match-opportunity, logical-control-flow, opaque-boolean, parse-dont-validate, oversized-block, impedance-mismatch, nested-conditional, type-dispatch)".to_owned())
         );
     }
 

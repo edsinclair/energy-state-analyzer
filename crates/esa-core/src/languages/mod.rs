@@ -26,6 +26,7 @@ pub mod test_support;
 mod typescript;
 pub mod validation_syntax;
 
+use crate::violation::Severity;
 use esa_grammars::{Grammar, Node, NodeKind, ParsedSource};
 
 pub use branch_syntax::condition_of;
@@ -247,6 +248,9 @@ pub struct ErrorHandlingRegion<'tree> {
     pub recovery_bodies: Vec<RecoveryBody<'tree>>,
 }
 
+/// Reads a node and the nodes above it, and says what a conditional there should become.
+pub type NestedConditional = fn(Node, &[Node], &ParsedSource) -> Option<(Severity, String)>;
+
 /// What the detectors need to know about one grammar.
 ///
 /// decision: a struct of data and plain functions, one static value per grammar — detectors stay
@@ -348,6 +352,11 @@ pub struct LanguageAdapter {
     pub statement_bodies: &'static [&'static str],
     /// Whether this node is the default value of a parameter.
     pub is_default_parameter_value: fn(Node) -> bool,
+    /// What to say about this node as a conditional to move, given the nodes above it; `None`
+    /// for a language that states no such idiom.
+    pub nested_conditional: NestedConditional,
+    /// What to say about this node as a branch chosen by type.
+    pub type_dispatch: fn(Node, &ParsedSource) -> Option<String>,
     /// The nesting kinds that add no level in this file, given its name: the blocks that lay out
     /// a test or a configuration file.
     pub flat_nesting_kinds: fn(&str) -> &'static [&'static str],

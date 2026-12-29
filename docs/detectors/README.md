@@ -38,8 +38,11 @@ surrounds it.
 ## Function shape
 
 - [ESA020: Impedance mismatch](impedance-mismatch.md), a function whose callers in one file all adapt to it in the same way, before the call or after it. Opt-in.
+- [ESA022: Type dispatch](type-dispatch.md), a `case` or `if` chain that picks a branch by type. Ruby only.
 
 ## Control-flow shape
+
+- [ESA021: Nested conditional](nested-conditional.md), a conditional inside another, or one that only filters an iteration. Ruby only.
 
 - [ESA008: Inversion opportunities](inversion-opportunities.md), nested conditionals that could be guard clauses.
 - [ESA010: Match opportunities](match-opportunities.md), if/elif chains that could be a match/switch.
