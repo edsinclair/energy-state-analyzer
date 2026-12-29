@@ -1,9 +1,9 @@
 {
   "filePath": "ruby/nesting.rb",
-  "score": 188,
+  "score": 196,
   "counts": {
     "low": 4,
-    "medium": 10,
+    "medium": 12,
     "high": 16
   },
   "byType": {
@@ -11,10 +11,27 @@
     "complexity": 3,
     "inversion": 2,
     "magic": 4,
+    "nested-conditional": 2,
     "nesting": 14,
     "parameters": 4
   },
   "violations": [
+    {
+      "line": 3,
+      "column": 4,
+      "type": "nested-conditional",
+      "severity": "medium",
+      "message": "Nested conditional: this `if` is inside another conditional. Consider a guard clause, or a method of its own for the inner decision.",
+      "hotspots": []
+    },
+    {
+      "line": 16,
+      "column": 4,
+      "type": "nested-conditional",
+      "severity": "medium",
+      "message": "Nested conditional: this `if` is inside another conditional. Consider a guard clause, or a method of its own for the inner decision.",
+      "hotspots": []
+    },
     {
       "line": 2,
       "column": 2,

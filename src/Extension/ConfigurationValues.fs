@@ -43,6 +43,8 @@ let switchNames =
         "inversion"
         "oversizedBlock"
         "impedanceMismatch"
+        "nestedConditional"
+        "typeDispatch"
         "magicNumber"
         "magicString"
     ]

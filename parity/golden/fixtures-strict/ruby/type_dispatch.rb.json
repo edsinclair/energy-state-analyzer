@@ -1,0 +1,135 @@
+{
+  "filePath": "ruby/type_dispatch.rb",
+  "score": 38,
+  "counts": {
+    "low": 2,
+    "medium": 9,
+    "high": 0
+  },
+  "byType": {
+    "cognitive": 3,
+    "complexity": 3,
+    "parameters": 3,
+    "type-dispatch": 2
+  },
+  "violations": [
+    {
+      "line": 2,
+      "column": 2,
+      "type": "type-dispatch",
+      "severity": "low",
+      "message": "Type dispatch: this `case` branches on a type. Consider giving each type its own method, or a lookup table when the types are not yours.",
+      "hotspots": []
+    },
+    {
+      "line": 10,
+      "column": 2,
+      "type": "type-dispatch",
+      "severity": "low",
+      "message": "Type dispatch: this `case` branches on a type. Consider giving each type its own method, or a lookup table when the types are not yours.",
+      "hotspots": []
+    },
+    {
+      "line": 1,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 9,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 17,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 1,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 1. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 2,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 1. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 10,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 17,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 1. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 18,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "column": 0,
+      "type": "complexity",
+      "severity": "medium",
+      "message": "High cyclomatic complexity: 2. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 2,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "column": 0,
+      "type": "complexity",
+      "severity": "medium",
+      "message": "High cyclomatic complexity: 2. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 10,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 17,
+      "column": 0,
+      "type": "complexity",
+      "severity": "medium",
+      "message": "High cyclomatic complexity: 2. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 18,
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

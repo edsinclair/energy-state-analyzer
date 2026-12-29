@@ -1,0 +1,160 @@
+{
+  "filePath": "ruby/nested_conditional.rb",
+  "score": 49,
+  "counts": {
+    "low": 1,
+    "medium": 12,
+    "high": 0
+  },
+  "byType": {
+    "cognitive": 3,
+    "complexity": 3,
+    "nested-conditional": 2,
+    "nesting": 2,
+    "parameters": 3
+  },
+  "violations": [
+    {
+      "line": 3,
+      "column": 4,
+      "type": "nested-conditional",
+      "severity": "medium",
+      "message": "Nested conditional: this `if` is inside another conditional. Consider a guard clause, or a method of its own for the inner decision.",
+      "hotspots": []
+    },
+    {
+      "line": 9,
+      "column": 24,
+      "type": "nested-conditional",
+      "severity": "low",
+      "message": "Filtering inside `each`: the `if` only skips items. Consider `select` or `reject` before the loop.",
+      "hotspots": []
+    },
+    {
+      "line": 1,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 2 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 8,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 13,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 1,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 3. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 2,
+          "weight": 1
+        },
+        {
+          "line": 3,
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 2. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 9,
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 1. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 14,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "column": 0,
+      "type": "complexity",
+      "severity": "medium",
+      "message": "High cyclomatic complexity: 3. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 2,
+          "weight": 1
+        },
+        {
+          "line": 3,
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "column": 0,
+      "type": "complexity",
+      "severity": "medium",
+      "message": "High cyclomatic complexity: 2. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 9,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "column": 0,
+      "type": "complexity",
+      "severity": "medium",
+      "message": "High cyclomatic complexity: 2. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 14,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "column": 4,
+      "type": "nesting",
+      "severity": "medium",
+      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 9,
+      "column": 24,
+      "type": "nesting",
+      "severity": "medium",
+      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    }
+  ]
+}

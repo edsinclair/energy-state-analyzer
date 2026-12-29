@@ -1,0 +1,30 @@
+{
+  "filePath": "ruby/type_dispatch.rb",
+  "score": 2,
+  "counts": {
+    "low": 2,
+    "medium": 0,
+    "high": 0
+  },
+  "byType": {
+    "type-dispatch": 2
+  },
+  "violations": [
+    {
+      "line": 2,
+      "column": 2,
+      "type": "type-dispatch",
+      "severity": "low",
+      "message": "Type dispatch: this `case` branches on a type. Consider giving each type its own method, or a lookup table when the types are not yours.",
+      "hotspots": []
+    },
+    {
+      "line": 10,
+      "column": 2,
+      "type": "type-dispatch",
+      "severity": "low",
+      "message": "Type dispatch: this `case` branches on a type. Consider giving each type its own method, or a lookup table when the types are not yours.",
+      "hotspots": []
+    }
+  ]
+}
