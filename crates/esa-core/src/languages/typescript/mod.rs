@@ -1,9 +1,11 @@
 //! # TypeScript
 //!
 //! Adapter for the `tree-sitter-typescript` grammars: TypeScript and TSX. The two grammars name
-//! their nodes alike, so one adapter serves both and only the grammar differs.
+//! their nodes alike, so one adapter serves both and only the grammar differs. `javascript`
+//! adapts it for JavaScript and JSX.
 
 mod arms;
+pub mod javascript;
 mod recovery;
 mod structure;
 mod validation;

@@ -9,6 +9,8 @@ use tree_sitter::Language;
 pub enum Grammar {
     Python,
     FSharp,
+    JavaScript,
+    Jsx,
     TypeScript,
     Tsx,
     Kotlin,
@@ -24,11 +26,15 @@ pub enum Grammar {
 /// compares the two.
 /// decision: C (`.c`, `.i`), CUDA, and Objective-C++ suffixes are absent on purpose — they are not
 /// routed to the C++ grammar.
-const SUFFIXES: [(&str, Grammar); 37] = [
+const SUFFIXES: [(&str, Grammar); 41] = [
     (".py", Grammar::Python),
     (".fs", Grammar::FSharp),
     (".fsx", Grammar::FSharp),
     (".fsi", Grammar::FSharp),
+    (".js", Grammar::JavaScript),
+    (".jsx", Grammar::Jsx),
+    (".mjs", Grammar::JavaScript),
+    (".cjs", Grammar::JavaScript),
     (".ts", Grammar::TypeScript),
     (".tsx", Grammar::Tsx),
     (".cs", Grammar::CSharp),
@@ -66,9 +72,11 @@ const SUFFIXES: [(&str, Grammar); 37] = [
 
 impl Grammar {
     /// Every grammar, in the order the reference registry lists them.
-    pub const ALL: [Grammar; 9] = [
+    pub const ALL: [Grammar; 11] = [
         Grammar::Python,
         Grammar::FSharp,
+        Grammar::JavaScript,
+        Grammar::Jsx,
         Grammar::TypeScript,
         Grammar::Tsx,
         Grammar::Kotlin,
@@ -100,6 +108,8 @@ impl Grammar {
         match self {
             Grammar::Python => "python",
             Grammar::FSharp => "fsharp",
+            Grammar::JavaScript => "javascript",
+            Grammar::Jsx => "javascriptreact",
             Grammar::TypeScript => "typescript",
             Grammar::Tsx => "typescriptreact",
             Grammar::Kotlin => "kotlin",
@@ -123,6 +133,11 @@ impl Grammar {
             // does; the crate's separate signature grammar has no bundled counterpart.
             #[cfg(feature = "fsharp")]
             Grammar::FSharp => Some(tree_sitter_fsharp::LANGUAGE_FSHARP.into()),
+            // decision: JavaScript is read by the TSX grammar, which reads JSX and nearly all
+            // JavaScript, so it shares TypeScript's feature, adapter, and analysis module.
+            // tradeoff: `a < b > (c)` is read as a generic call, not as two comparisons.
+            #[cfg(feature = "typescript")]
+            Grammar::JavaScript | Grammar::Jsx => Some(tree_sitter_typescript::LANGUAGE_TSX.into()),
             #[cfg(feature = "typescript")]
             Grammar::TypeScript => Some(tree_sitter_typescript::LANGUAGE_TYPESCRIPT.into()),
             #[cfg(feature = "typescript")]
@@ -158,6 +173,10 @@ mod tests {
             ("src/app.py", Some(Grammar::Python)),
             ("Component.tsx", Some(Grammar::Tsx)),
             ("index.ts", Some(Grammar::TypeScript)),
+            ("app.js", Some(Grammar::JavaScript)),
+            ("app.jsx", Some(Grammar::Jsx)),
+            ("app.mjs", Some(Grammar::JavaScript)),
+            ("app.cjs", Some(Grammar::JavaScript)),
             ("Api.fsi", Some(Grammar::FSharp)),
             ("build.gradle.kts", Some(Grammar::Kotlin)),
             ("MAIN.PY", Some(Grammar::Python)),

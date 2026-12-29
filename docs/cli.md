@@ -87,6 +87,7 @@ These flags are the CLI's counterpart to the editor's per-detector `enabled` set
 | --- | --- |
 | Python | `.py` |
 | F# | `.fs`, `.fsx`, `.fsi` |
+| JavaScript / JSX | `.js`, `.jsx`, `.mjs`, `.cjs` |
 | TypeScript / TSX | `.ts`, `.tsx` |
 | C# | `.cs`, `.csx` |
 | Erlang | `.erl`, `.hrl` |
