@@ -14,6 +14,10 @@ syntax-only, so macro expansion and type resolution are not modeled. Parse-don't
 recognizes direct Rust `Result`/`Option` guard and match validators. Rust `Result`/`Option` propagation is not read as an error boundary, so the
 oversized-block rule measures no block for it.
 
+Ruby is read from syntax alone and states no types, so the rules that need a type annotation report
+nothing. Methods and `->` lambdas are the functions; the contents of a block count toward what
+surrounds it.
+
 ## Complexity and structure
 
 - [ESA002: Cyclomatic complexity](cyclomatic-complexity.md), too many independent execution paths.

@@ -47,7 +47,7 @@ To switch the analyzer off for one language, leave it out of that language's ser
 }
 ```
 
-C#, Kotlin, F#, and Erlang are languages Zed gets from extensions; install the extension for the language as well.
+C#, Kotlin, F#, Erlang, and Ruby are languages Zed gets from extensions; install the extension for the language as well.
 
 ## Development
 

@@ -1,0 +1,40 @@
+{
+  "filePath": "ruby/match_opportunity.rb",
+  "score": 3,
+  "counts": {
+    "low": 3,
+    "medium": 0,
+    "high": 0
+  },
+  "byType": {
+    "magic": 1,
+    "match-opportunity": 1,
+    "primitive-obsession": 1
+  },
+  "violations": [
+    {
+      "line": 2,
+      "column": 5,
+      "type": "primitive-obsession",
+      "severity": "low",
+      "message": "Stringly-typed control flow: 'kind' is compared against 3 distinct string literals (a, b, c). Consider a frozen constant set of symbols to catch typos and get exhaustiveness checking.",
+      "hotspots": []
+    },
+    {
+      "line": 2,
+      "column": 2,
+      "type": "match-opportunity",
+      "severity": "low",
+      "message": "This 3-way if/elsif chain all branch on 'kind'. Consider a lookup table, or polymorphism when the value is a type code for clearer, exhaustiveness-checked dispatch.",
+      "hotspots": []
+    },
+    {
+      "line": 17,
+      "column": 16,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 3. Consider extracting to a frozen UPPER_CASE constant.",
+      "hotspots": []
+    }
+  ]
+}

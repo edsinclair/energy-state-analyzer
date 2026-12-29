@@ -36,6 +36,7 @@ let moduleNames =
             "csharp", "csharp"
             "erlang", "erlang"
             "rust", "rust"
+            "ruby", "ruby"
         ]
 
 /// Where a module is packaged, relative to the extension's directory.

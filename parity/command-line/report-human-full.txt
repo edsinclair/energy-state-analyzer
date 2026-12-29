@@ -18,7 +18,7 @@ _Scores use the familiar [CVSS 0–10 severity bands](https://www.first.org/cvss
 
 _Cyclomatic complexity describes independent control-flow paths; cognitive complexity estimates reading effort. The report applies the same numeric curve to both as a prioritization heuristic, not evidence that they measure equivalent effort. A file with no complexity violations instead gets a fixed score from its worst other finding (Low 2.0 / Medium 5.0 / High 7.5)._
 
-**300 files scanned** — 68 with no findings, 232 flagged
+**318 files scanned** — 72 with no findings, 246 flagged
 
 ## python/anonymous_callable_analysis.py — Critical (score 10.0)
 
@@ -118,6 +118,10 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 ## python/parameter_count.py — High (score 7.5)
 
 - **Parameter count**: 2 findings (1 high, 1 medium) — a function with enough parameters that call sites are easy to get wrong.
+
+## ruby/oversized_block.rb — High (score 7.5)
+
+- **Oversized blocks**: 3 findings (3 high) — a nested block that holds too many steps of its own.
 
 ## rust/coherence/flat_module.rs — High (score 7.5)
 
@@ -279,6 +283,11 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 - **Magic values**: 1 finding (1 low) — unnamed literals standing in for a value that deserves a name.
 - **Cognitive complexity**: 1 function scores 21 — score 7.0 (High): complex and difficult to verify; separate responsibilities and test decisions independently.
 - **Cyclomatic complexity**: 1 function scores 12 — score 4.5 (Medium): becoming harder to understand and test; simplify branching or nesting.
+- **Nesting depth**: 2 findings (2 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
+
+## ruby/cognitive.rb — High (score 7.0)
+
+- **Cognitive complexity**: 1 function scores 21 — score 7.0 (High): complex and difficult to verify; separate responsibilities and test decisions independently.
 - **Nesting depth**: 2 findings (2 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
 
 ## rust/adapter.rs — High (score 7.0)
@@ -757,6 +766,20 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 - **Inversion opportunities**: 1 finding (1 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
 - **Nesting depth**: 1 finding (1 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
 
+## ruby/inversion.rb — Medium (score 5.0)
+
+- **Inversion opportunities**: 2 findings (2 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
+
+## ruby/nesting.rb — Medium (score 5.0)
+
+- **Inversion opportunities**: 2 findings (2 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
+- **Magic values**: 4 findings (4 low) — unnamed literals standing in for a value that deserves a name.
+- **Nesting depth**: 2 findings (2 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
+
+## ruby/parameter_count.rb — Medium (score 5.0)
+
+- **Parameter count**: 1 finding (1 medium) — a function with enough parameters that call sites are easy to get wrong.
+
 ## rust/coherence/active/mod.rs — Medium (score 5.0)
 
 - **File coherence**: 1 finding (1 medium) — the file mixes too many responsibilities (too many functions/imports, or too many large functions) to read as one coherent unit.
@@ -898,6 +921,11 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 - **Primitive obsession**: 5 findings (4 medium, 1 low) — adjacent same-typed values a caller could silently swap without the compiler noticing.
 - **Match opportunities**: 1 finding (1 low) — an if/elif chain on one variable that would read more clearly as a match/switch.
 - **Magic values**: 1 finding (1 low) — unnamed literals standing in for a value that deserves a name.
+
+## ruby/cyclomatic.rb — Medium (score 4.8)
+
+- **Magic values**: 12 findings (12 low) — unnamed literals standing in for a value that deserves a name.
+- **Cyclomatic complexity**: 1 function scores 13 — score 4.8 (Medium): becoming harder to understand and test; simplify branching or nesting.
 
 ## cpp/flat_arms.cpp — Medium (score 4.5)
 
@@ -1144,6 +1172,41 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 
 - **Syntax errors**: 1 finding (1 low) — a file the parser could not read completely, so its other findings may be incomplete.
 
+## ruby/endless_method.rb — Low (score 2.0)
+
+- **Syntax errors**: 1 finding (1 low) — a file the parser could not read completely, so its other findings may be incomplete.
+
+## ruby/logical_control_flow.rb — Low (score 2.0)
+
+- **Logical operator as control flow**: 1 finding (1 low) — &&/|| used to hide an if statement.
+
+## ruby/magic_number.rb — Low (score 2.0)
+
+- **Magic values**: 1 finding (1 low) — unnamed literals standing in for a value that deserves a name.
+
+## ruby/magic_string.rb — Low (score 2.0)
+
+- **Magic values**: 3 findings (3 low) — unnamed literals standing in for a value that deserves a name.
+
+## ruby/match_opportunity.rb — Low (score 2.0)
+
+- **Primitive obsession**: 1 finding (1 low) — adjacent same-typed values a caller could silently swap without the compiler noticing.
+- **Match opportunities**: 1 finding (1 low) — an if/elif chain on one variable that would read more clearly as a match/switch.
+- **Magic values**: 1 finding (1 low) — unnamed literals standing in for a value that deserves a name.
+
+## ruby/opaque_boolean.rb — Low (score 2.0)
+
+- **Opaque boolean literals**: 1 finding (1 low) — a bare true/false at a call site that only makes sense by reading the callee.
+
+## ruby/primitive_obsession.rb — Low (score 2.0)
+
+- **Primitive obsession**: 1 finding (1 low) — adjacent same-typed values a caller could silently swap without the compiler noticing.
+- **Magic values**: 2 findings (2 low) — unnamed literals standing in for a value that deserves a name.
+
+## ruby/syntax_error.rb — Low (score 2.0)
+
+- **Syntax errors**: 1 finding (1 low) — a file the parser could not read completely, so its other findings may be incomplete.
+
 ## rust/cognitive_rules.rs — Low (score 2.0)
 
 - **Primitive obsession**: 2 findings (2 low) — adjacent same-typed values a caller could silently swap without the compiler noticing.
@@ -1228,10 +1291,10 @@ This is the _maximum_ file score, not an average across files — see the note a
 
 | Risk | Files |
 | --- | --- |
-| None | 68 |
-| Low | 64 |
-| Medium | 127 |
-| High | 40 |
+| None | 72 |
+| Low | 72 |
+| Medium | 131 |
+| High | 42 |
 | Critical | 1 |
 
-**3418 total findings** (141 high, 898 medium, 2379 low) — breadth of issues across the scan, independent of peak severity.
+**3462 total findings** (144 high, 909 medium, 2409 low) — breadth of issues across the scan, independent of peak severity.

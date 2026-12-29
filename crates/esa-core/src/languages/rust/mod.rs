@@ -49,6 +49,7 @@ const FUNCTION_SIGNATURE_ITEM: &str = "function_signature_item";
 pub static ADAPTER: LanguageAdapter = LanguageAdapter {
     grammar: Grammar::Rust,
     import_info,
+    is_import: |_, _| true,
     is_re_export,
     is_type_only_import: |_| false,
     is_standard_library_import: is_rust,
@@ -105,7 +106,9 @@ pub static ADAPTER: LanguageAdapter = LanguageAdapter {
         export_statement: None,
         string_literals: &[STRING_LITERAL, "raw_string_literal"],
         block: Some("block"),
+        branch_blocks: &[],
         if_statement: Some(IF_EXPRESSION),
+        unless_statement: None,
         else_clause: Some("else_clause"),
         import_statement: Some("use_declaration"),
         import_from_statement: None,
@@ -125,7 +128,9 @@ pub static ADAPTER: LanguageAdapter = LanguageAdapter {
             "const_item" | "static_item" | "enum_variant"
         )
     },
+    statement_bodies: &[],
     is_default_parameter_value: |_| false,
+    flat_nesting_kinds: |_| &[],
     nesting_control_kinds: &[
         IF_EXPRESSION,
         FOR_EXPRESSION,
@@ -143,6 +148,7 @@ pub static ADAPTER: LanguageAdapter = LanguageAdapter {
     callable_views,
     is_function_definition,
     boolean_operator,
+    is_guard_exit: |_, _| false,
     is_try_else_clause: |_| false,
     dispatch,
     arm_syntax: ARM_SYNTAX,

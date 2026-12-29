@@ -1,0 +1,167 @@
+{
+  "filePath": "ruby/magic_string.rb",
+  "score": 43,
+  "counts": {
+    "low": 3,
+    "medium": 10,
+    "high": 0
+  },
+  "byType": {
+    "cognitive": 3,
+    "complexity": 3,
+    "magic": 3,
+    "parameters": 4
+  },
+  "violations": [
+    {
+      "line": 1,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 7,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 13,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 18,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 8,
+      "column": 23,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic string: \"paid\" is compared/keyed against directly 2 time(s). Consider extracting to a frozen UPPER_CASE constant, or using a frozen constant set of symbols where the strings form a fixed set.",
+      "hotspots": []
+    },
+    {
+      "line": 14,
+      "column": 6,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic string: \"kind\" is compared/keyed against directly 2 time(s). Consider extracting to a frozen UPPER_CASE constant, or using a frozen constant set of symbols where the strings form a fixed set.",
+      "hotspots": []
+    },
+    {
+      "line": 20,
+      "column": 7,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic string: \"void\" is compared/keyed against directly 2 time(s). Consider extracting to a frozen UPPER_CASE constant, or using a frozen constant set of symbols where the strings form a fixed set.",
+      "hotspots": []
+    },
+    {
+      "line": 1,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 2. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 2,
+          "weight": 1
+        },
+        {
+          "line": 3,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 2. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 8,
+          "weight": 1
+        },
+        {
+          "line": 9,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 18,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 1. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 19,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "column": 0,
+      "type": "complexity",
+      "severity": "medium",
+      "message": "High cyclomatic complexity: 3. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 2,
+          "weight": 1
+        },
+        {
+          "line": 3,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "column": 0,
+      "type": "complexity",
+      "severity": "medium",
+      "message": "High cyclomatic complexity: 3. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 8,
+          "weight": 1
+        },
+        {
+          "line": 9,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 18,
+      "column": 0,
+      "type": "complexity",
+      "severity": "medium",
+      "message": "High cyclomatic complexity: 2. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 19,
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

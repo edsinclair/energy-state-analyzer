@@ -3,6 +3,7 @@
 //! Reports an if/else-if chain whose every branch compares the same variable with a literal: a
 //! dispatch that a match or switch statement would state directly and check for exhaustiveness.
 
+use crate::languages::branch_syntax::is_block_kind;
 use std::collections::HashSet;
 
 use esa_grammars::{Node, NodeKind};
@@ -109,7 +110,7 @@ fn discriminants(document: &Document, branch: Node, chain: &[Node]) -> Vec<Strin
     let kinds = &document.language.kinds;
     let pruned = |node: Node| {
         (node != branch && chain.contains(&node))
-            || has_kind(node, kinds.block)
+            || is_block_kind(kinds, node)
             || has_kind(node, kinds.else_clause)
     };
 

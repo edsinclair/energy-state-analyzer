@@ -52,6 +52,7 @@ const CALL_ARGUMENTS: ArgumentList = ArgumentList {
 pub static ADAPTER: LanguageAdapter = LanguageAdapter {
     grammar: Grammar::Erlang,
     import_info,
+    is_import: |_, _| true,
     is_re_export: |_, _, _| false,
     is_type_only_import: |_| false,
     is_standard_library_import: is_erlang,
@@ -90,9 +91,11 @@ pub static ADAPTER: LanguageAdapter = LanguageAdapter {
         export_statement: None,
         string_literals: &[STRING],
         block: Some(CLAUSE_BODY),
+        branch_blocks: &[],
         // decision: an `if` is a clause dispatch, so the detectors that read an if/else tree do
         // not apply. Complexity and nesting see it through the control-flow hooks.
         if_statement: None,
+        unless_statement: None,
         else_clause: None,
         import_statement: Some(IMPORT_ATTRIBUTE),
         import_from_statement: Some(INCLUDE),
@@ -107,12 +110,15 @@ pub static ADAPTER: LanguageAdapter = LanguageAdapter {
             .is_some_and(|parent| parent.kind_name() == "arity")
     },
     is_explicit_constant: |node, _| node.kind_name() == "pp_define",
+    statement_bodies: &[],
     is_default_parameter_value: |_| false,
+    flat_nesting_kinds: |_| &[],
     nesting_control_kinds: &[CASE_EXPR, IF_EXPR, RECEIVE_EXPR, TRY_EXPR],
     decision_kinds: &[CASE_EXPR, IF_EXPR, RECEIVE_EXPR, CATCH_CLAUSE],
     callable_views,
     is_function_definition: |node| node.kind_name() == FUN_DECL,
     boolean_operator,
+    is_guard_exit: |_, _| false,
     is_try_else_clause: |_| false,
     dispatch,
     arm_syntax: ARM_SYNTAX,

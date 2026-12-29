@@ -12,12 +12,13 @@ regex = "1"
 serde_json = { version = "1", features = ["preserve_order"] }
 
 [features]
-default = ["cpp", "csharp", "erlang", "fsharp", "kotlin", "python", "rust", "typescript"]
+default = ["cpp", "csharp", "erlang", "fsharp", "kotlin", "python", "ruby", "rust", "typescript"]
 cpp = ["esa-grammars/cpp"]
 csharp = ["esa-grammars/csharp"]
 erlang = ["esa-grammars/erlang"]
 fsharp = ["esa-grammars/fsharp"]
 kotlin = ["esa-grammars/kotlin"]
 python = ["esa-grammars/python"]
+ruby = ["esa-grammars/ruby"]
 rust = ["esa-grammars/rust"]
 typescript = ["esa-grammars/typescript"]

@@ -166,14 +166,27 @@ fn is_decision_point(document: &Document, literal: Node, above: &[Node], content
 /// A literal is exempt when it stands alone as a statement (a docstring), when it is a template,
 /// when its content is on the allowlist, or when its content is at most one character.
 ///
+/// What a string literal says, without its delimiters.
+///
+/// decision: a literal that is all content has none, as a word of Ruby's `%w[]` list.
+fn content_of(document: &Document, literal: Node) -> String {
+    let text = document.parsed.text_of(literal);
+    let bare = literal.named_child(0).is_some_and(|content| {
+        content.start_byte() == literal.start_byte() && content.end_byte() == literal.end_byte()
+    });
+    if bare {
+        return text;
+    }
+    without_delimiters(&text).unwrap_or(text)
+}
+
 /// invariant: `above` holds the nodes around the literal, the root first.
 fn decision_string(document: &Document, node: Node, above: &[Node]) -> Option<String> {
     let language = document.language;
     if !language.kinds.string_literals.contains(&node.kind_name()) {
         return None;
     }
-    let text = document.parsed.text_of(node);
-    let content = without_delimiters(&text).unwrap_or(text);
+    let content = content_of(document, node);
 
     let standalone = above
         .last()

@@ -1,0 +1,143 @@
+{
+  "filePath": "ruby/match_opportunity.rb",
+  "score": 37,
+  "counts": {
+    "low": 3,
+    "medium": 4,
+    "high": 2
+  },
+  "byType": {
+    "cognitive": 2,
+    "complexity": 2,
+    "magic": 1,
+    "match-opportunity": 1,
+    "parameters": 2,
+    "primitive-obsession": 1
+  },
+  "violations": [
+    {
+      "line": 2,
+      "column": 5,
+      "type": "primitive-obsession",
+      "severity": "low",
+      "message": "Stringly-typed control flow: 'kind' is compared against 3 distinct string literals (a, b, c). Consider a frozen constant set of symbols to catch typos and get exhaustiveness checking.",
+      "hotspots": []
+    },
+    {
+      "line": 2,
+      "column": 2,
+      "type": "match-opportunity",
+      "severity": "low",
+      "message": "This 3-way if/elsif chain all branch on 'kind'. Consider a lookup table, or polymorphism when the value is a type code for clearer, exhaustiveness-checked dispatch.",
+      "hotspots": []
+    },
+    {
+      "line": 1,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 12,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 2 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 17,
+      "column": 16,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 3. Consider extracting to a frozen UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 1,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 3. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 2,
+          "weight": 1
+        },
+        {
+          "line": 4,
+          "weight": 1
+        },
+        {
+          "line": 6,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 3. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 13,
+          "weight": 1
+        },
+        {
+          "line": 15,
+          "weight": 1
+        },
+        {
+          "line": 17,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "column": 0,
+      "type": "complexity",
+      "severity": "high",
+      "message": "High cyclomatic complexity: 4. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 2,
+          "weight": 1
+        },
+        {
+          "line": 4,
+          "weight": 2
+        },
+        {
+          "line": 6,
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "column": 0,
+      "type": "complexity",
+      "severity": "high",
+      "message": "High cyclomatic complexity: 4. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 13,
+          "weight": 1
+        },
+        {
+          "line": 15,
+          "weight": 2
+        },
+        {
+          "line": 17,
+          "weight": 3
+        }
+      ]
+    }
+  ]
+}

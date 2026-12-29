@@ -16,9 +16,10 @@
 //! decision: a dispatch as a whole is never a block. Many arms that each hand over are a table
 //! and read as one; only an arm is measured.
 
+use crate::languages::branch_syntax::is_conditional;
 use std::collections::HashSet;
 
-use esa_grammars::{Node, NodeKind};
+use esa_grammars::Node;
 
 use super::block_steps::{is_block, is_callable, size};
 use super::inversion::guard_candidates;
@@ -27,7 +28,9 @@ use crate::languages::branch_syntax::{chain_branches, loop_body};
 use crate::languages::{CallableView, CognitiveStructure, LanguageAdapter};
 use crate::options::BlockThresholds;
 use crate::test_file::is_test_file;
-use crate::traversal::{Step, code_children, has_kind, named_children, parent_below, walk};
+use crate::traversal::{
+    Step, code_children, has_kind, is_one_of, named_children, parent_below, walk,
+};
 use crate::violation::{Rule, Severity, Violation};
 
 /// What kind of block one is, for the wording of its finding.
@@ -70,7 +73,7 @@ fn branch_anchor<'tree>(
         Some(parent) if parent == conditional && is_first_after_condition(conditional, body) => {
             parent
         }
-        Some(parent) if !has_kind(parent, language.kinds.if_statement) => parent,
+        Some(parent) if !is_conditional(&language.kinds, parent) => parent,
         _ => body,
     }
 }
@@ -202,7 +205,7 @@ fn blocks_of<'tree>(
     if let Some(arms) = arms_of(document, node) {
         return arms;
     }
-    if has_kind(node, language.kinds.if_statement) {
+    if is_conditional(&language.kinds, node) {
         return branches_of(document, node, scan);
     }
     if is_else_of_loop_or_try(language, node) {
@@ -215,7 +218,7 @@ fn blocks_of<'tree>(
             .into_iter()
             .collect();
     }
-    if language.loop_kinds.contains(&node.kind_name()) {
+    if is_one_of(node, language.loop_kinds) {
         return loop_body(language, node)
             .map(|body| Block {
                 construct: Construct::Loop,
@@ -249,7 +252,7 @@ fn blocks_of<'tree>(
 fn is_else_of_loop_or_try(language: &LanguageAdapter, node: Node) -> bool {
     let under_loop = || {
         node.parent()
-            .is_some_and(|parent| language.loop_kinds.contains(&parent.kind_name()))
+            .is_some_and(|parent| is_one_of(parent, language.loop_kinds))
     };
     has_kind(node, language.kinds.else_clause)
         && ((language.is_try_else_clause)(node) || under_loop())

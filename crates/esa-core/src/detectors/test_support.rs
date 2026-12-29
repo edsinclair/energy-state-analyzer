@@ -140,6 +140,15 @@ pub fn erlang_findings(
     findings_in(Grammar::Erlang, "module.erl", detector, source, options)
 }
 
+#[cfg(feature = "ruby")]
+pub fn ruby_findings(
+    detector: fn(&Document) -> Vec<Violation>,
+    source: &str,
+    options: &Options,
+) -> Vec<Reported> {
+    findings_in(Grammar::Ruby, "module.rb", detector, source, options)
+}
+
 /// The findings of one detector for Rust source in a file with a name no test-file rule matches.
 #[cfg(feature = "rust")]
 pub fn rust_findings(
@@ -161,7 +170,7 @@ pub fn fsharp_findings(
 }
 
 #[cfg_attr(not(all_languages), allow(dead_code))]
-fn findings_in(
+pub fn findings_in(
     grammar: Grammar,
     file_name: &str,
     detector: fn(&Document) -> Vec<Violation>,

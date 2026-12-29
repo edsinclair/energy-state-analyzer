@@ -1,0 +1,72 @@
+{
+  "filePath": "ruby/cognitive.rb",
+  "score": 12,
+  "counts": {
+    "low": 0,
+    "medium": 3,
+    "high": 0
+  },
+  "byType": {
+    "cognitive": 1,
+    "nesting": 2
+  },
+  "violations": [
+    {
+      "line": 12,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 21. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 14,
+          "weight": 2
+        },
+        {
+          "line": 16,
+          "weight": 4
+        },
+        {
+          "line": 17,
+          "weight": 5
+        },
+        {
+          "line": 18,
+          "weight": 6
+        },
+        {
+          "line": 18,
+          "weight": 1
+        },
+        {
+          "line": 18,
+          "weight": 1
+        },
+        {
+          "line": 22,
+          "weight": 1
+        },
+        {
+          "line": 24,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 17,
+      "column": 10,
+      "type": "nesting",
+      "severity": "medium",
+      "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 18,
+      "column": 12,
+      "type": "nesting",
+      "severity": "medium",
+      "message": "Excessive nesting depth: 5. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    }
+  ]
+}

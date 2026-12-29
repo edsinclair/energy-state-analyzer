@@ -182,10 +182,18 @@ pub fn named_child_of_kind<'tree>(node: Node<'tree>, kind: &str) -> Option<Node<
         .find(|child| child.kind_name() == kind)
 }
 
+/// Whether a node is of one of these kinds.
+///
+/// invariant: only a named node is. A grammar may give a keyword token the kind of the construct
+/// it opens, as Ruby does with `if`, `case`, and `return`.
+pub fn is_one_of(node: Node, kinds: &[&str]) -> bool {
+    node.is_named() && kinds.contains(&node.kind_name())
+}
+
 /// Whether a node has the kind an adapter names; never, when the adapter names none because
 /// its grammar has no such node.
 pub fn has_kind(node: Node, kind: Option<&str>) -> bool {
-    kind == Some(node.kind_name())
+    kind.is_some_and(|kind| is_one_of(node, &[kind]))
 }
 
 /// The direct named children of a node in source order.

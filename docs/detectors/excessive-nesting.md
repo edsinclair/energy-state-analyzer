@@ -42,6 +42,10 @@ but scores each catch clause instead. Conversely, cognitive complexity accounts 
 operator sequences, `else`, ternary expressions, and labelled jumps, none of which increase the
 excessive-nesting depth by themselves.
 
+In Ruby every block adds a level, as `each` and `do ... end` do. In a test file, and in Rails route
+files (`config/routes.rb` and below `config/routes/`), blocks add none, since they only lay the file
+out; conditionals and loops still count. Modifier `if`, `unless`, `while`, and `until` add a level.
+
 ## Known limitations
 
 The medium/high thresholds default to `3` / `5` and are configured in a project's [`.esaconfig.json`](../configuration.md), so the editor and CLI/CI share them. CLI flags (`--medium-nesting`, `--high-nesting`) can temporarily override them for one scan.

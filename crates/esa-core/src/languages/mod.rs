@@ -17,6 +17,7 @@ mod fsharp;
 mod kotlin;
 mod python;
 pub mod recovery_syntax;
+mod ruby;
 mod rust;
 pub mod standard_library;
 pub mod structure;
@@ -80,7 +81,11 @@ pub struct NodeKinds {
     /// verbatim, or with tripled quotes.
     pub string_literals: &'static [&'static str],
     pub block: Option<&'static str>,
+    /// The other kinds that hold a list of statements, in a grammar with more than one.
+    pub branch_blocks: &'static [&'static str],
     pub if_statement: Option<&'static str>,
+    /// The conditional that runs its body when its condition fails, where the grammar has one.
+    pub unless_statement: Option<&'static str>,
     pub else_clause: Option<&'static str>,
     pub import_statement: Option<&'static str>,
     pub import_from_statement: Option<&'static str>,
@@ -253,6 +258,9 @@ pub struct LanguageAdapter {
     /// The imports an import statement makes.
     pub import_info: fn(Node, &ParsedSource) -> Vec<ImportInfo>,
     /// Whether an import in the named file only passes names on to the file's users.
+    /// Whether a node of an import kind is an import. A grammar without an import statement reads
+    /// one from a call, and most calls are not.
+    pub is_import: fn(Node, &ParsedSource) -> bool,
     pub is_re_export: fn(&str, Node, &ParsedSource) -> bool,
     /// Whether an import statement only names types, so compilation erases it.
     pub is_type_only_import: fn(Node) -> bool,
@@ -330,12 +338,19 @@ pub struct LanguageAdapter {
     /// The text of a numeric literal as plain decimal digits where the grammar's spelling allows
     /// it, for example without a type suffix.
     pub numeric_literal_text: fn(Node, &ParsedSource) -> String,
-    /// Whether the grammar uses this numeric literal as structure and not as a value.
+    /// Whether the grammar uses this numeric literal as structure and not as a value, or the
+    /// syntax around it already says what it is.
     pub is_structural_number: fn(Node, &ParsedSource) -> bool,
     /// Whether this node marks everything inside it as a named compile-time constant.
     pub is_explicit_constant: fn(Node, &ParsedSource) -> bool,
+    /// Node kinds whose statements before the last have their values dropped, in a grammar with
+    /// no expression statement to say so.
+    pub statement_bodies: &'static [&'static str],
     /// Whether this node is the default value of a parameter.
     pub is_default_parameter_value: fn(Node) -> bool,
+    /// The nesting kinds that add no level in this file, given its name: the blocks that lay out
+    /// a test or a configuration file.
+    pub flat_nesting_kinds: fn(&str) -> &'static [&'static str],
     /// Node kinds that open one more level of control-flow nesting.
     pub nesting_control_kinds: &'static [&'static str],
     /// Node kinds that are a decision for cyclomatic complexity, boolean operators excluded.
@@ -349,6 +364,9 @@ pub struct LanguageAdapter {
     /// decision: a hook, not a node kind — several grammars use one binary-expression kind for
     /// every infix operator and only the operator token tells `and`/`or` apart.
     pub boolean_operator: fn(Node, &ParsedSource) -> Option<BooleanOperator>,
+    /// Whether a boolean expression is the language's own way to write a guard that leaves, and
+    /// so is not an `if` in disguise.
+    pub is_guard_exit: fn(Node, &ParsedSource) -> bool,
     /// Whether this node is the `else` of a `try`, which is a decision where other `else`s are not.
     pub is_try_else_clause: fn(Node) -> bool,
     /// The arms of a multi-way decision, and whether an input can match none of them. `None` for
@@ -542,6 +560,7 @@ pub fn adapter_for(grammar: Grammar) -> &'static LanguageAdapter {
         Grammar::Cpp => &cpp::ADAPTER,
         Grammar::Erlang => &erlang::ADAPTER,
         Grammar::Rust => &rust::ADAPTER,
+        Grammar::Ruby => &ruby::ADAPTER,
         Grammar::FSharp => &fsharp::ADAPTER,
     }
 }

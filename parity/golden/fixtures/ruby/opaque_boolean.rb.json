@@ -1,0 +1,22 @@
+{
+  "filePath": "ruby/opaque_boolean.rb",
+  "score": 1,
+  "counts": {
+    "low": 1,
+    "medium": 0,
+    "high": 0
+  },
+  "byType": {
+    "opaque-boolean": 1
+  },
+  "violations": [
+    {
+      "line": 2,
+      "column": 15,
+      "type": "opaque-boolean",
+      "severity": "low",
+      "message": "Opaque boolean literal: a bare 'true' passed positionally among other arguments tells the reader nothing without checking the callee's signature. Name it at the call site with a keyword argument — or better, split into two clearly named functions (e.g. enableX()/disableX()) or use an enum.",
+      "hotspots": []
+    }
+  ]
+}

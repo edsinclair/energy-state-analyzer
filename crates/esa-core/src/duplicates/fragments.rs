@@ -2,6 +2,7 @@
 //!
 //! The pieces of one file that are large enough to compare, each with its outline.
 
+use crate::languages::branch_syntax::is_block_kind;
 use std::collections::VecDeque;
 use std::ops::Range;
 
@@ -60,7 +61,7 @@ impl Listing {
     fn of(node: Node, language: &LanguageAdapter) -> Option<Self> {
         let kind = node.kind_name();
         let chain = language.arm_syntax.chains.contains(&kind);
-        (chain || language.kinds.block == Some(kind)).then(|| Self {
+        (chain || is_block_kind(&language.kinds, node)).then(|| Self {
             statements: VecDeque::new(),
             chain,
         })

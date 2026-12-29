@@ -4,13 +4,14 @@
 //! guard clauses, or failing that, whose conditions nest deeply. Each function gets at most one
 //! finding, anchored at the condition the advice is about.
 
+use crate::languages::branch_syntax;
 use esa_grammars::{Node, NodeKind};
 
 use super::callables::function_definitions;
 use crate::analyze::Document;
 use crate::languages::{CognitiveIncrement, CognitiveStructure, LanguageAdapter};
 use crate::text::is_js_blank;
-use crate::traversal::{children, has_kind, is_comment, named_children};
+use crate::traversal::{children, has_kind, is_comment, is_one_of, named_children};
 use crate::violation::{Rule, Severity, Violation};
 
 // decision: these limits are heuristics of this detector, not published or configurable metric
@@ -28,7 +29,7 @@ const DEEP_CONDITION_LEVELS: usize = 3;
 fn block_child<'tree>(language: &LanguageAdapter, node: Node<'tree>) -> Option<Node<'tree>> {
     children(node)
         .into_iter()
-        .find(|child| has_kind(*child, language.kinds.block))
+        .find(|child| branch_syntax::is_block_kind(&language.kinds, *child))
 }
 
 /// A function's block: a direct child, or a grandchild in a grammar that wraps the block in a
@@ -60,8 +61,7 @@ fn unwrapped<'tree>(language: &LanguageAdapter, node: Node<'tree>) -> Node<'tree
     let [only] = named.as_slice() else {
         return node;
     };
-    let wraps_flow =
-        is_conditional(language, *only) || language.return_kinds.contains(&only.kind_name());
+    let wraps_flow = is_conditional(language, *only) || is_one_of(*only, language.return_kinds);
     if has_kind(node, language.kinds.expression_statement) && wraps_flow {
         *only
     } else {
@@ -70,7 +70,7 @@ fn unwrapped<'tree>(language: &LanguageAdapter, node: Node<'tree>) -> Node<'tree
 }
 
 fn is_conditional(language: &LanguageAdapter, node: Node) -> bool {
-    has_kind(node, language.kinds.if_statement)
+    branch_syntax::is_conditional(&language.kinds, node)
 }
 
 /// Whether a conditional has any alternative: an `else if` branch, an else clause, or a bare
@@ -86,8 +86,7 @@ fn has_else(language: &LanguageAdapter, conditional: Node) -> bool {
 /// Whether a statement ends a function the way a fallback `return` does: a return, or the plain
 /// value a block yields in a language whose blocks have one.
 fn is_fallback(language: &LanguageAdapter, statement: &Node) -> bool {
-    language.return_kinds.contains(&statement.kind_name())
-        || language.tail_value_kinds.contains(&statement.kind_name())
+    is_one_of(*statement, language.return_kinds) || is_one_of(*statement, language.tail_value_kinds)
 }
 
 /// The conditional a function body consists of: its only statement, or its first of two when the

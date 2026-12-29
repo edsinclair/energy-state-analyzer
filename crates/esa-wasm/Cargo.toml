@@ -14,7 +14,7 @@ esa-core = { path = "../esa-core", default-features = false }
 serde_json = { version = "1", features = ["preserve_order"] }
 
 [features]
-default = ["cpp", "csharp", "erlang", "fsharp", "hotspots", "kotlin", "python", "rust", "typescript"]
+default = ["cpp", "csharp", "erlang", "fsharp", "hotspots", "kotlin", "python", "ruby", "rust", "typescript"]
 cpp = ["esa-core/cpp"]
 csharp = ["esa-core/csharp"]
 erlang = ["esa-core/erlang"]
@@ -22,5 +22,6 @@ fsharp = ["esa-core/fsharp"]
 hotspots = []
 kotlin = ["esa-core/kotlin"]
 python = ["esa-core/python"]
+ruby = ["esa-core/ruby"]
 rust = ["esa-core/rust"]
 typescript = ["esa-core/typescript"]

@@ -10,6 +10,9 @@ const TEST_WORD: &str = "test";
 /// The plural, which marks a test directory, and a test file only for Rust.
 const TESTS_WORD: &str = "tests";
 const RUST_SUFFIX: &str = ".rs";
+/// The word RSpec marks its tests and their directory with.
+const SPEC_WORD: &str = "spec";
+const RUBY_SUFFIXES: [&str; 2] = [".rb", ".rake"];
 /// Characters that separate the words of a file name stem.
 const WORD_SEPARATORS: [char; 4] = [' ', '_', '-', '.'];
 
@@ -41,7 +44,8 @@ fn words(stem: &str) -> Vec<String> {
 }
 
 /// Whether a path names a test file: any path segment is `test` or `tests` in any letter case, or
-/// the file name's stem starts or ends with the word `test` (for a `.rs` file, also `tests`).
+/// the file name's stem starts or ends with the word `test` (for a `.rs` file, also `tests`). For a
+/// Ruby file, `spec` marks a test as well, as a segment or a word.
 ///
 /// invariant: every segment of the path as given counts, so the answer for an absolute path also
 /// depends on the directories above the project.
@@ -53,17 +57,26 @@ pub fn is_test_file(path: &str) -> bool {
         .collect();
     let is_test_directory =
         |segment: &&str| matches!(segment.to_lowercase().as_str(), TEST_WORD | TESTS_WORD);
-    if segments.iter().any(is_test_directory) {
+    let base_name = segments.last().copied().unwrap_or("");
+    let lower_name = base_name.to_lowercase();
+    let is_ruby_file = RUBY_SUFFIXES
+        .iter()
+        .any(|suffix| lower_name.ends_with(suffix));
+    let is_spec = |word: &str| is_ruby_file && word.eq_ignore_ascii_case(SPEC_WORD);
+    if segments
+        .iter()
+        .any(|segment| is_test_directory(segment) || is_spec(segment))
+    {
         return true;
     }
 
-    let base_name = segments.last().copied().unwrap_or("");
     let stem = match base_name.rfind('.') {
         Some(extension_start) if extension_start > 0 => &base_name[..extension_start],
         _ => base_name,
     };
-    let is_rust_file = base_name.to_lowercase().ends_with(RUST_SUFFIX);
-    let is_test_word = |word: &String| word == TEST_WORD || (is_rust_file && word == TESTS_WORD);
+    let is_rust_file = lower_name.ends_with(RUST_SUFFIX);
+    let is_test_word =
+        |word: &String| word == TEST_WORD || (is_rust_file && word == TESTS_WORD) || is_spec(word);
 
     let words = words(stem);
     words.first().is_some_and(is_test_word) || words.last().is_some_and(is_test_word)

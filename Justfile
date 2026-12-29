@@ -100,7 +100,7 @@ wasm-parity: wasm
 one-language-check:
     #!/bin/sh
     set -eu
-    for language in cpp csharp erlang fsharp kotlin python rust typescript; do
+    for language in cpp csharp erlang fsharp kotlin python ruby rust typescript; do
         echo "one language: $language"
         cargo test --quiet -p esa-grammars -p esa-core -p esa-wasm --no-default-features --features "$language"
     done
