@@ -18,7 +18,7 @@ _Scores use the familiar [CVSS 0–10 severity bands](https://www.first.org/cvss
 
 _Cyclomatic complexity describes independent control-flow paths; cognitive complexity estimates reading effort. The report applies the same numeric curve to both as a prioritization heuristic, not evidence that they measure equivalent effort. A file with no complexity violations instead gets a fixed score from its worst other finding (Low 2.0 / Medium 5.0 / High 7.5)._
 
-**296 files scanned** — 66 with no findings, 230 flagged
+**300 files scanned** — 68 with no findings, 232 flagged
 
 ## python/anonymous_callable_analysis.py — Critical (score 10.0)
 
@@ -318,6 +318,10 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 - **Cognitive complexity**: 1 function scores 17 — score 6.0 (Medium): becoming harder to understand and test; simplify branching or nesting.
 - **Cyclomatic complexity**: 2 functions score 17, 12 (worst: 17) — score 6.0 (Medium): becoming harder to understand and test; simplify branching or nesting.
 
+## javascript/panel.jsx — Medium (score 6.0)
+
+- **Cognitive complexity**: 1 function scores 17 — score 6.0 (Medium): becoming harder to understand and test; simplify branching or nesting.
+
 ## kotlin/CyclomaticComplexity.kt — Medium (score 6.0)
 
 - **Primitive obsession**: 2 findings (2 low) — adjacent same-typed values a caller could silently swap without the compiler noticing.
@@ -538,6 +542,18 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 ## fsharp/coherence/SiblingImports.fs — Medium (score 5.0)
 
 - **File coherence**: 1 finding (1 medium) — the file mixes too many responsibilities (too many functions/imports, or too many large functions) to read as one coherent unit.
+
+## javascript/rules.js — Medium (score 5.0)
+
+- **Primitive obsession**: 1 finding (1 low) — adjacent same-typed values a caller could silently swap without the compiler noticing.
+- **Parse, don't validate**: 1 finding (1 low) — a checked property that is not preserved in the returned type.
+- **Opaque boolean literals**: 1 finding (1 low) — a bare true/false at a call site that only makes sense by reading the callee.
+- **Logical operator as control flow**: 1 finding (1 low) — &&/|| used to hide an if statement.
+- **Match opportunities**: 1 finding (1 low) — an if/elif chain on one variable that would read more clearly as a match/switch.
+- **Inversion opportunities**: 1 finding (1 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
+- **Parameter count**: 1 finding (1 medium) — a function with enough parameters that call sites are easy to get wrong.
+- **Magic values**: 2 findings (2 low) — unnamed literals standing in for a value that deserves a name.
+- **Nesting depth**: 1 finding (1 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
 
 ## kotlin/AnonymousCallables.kt — Medium (score 5.0)
 
@@ -1212,10 +1228,10 @@ This is the _maximum_ file score, not an average across files — see the note a
 
 | Risk | Files |
 | --- | --- |
-| None | 66 |
+| None | 68 |
 | Low | 64 |
-| Medium | 125 |
+| Medium | 127 |
 | High | 40 |
 | Critical | 1 |
 
-**3407 total findings** (141 high, 894 medium, 2372 low) — breadth of issues across the scan, independent of peak severity.
+**3418 total findings** (141 high, 898 medium, 2379 low) — breadth of issues across the scan, independent of peak severity.

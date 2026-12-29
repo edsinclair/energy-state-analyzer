@@ -1,0 +1,502 @@
+{
+  "filePath": "javascript/rules.js",
+  "score": 201,
+  "counts": {
+    "low": 7,
+    "medium": 26,
+    "high": 10
+  },
+  "byType": {
+    "cognitive": 7,
+    "complexity": 7,
+    "inversion": 1,
+    "logical-control-flow": 1,
+    "magic": 2,
+    "match-opportunity": 1,
+    "nesting": 7,
+    "opaque-boolean": 1,
+    "parameters": 14,
+    "parse-dont-validate": 1,
+    "primitive-obsession": 1
+  },
+  "violations": [
+    {
+      "line": 47,
+      "column": 8,
+      "type": "primitive-obsession",
+      "severity": "low",
+      "message": "Stringly-typed control flow: 'event.type' is compared against 4 distinct string literals (archived, created, deleted, updated). Consider a frozen object of named constants to catch typos and get exhaustiveness checking.",
+      "hotspots": []
+    },
+    {
+      "line": 81,
+      "column": 4,
+      "type": "parse-dont-validate",
+      "severity": "low",
+      "message": "Parse, don't validate: 'name' is checked but success returns no useful value. Consider returning the parsed value from a parsing function, so the type preserves the checked property instead of requiring callers to remember it.",
+      "hotspots": []
+    },
+    {
+      "line": 71,
+      "column": 19,
+      "type": "opaque-boolean",
+      "severity": "low",
+      "message": "Opaque boolean literal: a bare 'true' passed positionally among other arguments tells the reader nothing without checking the callee's signature. Name it at the call site with an object-literal field — or better, split into two clearly named functions (e.g. enableX()/disableX()) or use an enum.",
+      "hotspots": []
+    },
+    {
+      "line": 93,
+      "column": 4,
+      "type": "logical-control-flow",
+      "severity": "low",
+      "message": "If-statement disguised as '||'. Consider an explicit if-statement instead.",
+      "hotspots": []
+    },
+    {
+      "line": 47,
+      "column": 4,
+      "type": "match-opportunity",
+      "severity": "low",
+      "message": "This 4-way if/else if chain all branch on 'event.type'. Consider a switch statement for clearer, exhaustiveness-checked dispatch.",
+      "hotspots": []
+    },
+    {
+      "line": 60,
+      "column": 4,
+      "type": "inversion",
+      "severity": "medium",
+      "message": "This condition encloses most of the function. Consider a guard clause to bring the main operation to the top level, preserving the existing return values and fallthrough behavior.",
+      "hotspots": []
+    },
+    {
+      "line": 4,
+      "column": 0,
+      "type": "parameters",
+      "severity": "high",
+      "message": "Parameter explosion: 6 parameters. Group related parameters into one object parameter, or split the function.",
+      "hotspots": []
+    },
+    {
+      "line": 9,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 2 parameters. Group related parameters into one object parameter, or split the function.",
+      "hotspots": []
+    },
+    {
+      "line": 14,
+      "column": 21,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into one object parameter, or split the function.",
+      "hotspots": []
+    },
+    {
+      "line": 29,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into one object parameter, or split the function.",
+      "hotspots": []
+    },
+    {
+      "line": 41,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into one object parameter, or split the function.",
+      "hotspots": []
+    },
+    {
+      "line": 46,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into one object parameter, or split the function.",
+      "hotspots": []
+    },
+    {
+      "line": 59,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into one object parameter, or split the function.",
+      "hotspots": []
+    },
+    {
+      "line": 70,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into one object parameter, or split the function.",
+      "hotspots": []
+    },
+    {
+      "line": 75,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into one object parameter, or split the function.",
+      "hotspots": []
+    },
+    {
+      "line": 80,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into one object parameter, or split the function.",
+      "hotspots": []
+    },
+    {
+      "line": 87,
+      "column": 0,
+      "type": "parameters",
+      "severity": "high",
+      "message": "Parameter explosion: 3 parameters. Group related parameters into one object parameter, or split the function.",
+      "hotspots": []
+    },
+    {
+      "line": 92,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 2 parameters. Group related parameters into one object parameter, or split the function.",
+      "hotspots": []
+    },
+    {
+      "line": 103,
+      "column": 13,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into one object parameter, or split the function.",
+      "hotspots": []
+    },
+    {
+      "line": 106,
+      "column": 37,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 2 parameters. Group related parameters into one object parameter, or split the function.",
+      "hotspots": []
+    },
+    {
+      "line": 30,
+      "column": 22,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic string: \"administrator\" is compared/keyed against directly 2 time(s). Consider extracting to a named const, or using a frozen object of named constants where the strings form a fixed set.",
+      "hotspots": []
+    },
+    {
+      "line": 31,
+      "column": 28,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 4096. Consider extracting to a named const.",
+      "hotspots": []
+    },
+    {
+      "line": 14,
+      "column": 21,
+      "type": "cognitive",
+      "severity": "high",
+      "message": "High cognitive complexity: 15. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 15,
+          "weight": 1
+        },
+        {
+          "line": 16,
+          "weight": 2
+        },
+        {
+          "line": 17,
+          "weight": 3
+        },
+        {
+          "line": 18,
+          "weight": 4
+        },
+        {
+          "line": 19,
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "line": 29,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 2. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 30,
+          "weight": 1
+        },
+        {
+          "line": 33,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 46,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 4. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 47,
+          "weight": 1
+        },
+        {
+          "line": 49,
+          "weight": 1
+        },
+        {
+          "line": 51,
+          "weight": 1
+        },
+        {
+          "line": 53,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 59,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 1. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 60,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 80,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 1. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 81,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 87,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 1. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 88,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 92,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 1. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 93,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "column": 21,
+      "type": "complexity",
+      "severity": "high",
+      "message": "High cyclomatic complexity: 6. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 15,
+          "weight": 1
+        },
+        {
+          "line": 16,
+          "weight": 2
+        },
+        {
+          "line": 17,
+          "weight": 3
+        },
+        {
+          "line": 18,
+          "weight": 4
+        },
+        {
+          "line": 19,
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "line": 29,
+      "column": 0,
+      "type": "complexity",
+      "severity": "medium",
+      "message": "High cyclomatic complexity: 3. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 30,
+          "weight": 1
+        },
+        {
+          "line": 33,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 46,
+      "column": 0,
+      "type": "complexity",
+      "severity": "high",
+      "message": "High cyclomatic complexity: 5. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 47,
+          "weight": 1
+        },
+        {
+          "line": 49,
+          "weight": 2
+        },
+        {
+          "line": 51,
+          "weight": 3
+        },
+        {
+          "line": 53,
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "line": 59,
+      "column": 0,
+      "type": "complexity",
+      "severity": "medium",
+      "message": "High cyclomatic complexity: 2. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 60,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 80,
+      "column": 0,
+      "type": "complexity",
+      "severity": "medium",
+      "message": "High cyclomatic complexity: 2. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 81,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 87,
+      "column": 0,
+      "type": "complexity",
+      "severity": "medium",
+      "message": "High cyclomatic complexity: 2. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 88,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 92,
+      "column": 0,
+      "type": "complexity",
+      "severity": "medium",
+      "message": "High cyclomatic complexity: 2. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 93,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 16,
+      "column": 8,
+      "type": "nesting",
+      "severity": "medium",
+      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 17,
+      "column": 12,
+      "type": "nesting",
+      "severity": "high",
+      "message": "Excessive nesting depth: 2. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 18,
+      "column": 16,
+      "type": "nesting",
+      "severity": "high",
+      "message": "Excessive nesting depth: 3. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 19,
+      "column": 20,
+      "type": "nesting",
+      "severity": "high",
+      "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 49,
+      "column": 11,
+      "type": "nesting",
+      "severity": "medium",
+      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 51,
+      "column": 11,
+      "type": "nesting",
+      "severity": "high",
+      "message": "Excessive nesting depth: 2. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 53,
+      "column": 11,
+      "type": "nesting",
+      "severity": "high",
+      "message": "Excessive nesting depth: 3. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    }
+  ]
+}
