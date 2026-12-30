@@ -16,6 +16,12 @@ const NATIVE = resolve("target/release/esa");
 const CORPUS = resolve("src/test/fixtures");
 const CONFIG_FILE = join(MODULES, "check.esaconfig.json");
 const DIFFERENCES_SHOWN = 10;
+// A module returns its response as one packed 64-bit value: the address shifted left by 32, with
+// the length in the low half, as crates/esa-wasm/src/abi.rs describes.
+const ADDRESS_SHIFT = 32n;
+const LENGTH_MASK = 0xffffffffn;
+// The native report for the whole fixture corpus is large; hold a gigabyte of it.
+const MAX_OUTPUT_BYTES = 1 << 30;
 
 const strict = (mediumThreshold, highThreshold) => ({ mediumThreshold, highThreshold });
 // `disabled` and `enabled` name editor settings for the modules; `disable` and `enable` name the
@@ -70,8 +76,8 @@ function load(file) {
     analyze: (request) =>
       withText(JSON.stringify(request), (requestAddress, requestLength) => {
         const packed = wasm.esa_analyze(requestAddress, requestLength);
-        const address = Number(packed >> 32n);
-        const length = Number(packed & 0xffffffffn);
+        const address = Number(packed >> ADDRESS_SHIFT);
+        const length = Number(packed & LENGTH_MASK);
         const response = decoder.decode(new Uint8Array(wasm.memory.buffer, address, length));
         wasm.esa_free(address, length);
         return JSON.parse(response);
@@ -106,7 +112,7 @@ function nativeReport(run) {
     output = execFileSync(NATIVE, flags, {
       cwd: CORPUS,
       encoding: "utf8",
-      maxBuffer: 1 << 30,
+      maxBuffer: MAX_OUTPUT_BYTES,
     });
   } catch (failure) {
     // Exit code 1 means findings, which the fixtures are full of; the report is still printed.
@@ -125,21 +131,27 @@ function moduleReport(run, modules, files) {
     const module = modules.find((candidate) => candidate.handles(path));
     if (!module) continue;
     filesScanned += 1;
-    // Like the native analyzer, a module knows a file by its path from the working directory.
-    const filePath = relative(CORPUS, path);
-    const response = module.analyze({
-      fileName: filePath,
-      source: readFileSync(path, "utf8"),
-      config: run.config,
-      includeTestFiles: run.includeTestFiles,
-      disabled: run.disabled ?? [],
-      enabled: run.enabled ?? [],
-    });
-    if (response.error) throw new Error(`${path}: ${response.error}`);
-    const [file] = response.report.files;
-    if (file) byPath.set(filePath, { ...file, filePath });
+    const report = analyzeWithModule(module, run, path);
+    if (report) byPath.set(report.filePath, report);
   }
   return { byPath, filesScanned };
+}
+
+/** The module's report for one file under the run's options, or null when the module reports none. */
+function analyzeWithModule(module, run, path) {
+  // Like the native analyzer, a module knows a file by its path from the working directory.
+  const filePath = relative(CORPUS, path);
+  const response = module.analyze({
+    fileName: filePath,
+    source: readFileSync(path, "utf8"),
+    config: run.config,
+    includeTestFiles: run.includeTestFiles,
+    disabled: run.disabled ?? [],
+    enabled: run.enabled ?? [],
+  });
+  if (response.error) throw new Error(`${path}: ${response.error}`);
+  const [file] = response.report.files;
+  return file ? { ...file, filePath } : null;
 }
 
 mkdirSync(MODULES, { recursive: true });
@@ -151,8 +163,8 @@ if (moduleFiles.length === 0) {
 const modules = moduleFiles.map((name) => load(join(MODULES, name)));
 const files = filesBeneath(CORPUS);
 
-let differing = 0;
-for (const run of RUNS) {
+/** One run of the comparison: the paths whose reports differ between the two engines, and why. */
+function compareRun(run, modules, files) {
   const native = nativeReport(run);
   const fromModules = moduleReport(run, modules, files);
   const paths = new Set([...native.byPath.keys(), ...fromModules.byPath.keys()]);
@@ -162,12 +174,18 @@ for (const run of RUNS) {
   if (native.filesScanned !== fromModules.filesScanned) {
     different.push(`(files analyzed: native ${native.filesScanned}, modules ${fromModules.filesScanned})`);
   }
-  if (different.length === 0) {
-    console.log(`wasm parity: ${run.name}: ${fromModules.filesScanned} files, ${paths.size} reports are identical`);
+  return { different, files: fromModules.filesScanned, paths: paths.size };
+}
+
+let differing = 0;
+for (const run of RUNS) {
+  const result = compareRun(run, modules, files);
+  if (result.different.length === 0) {
+    console.log(`wasm parity: ${run.name}: ${result.files} files, ${result.paths} reports are identical`);
   } else {
     differing += 1;
-    console.error(`wasm parity: ${run.name}: ${different.length} differences`);
-    for (const path of different.slice(0, DIFFERENCES_SHOWN)) console.error(`  ${path}`);
+    console.error(`wasm parity: ${run.name}: ${result.different.length} differences`);
+    for (const path of result.different.slice(0, DIFFERENCES_SHOWN)) console.error(`  ${path}`);
   }
 }
 process.exit(differing === 0 ? 0 : 1);
