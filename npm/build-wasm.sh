@@ -5,7 +5,8 @@
 #   npm/build-wasm.sh
 #
 # Needs the Rust target `wasm32-wasip1` (`rustup target add wasm32-wasip1`), a `clang` that can
-# emit WebAssembly, and Node. The module is not committed; `npm run bundle` builds it.
+# emit WebAssembly, and Node. On macOS it also needs an LLVM `ar` (`rustup component add
+# llvm-tools`), which it finds itself. The module is not committed; `npm run bundle` builds it.
 set -eu
 
 target=wasm32-wasip1
@@ -22,6 +23,16 @@ headers=$(cargo metadata --format-version 1 --filter-platform "$target" | node -
   console.log(require("path").join(require("path").dirname(crate.manifest_path), "wasm", "include"));
 ')
 [ -d "$headers" ] || { echo "build-wasm: no C headers at $headers" >&2; exit 1; }
+
+# Apple's `ar` silently drops WebAssembly objects, leaving empty archives and "undefined symbol"
+# link errors. Use an LLVM `ar` when there is one: Homebrew's `llvm`, or the `llvm-tools` rustup
+# component (`rustup component add llvm-tools`). GNU `ar`, as on Linux, needs no help.
+if [ "$(uname -s)" = Darwin ] && [ -z "${AR_wasm32_wasip1:-}" ]; then
+  llvm_ar=$(command -v llvm-ar || true)
+  [ -n "$llvm_ar" ] || llvm_ar=$(ls "$(rustc --print sysroot)"/lib/rustlib/*/bin/llvm-ar 2>/dev/null | head -n 1 || true)
+  [ -n "$llvm_ar" ] || { echo "build-wasm: on macOS this needs llvm-ar (rustup component add llvm-tools)" >&2; exit 1; }
+  export AR_wasm32_wasip1="$llvm_ar"
+fi
 
 cargo build --quiet --package esa-cli --target "$target" --profile dist \
   --config "env.CFLAGS_wasm32_wasip1=\"-nostdlibinc -I$headers -include stddef.h -Dstatic_assert=_Static_assert\""
