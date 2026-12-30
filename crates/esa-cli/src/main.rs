@@ -64,7 +64,7 @@ Options: --config <path> (read this .esaconfig.json instead of searching upward 
          --enable <rules> (rules that are off by default: impedance-mismatch)
          --include-test-files (also flag magic numbers, magic strings, and opaque booleans in test files)
          --help, --version
-Exit codes: 0 no finding at or above --fail-on, 1 such a finding or a worsened file, 2 usage or configuration error";
+Exit codes: 0 no finding at or above --fail-on, 1 such a finding or a worsened file, 2 usage or configuration error, 3 a failed run (a file that could not be read or analyzed, a failed git command, or an unknown base ref)";
 
 /// The name messages call the program by: the command the documentation teaches. The binary
 /// itself is `esa`, and the package also installs it as `energy-state-cli`.
@@ -82,7 +82,7 @@ const EXIT_FAILURE: u8 = 3;
 enum Failure {
     /// The request cannot be run as given: exit code 2.
     Usage(String),
-    /// The request was valid but a file could not be read or analyzed: exit code 1.
+    /// The request was valid but a file could not be read or analyzed: exit code 3.
     Analysis(String),
 }
 
