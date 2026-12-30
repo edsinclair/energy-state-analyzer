@@ -97,6 +97,19 @@ fn deleted_files(base_ref: &str, directory: &Path) -> Result<Vec<String>, Failur
     git_paths(base_ref, directory, &["--no-renames", "--diff-filter=D"])
 }
 
+/// The commit where `base_ref` and `HEAD` diverged: the commit the changed-file list starts
+/// from, and the commit the base scores are read at.
+///
+/// decision: the merge base, not the tip of `base_ref`. When the base branch moves after the
+/// fork, reading at its tip scores the base at a commit the changed-file list never started
+/// from: a branch that left a file alone can look worsened, and a real worsening can look
+/// unchanged or improved. `git diff <ref>...HEAD` lists from this commit, so the scores must
+/// come from it too.
+fn merge_base(base_ref: &str, directory: &Path) -> Result<String, Failure> {
+    let output = host::git_text(&["merge-base", base_ref, "HEAD"], directory)?;
+    Ok(String::from_utf8_lossy(&output).trim().to_owned())
+}
+
 /// What tells `git show` that a path is relative to the working directory. Without it the path
 /// is read from the repository's root.
 const FROM_WORKING_DIRECTORY: &str = "./";
@@ -108,21 +121,23 @@ struct Candidate {
     path: PathBuf,
 }
 
-/// A file's content at the base revision, or `None` when the revision has no such file.
+/// A file's content at the merge base, or `None` when that commit has no such file.
 ///
 /// invariant: the file is looked up by its path from `directory`, wherever `directory` is in
 /// the repository.
-/// invariant: the revision is known to exist (`verify_base`), so a `git show` that fails means
+/// invariant: `base` is the merge base of the base ref and `HEAD` (`merge_base`), the commit
+/// the changed-file list starts from, so the scores compare like with like even when the base
+/// branch has moved since the fork. It is known to exist, so a `git show` that fails means
 /// the file is not in it.
 /// decision: a missing base version is the normal case of an added or renamed file, so git's
 /// own complaint is discarded and one line says how the file is treated.
-fn read_at(base_ref: &str, file: &Candidate, directory: &Path) -> Result<Option<Vec<u8>>, Failure> {
+fn read_at(base: &str, file: &Candidate, directory: &Path) -> Result<Option<Vec<u8>>, Failure> {
     let from_directory = paths::slash_separated(&paths::relative(directory, &file.path));
-    let object = format!("{base_ref}:{FROM_WORKING_DIRECTORY}{from_directory}");
+    let object = format!("{base}:{FROM_WORKING_DIRECTORY}{from_directory}");
     let output = host::git_output(&["show", &object], directory)?;
     if !output.success {
         eprintln!(
-            "{NAME}: could not read {} at {base_ref} (new file or rename) — treating as new",
+            "{NAME}: could not read {} at {base} (new file or rename) — treating as new",
             file.reported
         );
     }
@@ -178,6 +193,7 @@ pub fn compare(
 ) -> Result<Vec<DiffEntry>, Failure> {
     let directory = comparison.root.directory;
     verify_base(comparison.base_ref, directory)?;
+    let base = merge_base(comparison.base_ref, directory)?;
     let (mut bases, mut heads) = (Vec::new(), Vec::new());
     for file in candidates(comparison)? {
         let project = projects.of(&file.path).map_err(Failure::Usage)?;
@@ -191,7 +207,7 @@ pub fn compare(
         let head =
             read_and_analyze(names, &file.path, &project.options).map_err(Failure::Analysis)?;
         heads.push(score_of(&file.reported, &head));
-        if let Some(source) = read_at(comparison.base_ref, &file, directory)? {
+        if let Some(source) = read_at(&base, &file, directory)? {
             let base =
                 analyze_named(names, &source, &project.options).map_err(Failure::Analysis)?;
             bases.push(score_of(&file.reported, &base));
@@ -205,6 +221,7 @@ fn deleted_base_score(
     comparison: &Comparison,
     projects: &mut Projects,
     reported: String,
+    base: &str,
 ) -> Result<usize, Failure> {
     let root = comparison.root;
     let path = paths::resolve(root.directory, &reported);
@@ -217,7 +234,7 @@ fn deleted_base_score(
         return Ok(0);
     }
     let file = Candidate { reported, path };
-    let Some(source) = read_at(comparison.base_ref, &file, root.directory)? else {
+    let Some(source) = read_at(base, &file, root.directory)? else {
         return Ok(0);
     };
     let names = FileNames {
@@ -264,8 +281,12 @@ pub fn codebase_total(
             base += entry.base_score().unwrap_or(0) as i64 - entry.head_score as i64;
         }
     }
-    for reported in deleted_files(comparison.base_ref, directory)? {
-        base += deleted_base_score(comparison, projects, reported)? as i64;
+    let deleted = deleted_files(comparison.base_ref, directory)?;
+    if !deleted.is_empty() {
+        let base_commit = merge_base(comparison.base_ref, directory)?;
+        for reported in deleted {
+            base += deleted_base_score(comparison, projects, reported, &base_commit)? as i64;
+        }
     }
     Ok(Some(CodebaseTotal {
         base: usize::try_from(base).unwrap_or(0),
@@ -286,6 +307,10 @@ mod tests {
     use crate::test_support::{Scratch, scratch_directory};
 
     const DEEP: &str = "def f(a, b):\n    if a:\n        if b:\n            if a > b:\n                if a > 2:\n                    return b\n    return a\n";
+    /// The same shape as `DEEP` under other names: the same score, a different file.
+    const DEEP_OTHER_NAMES: &str = "def g(x, y):\n    if x:\n        if y:\n            if x > y:\n                if x > 2:\n                    return y\n    return x\n";
+    /// One level deeper than `DEEP`: a higher score, a different file.
+    const DEEPER: &str = "def f(a, b):\n    if a:\n        if b:\n            if a > b:\n                if a > 2:\n                    if a > 3:\n                        return b\n    return a\n";
     const FLAT: &str = "def f(a, b):\n    return a\n";
 
     fn git(directory: &Path, arguments: &[&str]) {
@@ -496,6 +521,87 @@ mod tests {
         assert_eq!(found, ["added.py New", "better.py Improved(4)"]);
     }
 
+    /// What each side of a moved-base repository writes to `file.py`.
+    ///
+    /// decision: the three contents are one type, not three `&str` parameters: the helper takes
+    /// a name and this, so a caller cannot swap two contents by swapping two arguments.
+    struct MovedBase<'a> {
+        common: &'a str,
+        feature: &'a str,
+        moved: &'a str,
+    }
+
+    /// A repository whose base branch moved after the fork: `main` and `feature` share one
+    /// commit, `feature` writes `texts.feature` to `file.py`, and then `main` writes
+    /// `texts.moved` to the same file. The repository is left on `feature`.
+    fn moved_base_repository(name: &str, texts: MovedBase<'_>) -> Scratch {
+        let directory = scratch_directory(name);
+        git(&directory, &["init", "-q", "-b", "main"]);
+        write(&directory.join("file.py"), texts.common);
+        git(&directory, &["add", "-A"]);
+        git(&directory, &["commit", "-q", "-m", "common"]);
+        git(&directory, &["checkout", "-q", "-b", "feature"]);
+        write(&directory.join("file.py"), texts.feature);
+        git(&directory, &["add", "-A"]);
+        git(&directory, &["commit", "-q", "-m", "feature"]);
+        git(&directory, &["checkout", "-q", "main"]);
+        write(&directory.join("file.py"), texts.moved);
+        git(&directory, &["add", "-A"]);
+        git(&directory, &["commit", "-q", "-m", "main moved"]);
+        git(&directory, &["checkout", "-q", "feature"]);
+        directory
+    }
+
+    #[test]
+    fn a_base_branch_that_improved_the_file_after_the_fork_does_not_make_it_look_worsened() {
+        let directory = moved_base_repository(
+            "diff-base-moved-improved",
+            MovedBase {
+                common: DEEP,
+                feature: &format!("{DEEP}# note\n"),
+                moved: FLAT,
+            },
+        );
+        // The merge base holds `DEEP` and a comment leaves its score alone, so the file is
+        // unchanged against it. Read at the moved base tip (`FLAT`), the same comparison would
+        // report the file worsened.
+        let found = names(compared(&directory, "main", &[], &[]).unwrap());
+        assert_eq!(found, ["file.py Unchanged(4)"]);
+    }
+
+    #[test]
+    fn a_base_branch_that_worsened_the_file_after_the_fork_still_shows_the_worsening() {
+        let directory = moved_base_repository(
+            "diff-base-moved-worsened",
+            MovedBase {
+                common: FLAT,
+                feature: DEEP,
+                moved: DEEPER,
+            },
+        );
+        // The merge base holds `FLAT`; against it the branch worsened the file. Read at the
+        // moved base tip, where the file scores worse than on the branch, the comparison would
+        // report the branch improved it.
+        let found = names(compared(&directory, "main", &[], &[]).unwrap());
+        assert_eq!(found, ["file.py Worsened(0)"]);
+    }
+
+    #[test]
+    fn a_base_branch_that_worsened_the_file_as_much_as_the_branch_still_shows_the_worsening() {
+        let directory = moved_base_repository(
+            "diff-base-moved-equal",
+            MovedBase {
+                common: FLAT,
+                feature: DEEP,
+                moved: DEEP_OTHER_NAMES,
+            },
+        );
+        // The moved base tip holds the same score as the branch, but at the merge base the file
+        // was `FLAT`: the branch worsened it, and the tip reading would call it unchanged.
+        let found = names(compared(&directory, "main", &[], &[]).unwrap());
+        assert_eq!(found, ["file.py Worsened(0)"]);
+    }
+
     /// The problem a comparison fails with.
     fn failure(directory: &Path, base_ref: &str, paths: &[&str]) -> Failure {
         compared(directory, base_ref, paths, &[]).expect_err("expected a failed run")
@@ -619,6 +725,31 @@ mod tests {
         assert!(total.head > 0);
         assert_eq!(total.base, 2 * total.head);
         assert_eq!(total_of(&directory, &["stays.py"]), None);
+    }
+
+    #[test]
+    fn the_total_reads_a_deleted_file_at_the_merge_base_not_at_the_moved_base_tip() {
+        let directory = scratch_directory("diff-total-base-moved");
+        git(&directory, &["init", "-q", "-b", "main"]);
+        write(&directory.join("stays.py"), DEEP);
+        write(&directory.join("gone.py"), DEEP);
+        git(&directory, &["add", "-A"]);
+        git(&directory, &["commit", "-q", "-m", "common"]);
+        git(&directory, &["checkout", "-q", "-b", "feature"]);
+        fs::remove_file(directory.join("gone.py")).unwrap();
+        git(&directory, &["add", "-A"]);
+        git(&directory, &["commit", "-q", "-m", "feature"]);
+        git(&directory, &["checkout", "-q", "main"]);
+        write(&directory.join("gone.py"), FLAT);
+        git(&directory, &["add", "-A"]);
+        git(&directory, &["commit", "-q", "-m", "main moved"]);
+        git(&directory, &["checkout", "-q", "feature"]);
+
+        let total = total_of(&directory, &[]).unwrap();
+        // The deleted file scores `DEEP` at the merge base. Read at the moved base tip
+        // (`FLAT`, score 0), the base total would equal the head total and lose the deletion.
+        assert_eq!(total.files, 1);
+        assert_eq!(total.base, 2 * total.head);
     }
 
     #[test]
