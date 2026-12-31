@@ -48,3 +48,42 @@ def flaggedTryNesting(x):
             return 0
     except Exception:
         return 0
+
+
+# clean — not flagged by nesting: an elif chain is one level
+def cleanElifChain(items):
+    total = 0
+    for item in items:
+        if item == 1:
+            total += 1
+        elif item == 2:
+            total += 2
+        elif item == 3:
+            total += 3
+        elif item == 4:
+            total += 4
+        elif item == 5:
+            total += 5
+        elif item == 6:
+            total += 6
+        elif item == 7:
+            total += 7
+    return total
+
+
+# flagged — nesting (medium): an if inside an else block is a level
+def flaggedNestedElse(items):
+    total = 0
+    for item in items:
+        if item == 1:
+            total += 1
+        else:
+            if item == 2:
+                total += 2
+            else:
+                if item == 3:
+                    total += 3
+                else:
+                    if item == 4:
+                        total += 4
+    return total

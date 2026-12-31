@@ -13602,6 +13602,30 @@
           }
         },
         {
+          "ruleId": "ESA010",
+          "level": "note",
+          "message": {
+            "text": "This 7-way if/elif chain all branch on 'item'. Consider a match statement for clearer, exhaustiveness-checked dispatch."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/nesting.py"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
+            "hotspots": []
+          }
+        },
+        {
           "ruleId": "ESA008",
           "level": "warning",
           "message": {
@@ -13664,6 +13688,30 @@
                 "region": {
                   "startLine": 22,
                   "startColumn": 5
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "medium",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA008",
+          "level": "warning",
+          "message": {
+            "text": "These conditions are nested 4 levels deep. Consider extracting a named operation to reduce how many conditions readers must track."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/nesting.py"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 21
                 }
               }
             }
@@ -13842,6 +13890,342 @@
           }
         },
         {
+          "ruleId": "ESA006",
+          "level": "note",
+          "message": {
+            "text": "Magic number: 3. Consider extracting to a module-level UPPER_CASE constant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/nesting.py"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA006",
+          "level": "note",
+          "message": {
+            "text": "Magic number: 3. Consider extracting to a module-level UPPER_CASE constant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/nesting.py"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA006",
+          "level": "note",
+          "message": {
+            "text": "Magic number: 4. Consider extracting to a module-level UPPER_CASE constant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/nesting.py"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA006",
+          "level": "note",
+          "message": {
+            "text": "Magic number: 4. Consider extracting to a module-level UPPER_CASE constant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/nesting.py"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA006",
+          "level": "note",
+          "message": {
+            "text": "Magic number: 5. Consider extracting to a module-level UPPER_CASE constant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/nesting.py"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA006",
+          "level": "note",
+          "message": {
+            "text": "Magic number: 5. Consider extracting to a module-level UPPER_CASE constant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/nesting.py"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA006",
+          "level": "note",
+          "message": {
+            "text": "Magic number: 6. Consider extracting to a module-level UPPER_CASE constant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/nesting.py"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA006",
+          "level": "note",
+          "message": {
+            "text": "Magic number: 6. Consider extracting to a module-level UPPER_CASE constant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/nesting.py"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA006",
+          "level": "note",
+          "message": {
+            "text": "Magic number: 7. Consider extracting to a module-level UPPER_CASE constant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/nesting.py"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA006",
+          "level": "note",
+          "message": {
+            "text": "Magic number: 7. Consider extracting to a module-level UPPER_CASE constant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/nesting.py"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA006",
+          "level": "note",
+          "message": {
+            "text": "Magic number: 3. Consider extracting to a module-level UPPER_CASE constant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/nesting.py"
+                },
+                "region": {
+                  "startLine": 84,
+                  "startColumn": 28
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA006",
+          "level": "note",
+          "message": {
+            "text": "Magic number: 3. Consider extracting to a module-level UPPER_CASE constant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/nesting.py"
+                },
+                "region": {
+                  "startLine": 85,
+                  "startColumn": 30
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA006",
+          "level": "note",
+          "message": {
+            "text": "Magic number: 4. Consider extracting to a module-level UPPER_CASE constant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/nesting.py"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 32
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA006",
+          "level": "note",
+          "message": {
+            "text": "Magic number: 4. Consider extracting to a module-level UPPER_CASE constant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/nesting.py"
+                },
+                "region": {
+                  "startLine": 88,
+                  "startColumn": 34
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
+            "hotspots": []
+          }
+        },
+        {
           "ruleId": "ESA003",
           "level": "error",
           "message": {
@@ -13890,6 +14274,63 @@
               {
                 "line": 28,
                 "weight": 7
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "ESA003",
+          "level": "warning",
+          "message": {
+            "text": "High cognitive complexity: 18. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/nesting.py"
+                },
+                "region": {
+                  "startLine": 75,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "medium",
+            "hotspots": [
+              {
+                "line": 77,
+                "weight": 1
+              },
+              {
+                "line": 78,
+                "weight": 2
+              },
+              {
+                "line": 80,
+                "weight": 1
+              },
+              {
+                "line": 81,
+                "weight": 3
+              },
+              {
+                "line": 83,
+                "weight": 1
+              },
+              {
+                "line": 84,
+                "weight": 4
+              },
+              {
+                "line": 86,
+                "weight": 1
+              },
+              {
+                "line": 87,
+                "weight": 5
               }
             ]
           }
@@ -14004,6 +14445,30 @@
                 },
                 "region": {
                   "startLine": 39,
+                  "startColumn": 21
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "medium",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA001",
+          "level": "warning",
+          "message": {
+            "text": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/nesting.py"
+                },
+                "region": {
+                  "startLine": 87,
                   "startColumn": 21
                 }
               }

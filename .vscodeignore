@@ -31,6 +31,7 @@ fsharp-analyzer-reports/**
 .codex/**
 skills/**
 AGENTS.md
+doc/**
 Directory.Build.props
 Directory.Build.targets
 .markdownlint*

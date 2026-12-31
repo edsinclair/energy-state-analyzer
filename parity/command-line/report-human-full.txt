@@ -18,7 +18,7 @@ _Scores use the familiar [CVSS 0–10 severity bands](https://www.first.org/cvss
 
 _Cyclomatic complexity describes independent control-flow paths; cognitive complexity estimates reading effort. The report applies the same numeric curve to both as a prioritization heuristic, not evidence that they measure equivalent effort. A file with no complexity violations instead gets a fixed score from its worst other finding (Low 2.0 / Medium 5.0 / High 7.5)._
 
-**320 files scanned** — 72 with no findings, 248 flagged
+**323 files scanned** — 72 with no findings, 251 flagged
 
 ## python/anonymous_callable_analysis.py — Critical (score 10.0)
 
@@ -47,10 +47,11 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 
 ## fsharp/Nesting.fs — High (score 7.9)
 
+- **Match opportunities**: 4 findings (4 low) — an if/elif chain on one variable that would read more clearly as a match/switch.
 - **Oversized blocks**: 1 finding (1 low) — a nested block that holds too many steps of its own.
-- **Magic values**: 7 findings (7 low) — unnamed literals standing in for a value that deserves a name.
+- **Magic values**: 25 findings (25 low) — unnamed literals standing in for a value that deserves a name.
 - **Cognitive complexity**: 2 functions score 35, 20 (worst: 35) — score 7.9 (High): complex and difficult to verify; separate responsibilities and test decisions independently.
-- **Nesting depth**: 5 findings (1 high, 4 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
+- **Nesting depth**: 8 findings (1 high, 7 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
 
 ## cpp/parameter_count.cpp — High (score 7.5)
 
@@ -175,10 +176,11 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 
 ## cpp/nesting.cpp — High (score 7.4)
 
-- **Inversion opportunities**: 3 findings (3 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
-- **Magic values**: 7 findings (7 low) — unnamed literals standing in for a value that deserves a name.
-- **Cognitive complexity**: 1 function scores 28 — score 7.4 (High): complex and difficult to verify; separate responsibilities and test decisions independently.
-- **Nesting depth**: 5 findings (1 high, 4 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
+- **Match opportunities**: 1 finding (1 low) — an if/elif chain on one variable that would read more clearly as a match/switch.
+- **Inversion opportunities**: 4 findings (4 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
+- **Magic values**: 21 findings (21 low) — unnamed literals standing in for a value that deserves a name.
+- **Cognitive complexity**: 2 functions score 28, 18 (worst: 28) — score 7.4 (High): complex and difficult to verify; separate responsibilities and test decisions independently.
+- **Nesting depth**: 10 findings (3 high, 7 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
 
 ## csharp/AnonymousCallableAnalysis.cs — High (score 7.4)
 
@@ -201,10 +203,12 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 
 ## csharp/Nesting.cs — High (score 7.4)
 
-- **Inversion opportunities**: 3 findings (3 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
-- **Magic values**: 7 findings (7 low) — unnamed literals standing in for a value that deserves a name.
-- **Cognitive complexity**: 1 function scores 28 — score 7.4 (High): complex and difficult to verify; separate responsibilities and test decisions independently.
-- **Nesting depth**: 5 findings (1 high, 4 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
+- **Match opportunities**: 1 finding (1 low) — an if/elif chain on one variable that would read more clearly as a match/switch.
+- **Inversion opportunities**: 4 findings (4 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
+- **Magic values**: 21 findings (21 low) — unnamed literals standing in for a value that deserves a name.
+- **File coherence**: 1 finding (1 high) — the file mixes too many responsibilities (too many functions/imports, or too many large functions) to read as one coherent unit.
+- **Cognitive complexity**: 2 functions score 28, 18 (worst: 28) — score 7.4 (High): complex and difficult to verify; separate responsibilities and test decisions independently.
+- **Nesting depth**: 10 findings (3 high, 7 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
 
 ## erlang/Anonymous.erl — High (score 7.4)
 
@@ -234,10 +238,11 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 
 ## kotlin/Nesting.kt — High (score 7.4)
 
-- **Inversion opportunities**: 6 findings (6 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
-- **Magic values**: 12 findings (12 low) — unnamed literals standing in for a value that deserves a name.
-- **Cognitive complexity**: 1 function scores 28 — score 7.4 (High): complex and difficult to verify; separate responsibilities and test decisions independently.
-- **Nesting depth**: 7 findings (1 high, 6 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
+- **Match opportunities**: 1 finding (1 low) — an if/elif chain on one variable that would read more clearly as a match/switch.
+- **Inversion opportunities**: 7 findings (7 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
+- **Magic values**: 26 findings (26 low) — unnamed literals standing in for a value that deserves a name.
+- **Cognitive complexity**: 2 functions score 28, 18 (worst: 28) — score 7.4 (High): complex and difficult to verify; separate responsibilities and test decisions independently.
+- **Nesting depth**: 12 findings (3 high, 9 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
 
 ## python/cognitive_complexity.py — High (score 7.4)
 
@@ -248,10 +253,11 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 
 ## python/nesting.py — High (score 7.4)
 
-- **Inversion opportunities**: 3 findings (3 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
-- **Magic values**: 7 findings (7 low) — unnamed literals standing in for a value that deserves a name.
-- **Cognitive complexity**: 1 function scores 28 — score 7.4 (High): complex and difficult to verify; separate responsibilities and test decisions independently.
-- **Nesting depth**: 5 findings (1 high, 4 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
+- **Match opportunities**: 1 finding (1 low) — an if/elif chain on one variable that would read more clearly as a match/switch.
+- **Inversion opportunities**: 4 findings (4 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
+- **Magic values**: 21 findings (21 low) — unnamed literals standing in for a value that deserves a name.
+- **Cognitive complexity**: 2 functions score 28, 18 (worst: 28) — score 7.4 (High): complex and difficult to verify; separate responsibilities and test decisions independently.
+- **Nesting depth**: 6 findings (1 high, 5 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
 
 ## typescript/anonymousCallableAnalysis.ts — High (score 7.4)
 
@@ -273,10 +279,11 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 
 ## typescript/nesting.ts — High (score 7.4)
 
-- **Inversion opportunities**: 6 findings (6 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
-- **Magic values**: 12 findings (12 low) — unnamed literals standing in for a value that deserves a name.
-- **Cognitive complexity**: 1 function scores 28 — score 7.4 (High): complex and difficult to verify; separate responsibilities and test decisions independently.
-- **Nesting depth**: 7 findings (1 high, 6 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
+- **Match opportunities**: 1 finding (1 low) — an if/elif chain on one variable that would read more clearly as a match/switch.
+- **Inversion opportunities**: 7 findings (7 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
+- **Magic values**: 26 findings (26 low) — unnamed literals standing in for a value that deserves a name.
+- **Cognitive complexity**: 2 functions score 28, 18 (worst: 28) — score 7.4 (High): complex and difficult to verify; separate responsibilities and test decisions independently.
+- **Nesting depth**: 12 findings (3 high, 9 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
 
 ## erlang/ControlFlow.erl — High (score 7.0)
 
@@ -303,6 +310,31 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 - **Cognitive complexity**: 1 function scores 21 — score 7.0 (High): complex and difficult to verify; separate responsibilities and test decisions independently.
 - **Cyclomatic complexity**: 1 function scores 11 — score 4.2 (Medium): becoming harder to understand and test; simplify branching or nesting.
 - **Nesting depth**: 2 findings (2 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
+
+## javascript/nesting.js — Medium (score 6.3)
+
+- **Match opportunities**: 1 finding (1 low) — an if/elif chain on one variable that would read more clearly as a match/switch.
+- **Inversion opportunities**: 1 finding (1 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
+- **Magic values**: 14 findings (14 low) — unnamed literals standing in for a value that deserves a name.
+- **Cognitive complexity**: 1 function scores 18 — score 6.3 (Medium): becoming harder to understand and test; simplify branching or nesting.
+- **Nesting depth**: 5 findings (2 high, 3 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
+
+## ruby/nesting.rb — Medium (score 6.3)
+
+- **Nested conditionals**: 3 findings (3 medium) — a conditional inside another, or one that only filters an iteration.
+- **Match opportunities**: 2 findings (2 low) — an if/elif chain on one variable that would read more clearly as a match/switch.
+- **Inversion opportunities**: 3 findings (3 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
+- **Magic values**: 18 findings (18 low) — unnamed literals standing in for a value that deserves a name.
+- **Cognitive complexity**: 1 function scores 18 — score 6.3 (Medium): becoming harder to understand and test; simplify branching or nesting.
+- **Nesting depth**: 3 findings (3 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
+
+## rust/nesting.rs — Medium (score 6.3)
+
+- **Match opportunities**: 1 finding (1 low) — an if/elif chain on one variable that would read more clearly as a match/switch.
+- **Inversion opportunities**: 1 finding (1 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
+- **Magic values**: 14 findings (14 low) — unnamed literals standing in for a value that deserves a name.
+- **Cognitive complexity**: 1 function scores 18 — score 6.3 (Medium): becoming harder to understand and test; simplify branching or nesting.
+- **Nesting depth**: 5 findings (2 high, 3 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
 
 ## cpp/cyclomatic_complexity.cpp — Medium (score 6.0)
 
@@ -493,6 +525,11 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 
 - **Parse, don't validate**: 10 findings (10 low) — a checked property that is not preserved in the returned type.
 - **File coherence**: 1 finding (1 medium) — the file mixes too many responsibilities (too many functions/imports, or too many large functions) to read as one coherent unit.
+
+## erlang/nesting.erl — Medium (score 5.0)
+
+- **Magic values**: 7 findings (7 low) — unnamed literals standing in for a value that deserves a name.
+- **Nesting depth**: 1 finding (1 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
 
 ## fsharp/CognitiveRules.fs — Medium (score 5.0)
 
@@ -775,13 +812,6 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 ## ruby/nested_conditional.rb — Medium (score 5.0)
 
 - **Nested conditionals**: 2 findings (1 medium, 1 low) — a conditional inside another, or one that only filters an iteration.
-
-## ruby/nesting.rb — Medium (score 5.0)
-
-- **Nested conditionals**: 2 findings (2 medium) — a conditional inside another, or one that only filters an iteration.
-- **Inversion opportunities**: 2 findings (2 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
-- **Magic values**: 4 findings (4 low) — unnamed literals standing in for a value that deserves a name.
-- **Nesting depth**: 2 findings (2 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
 
 ## ruby/parameter_count.rb — Medium (score 5.0)
 
@@ -1304,8 +1334,8 @@ This is the _maximum_ file score, not an average across files — see the note a
 | --- | --- |
 | None | 72 |
 | Low | 73 |
-| Medium | 132 |
+| Medium | 135 |
 | High | 42 |
 | Critical | 1 |
 
-**3471 total findings** (144 high, 915 medium, 2412 low) — breadth of issues across the scan, independent of peak severity.
+**3675 total findings** (157 high, 956 medium, 2562 low) — breadth of issues across the scan, independent of peak severity.

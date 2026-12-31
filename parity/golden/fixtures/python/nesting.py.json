@@ -1,18 +1,27 @@
 {
   "filePath": "python/nesting.py",
-  "score": 53,
+  "score": 80,
   "counts": {
-    "low": 7,
-    "medium": 7,
+    "low": 22,
+    "medium": 10,
     "high": 2
   },
   "byType": {
-    "cognitive": 1,
-    "inversion": 3,
-    "magic": 7,
-    "nesting": 5
+    "cognitive": 2,
+    "inversion": 4,
+    "magic": 21,
+    "match-opportunity": 1,
+    "nesting": 6
   },
   "violations": [
+    {
+      "line": 56,
+      "column": 8,
+      "type": "match-opportunity",
+      "severity": "low",
+      "message": "This 7-way if/elif chain all branch on 'item'. Consider a match statement for clearer, exhaustiveness-checked dispatch.",
+      "hotspots": []
+    },
     {
       "line": 2,
       "column": 4,
@@ -35,6 +44,14 @@
       "type": "inversion",
       "severity": "medium",
       "message": "These 7 nested conditions keep the main operation indented. Consider guard clauses, preserving the existing return values and fallthrough behavior.",
+      "hotspots": []
+    },
+    {
+      "line": 86,
+      "column": 20,
+      "type": "inversion",
+      "severity": "medium",
+      "message": "These conditions are nested 4 levels deep. Consider extracting a named operation to reduce how many conditions readers must track.",
       "hotspots": []
     },
     {
@@ -94,6 +111,118 @@
       "hotspots": []
     },
     {
+      "line": 60,
+      "column": 21,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 3. Consider extracting to a module-level UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 61,
+      "column": 21,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 3. Consider extracting to a module-level UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 62,
+      "column": 21,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 4. Consider extracting to a module-level UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 63,
+      "column": 21,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 4. Consider extracting to a module-level UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 64,
+      "column": 21,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 5. Consider extracting to a module-level UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 65,
+      "column": 21,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 5. Consider extracting to a module-level UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 66,
+      "column": 21,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 6. Consider extracting to a module-level UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 67,
+      "column": 21,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 6. Consider extracting to a module-level UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 68,
+      "column": 21,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 7. Consider extracting to a module-level UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 69,
+      "column": 21,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 7. Consider extracting to a module-level UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 83,
+      "column": 27,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 3. Consider extracting to a module-level UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 84,
+      "column": 29,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 3. Consider extracting to a module-level UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 86,
+      "column": 31,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 4. Consider extracting to a module-level UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 87,
+      "column": 33,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 4. Consider extracting to a module-level UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
       "line": 20,
       "column": 0,
       "type": "cognitive",
@@ -131,6 +260,47 @@
       ]
     },
     {
+      "line": 74,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 18. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 76,
+          "weight": 1
+        },
+        {
+          "line": 77,
+          "weight": 2
+        },
+        {
+          "line": 79,
+          "weight": 1
+        },
+        {
+          "line": 80,
+          "weight": 3
+        },
+        {
+          "line": 82,
+          "weight": 1
+        },
+        {
+          "line": 83,
+          "weight": 4
+        },
+        {
+          "line": 85,
+          "weight": 1
+        },
+        {
+          "line": 86,
+          "weight": 5
+        }
+      ]
+    },
+    {
       "line": 14,
       "column": 20,
       "type": "nesting",
@@ -164,6 +334,14 @@
     },
     {
       "line": 38,
+      "column": 20,
+      "type": "nesting",
+      "severity": "medium",
+      "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 86,
       "column": 20,
       "type": "nesting",
       "severity": "medium",

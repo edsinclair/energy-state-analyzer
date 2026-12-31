@@ -67,7 +67,7 @@ exit code 0
 | python/magic_string_spellings.py | 4 | 0 | 0 | 4 |
 | python/match_fallback.py | 1 | 0 | 0 | 1 |
 | python/match_opportunity.py | 7 | 0 | 0 | 7 |
-| python/nesting.py | 7 | 0 | 0 | 7 |
+| python/nesting.py | 21 | 0 | 0 | 21 |
 | python/opaque_boolean.py | 0 | 0 | 0 | 0 |
 | python/oversized_block.py | 0 | 0 | 0 | 0 |
 | python/parameter_count.py | 0 | 0 | 0 | 0 |
@@ -79,4 +79,4 @@ exit code 0
 | python/syntax_error.py | 1 | 0 | 0 | 1 |
 | python/syntax_error_unrecovered.py | 1 | 0 | 0 | 1 |
 
-**Total score: 477** (0 high, 0 medium, 477 low)
+**Total score: 491** (0 high, 0 medium, 491 low)

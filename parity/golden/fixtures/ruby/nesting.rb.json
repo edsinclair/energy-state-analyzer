@@ -1,16 +1,18 @@
 {
   "filePath": "ruby/nesting.rb",
-  "score": 28,
+  "score": 60,
   "counts": {
-    "low": 4,
-    "medium": 6,
+    "low": 20,
+    "medium": 10,
     "high": 0
   },
   "byType": {
-    "inversion": 2,
-    "magic": 4,
-    "nested-conditional": 2,
-    "nesting": 2
+    "cognitive": 1,
+    "inversion": 3,
+    "magic": 18,
+    "match-opportunity": 2,
+    "nested-conditional": 3,
+    "nesting": 3
   },
   "violations": [
     {
@@ -30,6 +32,30 @@
       "hotspots": []
     },
     {
+      "line": 86,
+      "column": 6,
+      "type": "nested-conditional",
+      "severity": "medium",
+      "message": "Nested conditional: this `if` is inside another conditional. Consider a guard clause, or a method of its own for the inner decision.",
+      "hotspots": []
+    },
+    {
+      "line": 60,
+      "column": 4,
+      "type": "match-opportunity",
+      "severity": "low",
+      "message": "This 7-way if/elsif chain all branch on 'item'. Consider a lookup table, or polymorphism when the value is a type code for clearer, exhaustiveness-checked dispatch.",
+      "hotspots": []
+    },
+    {
+      "line": 83,
+      "column": 4,
+      "type": "match-opportunity",
+      "severity": "low",
+      "message": "This 4-way if/elsif chain all branch on 'item'. Consider a lookup table, or polymorphism when the value is a type code for clearer, exhaustiveness-checked dispatch.",
+      "hotspots": []
+    },
+    {
       "line": 2,
       "column": 2,
       "type": "inversion",
@@ -43,6 +69,14 @@
       "type": "inversion",
       "severity": "medium",
       "message": "These 5 nested conditions keep the main operation indented. Consider guard clauses, preserving the existing return values and fallthrough behavior.",
+      "hotspots": []
+    },
+    {
+      "line": 92,
+      "column": 10,
+      "type": "inversion",
+      "severity": "medium",
+      "message": "These conditions are nested 4 levels deep. Consider extracting a named operation to reduce how many conditions readers must track.",
       "hotspots": []
     },
     {
@@ -78,6 +112,159 @@
       "hotspots": []
     },
     {
+      "line": 64,
+      "column": 18,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 3. Consider extracting to a frozen UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 65,
+      "column": 15,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 3. Consider extracting to a frozen UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 66,
+      "column": 18,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 4. Consider extracting to a frozen UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 67,
+      "column": 15,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 4. Consider extracting to a frozen UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 68,
+      "column": 18,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 5. Consider extracting to a frozen UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 69,
+      "column": 15,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 5. Consider extracting to a frozen UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 70,
+      "column": 18,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 6. Consider extracting to a frozen UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 71,
+      "column": 15,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 6. Consider extracting to a frozen UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 72,
+      "column": 18,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 7. Consider extracting to a frozen UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 73,
+      "column": 15,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 7. Consider extracting to a frozen UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 89,
+      "column": 19,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 3. Consider extracting to a frozen UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 90,
+      "column": 19,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 3. Consider extracting to a frozen UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 92,
+      "column": 21,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 4. Consider extracting to a frozen UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 93,
+      "column": 21,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 4. Consider extracting to a frozen UPPER_CASE constant.",
+      "hotspots": []
+    },
+    {
+      "line": 80,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 18. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 82,
+          "weight": 1
+        },
+        {
+          "line": 83,
+          "weight": 2
+        },
+        {
+          "line": 85,
+          "weight": 1
+        },
+        {
+          "line": 86,
+          "weight": 3
+        },
+        {
+          "line": 88,
+          "weight": 1
+        },
+        {
+          "line": 89,
+          "weight": 4
+        },
+        {
+          "line": 91,
+          "weight": 1
+        },
+        {
+          "line": 92,
+          "weight": 5
+        }
+      ]
+    },
+    {
       "line": 19,
       "column": 10,
       "type": "nesting",
@@ -88,6 +275,14 @@
     {
       "line": 34,
       "column": 17,
+      "type": "nesting",
+      "severity": "medium",
+      "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 92,
+      "column": 10,
       "type": "nesting",
       "severity": "medium",
       "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",

@@ -1,10 +1,10 @@
 {
   "exitCode": 1,
-  "filesScanned": 320,
-  "totalScore": 7637,
+  "filesScanned": 323,
+  "totalScore": 8068,
   "totalCounts": {
-    "low": 2681,
-    "medium": 915,
-    "high": 144
+    "low": 2831,
+    "medium": 956,
+    "high": 157
   }
 }

@@ -53,3 +53,49 @@ def ternary_at_depth(x)
     end
   end
 end
+
+# clean — not flagged by nesting: an elsif chain is one level
+def clean_elsif_chain(items)
+  total = 0
+  for item in items
+    if item == 1
+      total += 1
+    elsif item == 2
+      total += 2
+    elsif item == 3
+      total += 3
+    elsif item == 4
+      total += 4
+    elsif item == 5
+      total += 5
+    elsif item == 6
+      total += 6
+    elsif item == 7
+      total += 7
+    end
+  end
+  total
+end
+
+# flagged — nesting (medium): an if inside an else block is a level
+def flagged_nested_else(items)
+  total = 0
+  for item in items
+    if item == 1
+      total += 1
+    else
+      if item == 2
+        total += 2
+      else
+        if item == 3
+          total += 3
+        else
+          if item == 4
+            total += 4
+          end
+        end
+      end
+    end
+  end
+  total
+end

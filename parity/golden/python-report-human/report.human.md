@@ -44,10 +44,11 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 
 ## python/nesting.py — High (score 7.4)
 
-- **Inversion opportunities**: 3 findings (3 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
-- **Magic values**: 7 findings (7 low) — unnamed literals standing in for a value that deserves a name.
-- **Cognitive complexity**: 1 function scores 28 — score 7.4 (High): complex and difficult to verify; separate responsibilities and test decisions independently.
-- **Nesting depth**: 5 findings (1 high, 4 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
+- **Match opportunities**: 1 finding (1 low) — an if/elif chain on one variable that would read more clearly as a match/switch.
+- **Inversion opportunities**: 4 findings (4 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
+- **Magic values**: 21 findings (21 low) — unnamed literals standing in for a value that deserves a name.
+- **Cognitive complexity**: 2 functions score 28, 18 (worst: 28) — score 7.4 (High): complex and difficult to verify; separate responsibilities and test decisions independently.
+- **Nesting depth**: 6 findings (1 high, 5 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
 
 ## python/cyclomatic_complexity.py — Medium (score 6.0)
 
@@ -255,4 +256,4 @@ This is the _maximum_ file score, not an average across files — see the note a
 | High | 5 |
 | Critical | 1 |
 
-**630 total findings** (13 high, 92 medium, 525 low) — breadth of issues across the scan, independent of peak severity.
+**648 total findings** (13 high, 95 medium, 540 low) — breadth of issues across the scan, independent of peak severity.

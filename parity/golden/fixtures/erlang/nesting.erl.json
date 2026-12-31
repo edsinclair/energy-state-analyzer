@@ -1,0 +1,79 @@
+{
+  "filePath": "erlang/nesting.erl",
+  "score": 11,
+  "counts": {
+    "low": 7,
+    "medium": 1,
+    "high": 0
+  },
+  "byType": {
+    "magic": 7,
+    "nesting": 1
+  },
+  "violations": [
+    {
+      "line": 8,
+      "column": 14,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 3. Consider extracting to a -define macro.",
+      "hotspots": []
+    },
+    {
+      "line": 9,
+      "column": 14,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 4. Consider extracting to a -define macro.",
+      "hotspots": []
+    },
+    {
+      "line": 10,
+      "column": 14,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 5. Consider extracting to a -define macro.",
+      "hotspots": []
+    },
+    {
+      "line": 11,
+      "column": 14,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 6. Consider extracting to a -define macro.",
+      "hotspots": []
+    },
+    {
+      "line": 12,
+      "column": 14,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 7. Consider extracting to a -define macro.",
+      "hotspots": []
+    },
+    {
+      "line": 25,
+      "column": 36,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 3. Consider extracting to a -define macro.",
+      "hotspots": []
+    },
+    {
+      "line": 27,
+      "column": 44,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 4. Consider extracting to a -define macro.",
+      "hotspots": []
+    },
+    {
+      "line": 26,
+      "column": 36,
+      "type": "nesting",
+      "severity": "medium",
+      "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    }
+  ]
+}

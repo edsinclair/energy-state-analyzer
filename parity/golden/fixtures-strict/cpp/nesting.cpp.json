@@ -1,20 +1,29 @@
 {
   "filePath": "cpp/nesting.cpp",
-  "score": 212,
+  "score": 364,
   "counts": {
-    "low": 7,
-    "medium": 13,
-    "high": 17
+    "low": 22,
+    "medium": 18,
+    "high": 30
   },
   "byType": {
-    "cognitive": 4,
-    "complexity": 4,
-    "inversion": 3,
-    "magic": 7,
-    "nesting": 15,
-    "parameters": 4
+    "cognitive": 6,
+    "complexity": 6,
+    "inversion": 4,
+    "magic": 21,
+    "match-opportunity": 1,
+    "nesting": 26,
+    "parameters": 6
   },
   "violations": [
+    {
+      "line": 75,
+      "column": 8,
+      "type": "match-opportunity",
+      "severity": "low",
+      "message": "This 7-way if/else if chain all branch on 'item'. Consider a switch statement for clearer, exhaustiveness-checked dispatch.",
+      "hotspots": []
+    },
     {
       "line": 2,
       "column": 4,
@@ -37,6 +46,14 @@
       "type": "inversion",
       "severity": "medium",
       "message": "These 7 nested conditions keep the main operation indented. Consider guard clauses, preserving the existing return values and fallthrough behavior.",
+      "hotspots": []
+    },
+    {
+      "line": 107,
+      "column": 20,
+      "type": "inversion",
+      "severity": "medium",
+      "message": "These conditions are nested 4 levels deep. Consider extracting a named operation to reduce how many conditions readers must track.",
       "hotspots": []
     },
     {
@@ -65,6 +82,22 @@
     },
     {
       "line": 47,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into a struct passed by const reference, or split the function.",
+      "hotspots": []
+    },
+    {
+      "line": 72,
+      "column": 0,
+      "type": "parameters",
+      "severity": "medium",
+      "message": "Parameter explosion: 1 parameters. Group related parameters into a struct passed by const reference, or split the function.",
+      "hotspots": []
+    },
+    {
+      "line": 95,
       "column": 0,
       "type": "parameters",
       "severity": "medium",
@@ -125,6 +158,118 @@
       "type": "magic",
       "severity": "low",
       "message": "Magic number: 6. Consider extracting to a constexpr constant.",
+      "hotspots": []
+    },
+    {
+      "line": 79,
+      "column": 27,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 3. Consider extracting to a constexpr constant.",
+      "hotspots": []
+    },
+    {
+      "line": 80,
+      "column": 21,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 3. Consider extracting to a constexpr constant.",
+      "hotspots": []
+    },
+    {
+      "line": 81,
+      "column": 27,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 4. Consider extracting to a constexpr constant.",
+      "hotspots": []
+    },
+    {
+      "line": 82,
+      "column": 21,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 4. Consider extracting to a constexpr constant.",
+      "hotspots": []
+    },
+    {
+      "line": 83,
+      "column": 27,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 5. Consider extracting to a constexpr constant.",
+      "hotspots": []
+    },
+    {
+      "line": 84,
+      "column": 21,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 5. Consider extracting to a constexpr constant.",
+      "hotspots": []
+    },
+    {
+      "line": 85,
+      "column": 27,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 6. Consider extracting to a constexpr constant.",
+      "hotspots": []
+    },
+    {
+      "line": 86,
+      "column": 21,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 6. Consider extracting to a constexpr constant.",
+      "hotspots": []
+    },
+    {
+      "line": 87,
+      "column": 27,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 7. Consider extracting to a constexpr constant.",
+      "hotspots": []
+    },
+    {
+      "line": 88,
+      "column": 21,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 7. Consider extracting to a constexpr constant.",
+      "hotspots": []
+    },
+    {
+      "line": 104,
+      "column": 28,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 3. Consider extracting to a constexpr constant.",
+      "hotspots": []
+    },
+    {
+      "line": 105,
+      "column": 29,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 3. Consider extracting to a constexpr constant.",
+      "hotspots": []
+    },
+    {
+      "line": 107,
+      "column": 32,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 4. Consider extracting to a constexpr constant.",
+      "hotspots": []
+    },
+    {
+      "line": 108,
+      "column": 33,
+      "type": "magic",
+      "severity": "low",
+      "message": "Magic number: 4. Consider extracting to a constexpr constant.",
       "hotspots": []
     },
     {
@@ -240,6 +385,88 @@
       ]
     },
     {
+      "line": 72,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "high",
+      "message": "High cognitive complexity: 9. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 74,
+          "weight": 1
+        },
+        {
+          "line": 75,
+          "weight": 2
+        },
+        {
+          "line": 77,
+          "weight": 1
+        },
+        {
+          "line": 79,
+          "weight": 1
+        },
+        {
+          "line": 81,
+          "weight": 1
+        },
+        {
+          "line": 83,
+          "weight": 1
+        },
+        {
+          "line": 85,
+          "weight": 1
+        },
+        {
+          "line": 87,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 95,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "high",
+      "message": "High cognitive complexity: 18. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 97,
+          "weight": 1
+        },
+        {
+          "line": 98,
+          "weight": 2
+        },
+        {
+          "line": 100,
+          "weight": 1
+        },
+        {
+          "line": 101,
+          "weight": 3
+        },
+        {
+          "line": 103,
+          "weight": 1
+        },
+        {
+          "line": 104,
+          "weight": 4
+        },
+        {
+          "line": 106,
+          "weight": 1
+        },
+        {
+          "line": 107,
+          "weight": 5
+        }
+      ]
+    },
+    {
       "line": 1,
       "column": 0,
       "type": "complexity",
@@ -348,6 +575,76 @@
         {
           "line": 66,
           "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 72,
+      "column": 0,
+      "type": "complexity",
+      "severity": "high",
+      "message": "High cyclomatic complexity: 9. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 74,
+          "weight": 1
+        },
+        {
+          "line": 75,
+          "weight": 2
+        },
+        {
+          "line": 77,
+          "weight": 3
+        },
+        {
+          "line": 79,
+          "weight": 4
+        },
+        {
+          "line": 81,
+          "weight": 5
+        },
+        {
+          "line": 83,
+          "weight": 6
+        },
+        {
+          "line": 85,
+          "weight": 7
+        },
+        {
+          "line": 87,
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "line": 95,
+      "column": 0,
+      "type": "complexity",
+      "severity": "high",
+      "message": "High cyclomatic complexity: 6. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 97,
+          "weight": 1
+        },
+        {
+          "line": 98,
+          "weight": 2
+        },
+        {
+          "line": 101,
+          "weight": 3
+        },
+        {
+          "line": 104,
+          "weight": 4
+        },
+        {
+          "line": 107,
+          "weight": 5
         }
       ]
     },
@@ -465,6 +762,94 @@
     },
     {
       "line": 52,
+      "column": 20,
+      "type": "nesting",
+      "severity": "high",
+      "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 75,
+      "column": 8,
+      "type": "nesting",
+      "severity": "medium",
+      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 77,
+      "column": 15,
+      "type": "nesting",
+      "severity": "high",
+      "message": "Excessive nesting depth: 2. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 79,
+      "column": 15,
+      "type": "nesting",
+      "severity": "high",
+      "message": "Excessive nesting depth: 3. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 81,
+      "column": 15,
+      "type": "nesting",
+      "severity": "high",
+      "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 83,
+      "column": 15,
+      "type": "nesting",
+      "severity": "high",
+      "message": "Excessive nesting depth: 5. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 85,
+      "column": 15,
+      "type": "nesting",
+      "severity": "high",
+      "message": "Excessive nesting depth: 6. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 87,
+      "column": 15,
+      "type": "nesting",
+      "severity": "high",
+      "message": "Excessive nesting depth: 7. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 98,
+      "column": 8,
+      "type": "nesting",
+      "severity": "medium",
+      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 101,
+      "column": 12,
+      "type": "nesting",
+      "severity": "high",
+      "message": "Excessive nesting depth: 2. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 104,
+      "column": 16,
+      "type": "nesting",
+      "severity": "high",
+      "message": "Excessive nesting depth: 3. Consider extracting the innermost block into a named function.",
+      "hotspots": []
+    },
+    {
+      "line": 107,
       "column": 20,
       "type": "nesting",
       "severity": "high",
