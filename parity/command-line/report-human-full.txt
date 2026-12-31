@@ -18,7 +18,7 @@ _Scores use the familiar [CVSS 0–10 severity bands](https://www.first.org/cvss
 
 _Cyclomatic complexity describes independent control-flow paths; cognitive complexity estimates reading effort. The report applies the same numeric curve to both as a prioritization heuristic, not evidence that they measure equivalent effort. A file with no complexity violations instead gets a fixed score from its worst other finding (Low 2.0 / Medium 5.0 / High 7.5)._
 
-**323 files scanned** — 72 with no findings, 251 flagged
+**334 files scanned** — 72 with no findings, 262 flagged
 
 ## python/anonymous_callable_analysis.py — Critical (score 10.0)
 
@@ -393,6 +393,7 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 ## cpp/cognitive_rules.cpp — Medium (score 5.0)
 
 - **Primitive obsession**: 20 findings (20 medium) — adjacent same-typed values a caller could silently swap without the compiler noticing.
+- **Complex conditions**: 1 finding (1 medium) — one boolean expression combining more &&/|| operators than a reader can hold at once.
 - **Inversion opportunities**: 1 finding (1 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
 
 ## cpp/coherence/clean.cpp — Medium (score 5.0)
@@ -420,6 +421,10 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 ## cpp/coherence/unrelated_classes.cpp — Medium (score 5.0)
 
 - **File coherence**: 1 finding (1 medium) — the file mixes too many responsibilities (too many functions/imports, or too many large functions) to read as one coherent unit.
+
+## cpp/complex_condition.cpp — Medium (score 5.0)
+
+- **Complex conditions**: 5 findings (2 medium, 3 low) — one boolean expression combining more &&/|| operators than a reader can hold at once.
 
 ## cpp/impedance_mismatch.cpp — Medium (score 5.0)
 
@@ -468,7 +473,12 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 ## csharp/CognitiveRules.cs — Medium (score 5.0)
 
 - **Primitive obsession**: 23 findings (23 medium) — adjacent same-typed values a caller could silently swap without the compiler noticing.
+- **Complex conditions**: 1 finding (1 medium) — one boolean expression combining more &&/|| operators than a reader can hold at once.
 - **Inversion opportunities**: 1 finding (1 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
+
+## csharp/ComplexCondition.cs — Medium (score 5.0)
+
+- **Complex conditions**: 4 findings (1 medium, 3 low) — one boolean expression combining more &&/|| operators than a reader can hold at once.
 
 ## csharp/ImpedanceMismatch.cs — Medium (score 5.0)
 
@@ -509,6 +519,10 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 
 - **Parameter count**: 1 finding (1 medium) — a function with enough parameters that call sites are easy to get wrong.
 
+## erlang/ComplexCondition.erl — Medium (score 5.0)
+
+- **Complex conditions**: 5 findings (2 medium, 3 low) — one boolean expression combining more &&/|| operators than a reader can hold at once.
+
 ## erlang/ImpedanceMismatch.erl — Medium (score 5.0)
 
 - **File coherence**: 1 finding (1 medium) — the file mixes too many responsibilities (too many functions/imports, or too many large functions) to read as one coherent unit.
@@ -530,6 +544,11 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 ## fsharp/CognitiveRules.fs — Medium (score 5.0)
 
 - **Primitive obsession**: 19 findings (19 medium) — adjacent same-typed values a caller could silently swap without the compiler noticing.
+- **Complex conditions**: 1 finding (1 medium) — one boolean expression combining more &&/|| operators than a reader can hold at once.
+
+## fsharp/ComplexCondition.fs — Medium (score 5.0)
+
+- **Complex conditions**: 5 findings (2 medium, 3 low) — one boolean expression combining more &&/|| operators than a reader can hold at once.
 
 ## fsharp/ImpedanceMismatch.fs — Medium (score 5.0)
 
@@ -586,6 +605,10 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 
 - **File coherence**: 1 finding (1 medium) — the file mixes too many responsibilities (too many functions/imports, or too many large functions) to read as one coherent unit.
 
+## javascript/complexCondition.js — Medium (score 5.0)
+
+- **Complex conditions**: 3 findings (1 medium, 2 low) — one boolean expression combining more &&/|| operators than a reader can hold at once.
+
 ## javascript/rules.js — Medium (score 5.0)
 
 - **Primitive obsession**: 1 finding (1 low) — adjacent same-typed values a caller could silently swap without the compiler noticing.
@@ -605,7 +628,12 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 ## kotlin/CognitiveRules.kt — Medium (score 5.0)
 
 - **Primitive obsession**: 25 findings (25 medium) — adjacent same-typed values a caller could silently swap without the compiler noticing.
+- **Complex conditions**: 1 finding (1 medium) — one boolean expression combining more &&/|| operators than a reader can hold at once.
 - **Inversion opportunities**: 1 finding (1 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
+
+## kotlin/ComplexCondition.kt — Medium (score 5.0)
+
+- **Complex conditions**: 4 findings (1 medium, 3 low) — one boolean expression combining more &&/|| operators than a reader can hold at once.
 
 ## kotlin/Inversion.kt — Medium (score 5.0)
 
@@ -677,6 +705,7 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 
 ## python/cognitive_rules.py — Medium (score 5.0)
 
+- **Complex conditions**: 1 finding (1 medium) — one boolean expression combining more &&/|| operators than a reader can hold at once.
 - **Inversion opportunities**: 1 finding (1 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
 - **File coherence**: 1 finding (1 medium) — the file mixes too many responsibilities (too many functions/imports, or too many large functions) to read as one coherent unit.
 
@@ -749,6 +778,11 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 
 - **File coherence**: 1 finding (1 medium) — the file mixes too many responsibilities (too many functions/imports, or too many large functions) to read as one coherent unit.
 
+## python/complex_condition.py — Medium (score 5.0)
+
+- **Primitive obsession**: 1 finding (1 low) — adjacent same-typed values a caller could silently swap without the compiler noticing.
+- **Complex conditions**: 6 findings (2 medium, 4 low) — one boolean expression combining more &&/|| operators than a reader can hold at once.
+
 ## python/impedance_mismatch.py — Medium (score 5.0)
 
 - **File coherence**: 2 findings (2 medium) — the file mixes too many responsibilities (too many functions/imports, or too many large functions) to read as one coherent unit.
@@ -800,6 +834,10 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 - **Inversion opportunities**: 1 finding (1 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
 - **Nesting depth**: 1 finding (1 medium) — control-flow blocks nested deep enough that a reader has to hold several levels of context in mind at once.
 
+## ruby/complex_condition.rb — Medium (score 5.0)
+
+- **Complex conditions**: 4 findings (1 medium, 3 low) — one boolean expression combining more &&/|| operators than a reader can hold at once.
+
 ## ruby/inversion.rb — Medium (score 5.0)
 
 - **Nested conditionals**: 2 findings (2 medium) — a conditional inside another, or one that only filters an iteration.
@@ -824,6 +862,10 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 ## rust/coherence/private/mod.rs — Medium (score 5.0)
 
 - **File coherence**: 1 finding (1 medium) — the file mixes too many responsibilities (too many functions/imports, or too many large functions) to read as one coherent unit.
+
+## rust/complex_condition.rs — Medium (score 5.0)
+
+- **Complex conditions**: 6 findings (2 medium, 4 low) — one boolean expression combining more &&/|| operators than a reader can hold at once.
 
 ## rust/explicit_imports.rs — Medium (score 5.0)
 
@@ -853,6 +895,10 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 
 - **Primitive obsession**: 4 findings (4 medium) — adjacent same-typed values a caller could silently swap without the compiler noticing.
 
+## tsx/complexCondition.tsx — Medium (score 5.0)
+
+- **Complex conditions**: 3 findings (1 medium, 2 low) — one boolean expression combining more &&/|| operators than a reader can hold at once.
+
 ## typescript/anonymousCallables.ts — Medium (score 5.0)
 
 - **Primitive obsession**: 1 finding (1 medium) — adjacent same-typed values a caller could silently swap without the compiler noticing.
@@ -860,6 +906,7 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 ## typescript/cognitiveRules.ts — Medium (score 5.0)
 
 - **Primitive obsession**: 27 findings (27 medium) — adjacent same-typed values a caller could silently swap without the compiler noticing.
+- **Complex conditions**: 1 finding (1 medium) — one boolean expression combining more &&/|| operators than a reader can hold at once.
 - **Inversion opportunities**: 1 finding (1 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
 
 ## typescript/coherence/active/index.ts — Medium (score 5.0)
@@ -917,6 +964,10 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 ## typescript/coherence/unrelatedClasses.ts — Medium (score 5.0)
 
 - **File coherence**: 1 finding (1 medium) — the file mixes too many responsibilities (too many functions/imports, or too many large functions) to read as one coherent unit.
+
+## typescript/complexCondition.ts — Medium (score 5.0)
+
+- **Complex conditions**: 5 findings (2 medium, 3 low) — one boolean expression combining more &&/|| operators than a reader can hold at once.
 
 ## typescript/inversion.ts — Medium (score 5.0)
 
@@ -1330,8 +1381,8 @@ This is the _maximum_ file score, not an average across files — see the note a
 | --- | --- |
 | None | 72 |
 | Low | 73 |
-| Medium | 135 |
+| Medium | 146 |
 | High | 42 |
 | Critical | 1 |
 
-**3573 total findings** (85 high, 926 medium, 2562 low) — breadth of issues across the scan, independent of peak severity.
+**3630 total findings** (85 high, 949 medium, 2596 low) — breadth of issues across the scan, independent of peak severity.

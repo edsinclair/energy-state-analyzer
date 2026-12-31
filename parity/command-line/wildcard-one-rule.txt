@@ -4,7 +4,7 @@ exit code 0
 --- standard output ---
 # Energy State Report
 
-**70 files scanned** — 48 with no findings, 22 with findings
+**71 files scanned** — 49 with no findings, 22 with findings
 
 | File | Score | High | Medium | Low |
 | --- | --- | --- | --- | --- |
@@ -52,6 +52,7 @@ exit code 0
 | python/coherence/unrelated_classes.py | 0 | 0 | 0 | 0 |
 | python/coherence/wide_fan_out.py | 0 | 0 | 0 | 0 |
 | python/coherence/wildcard_import.py | 0 | 0 | 0 | 0 |
+| python/complex_condition.py | 0 | 0 | 0 | 0 |
 | python/cyclomatic_branches.py | 0 | 0 | 0 | 0 |
 | python/cyclomatic_complexity.py | 23 | 0 | 0 | 23 |
 | python/flag_argument.py | 0 | 0 | 0 | 0 |

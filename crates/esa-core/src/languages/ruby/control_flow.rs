@@ -9,6 +9,7 @@
 
 use esa_grammars::{Node, NodeKind, ParsedSource};
 
+use super::super::cognitive_syntax::group;
 use super::super::dispatch_syntax::{Arm, Dispatch};
 use super::super::{CognitiveIncrement, CognitiveStructure, ErrorHandlingRegion, RecoveryBody};
 use crate::traversal::{code_children, named_children};
@@ -78,7 +79,7 @@ pub fn cognitive_structure<'tree>(
     _parsed: &ParsedSource,
 ) -> Option<CognitiveStructure<'tree>> {
     use CognitiveIncrement::{Hybrid, Structural};
-    use CognitiveStructure::{BooleanGroup, Closure, Flow};
+    use CognitiveStructure::{Closure, Flow};
 
     if !node.is_named() {
         return None;
@@ -97,10 +98,9 @@ pub fn cognitive_structure<'tree>(
         RESCUE_MODIFIER => Some(Flow(Structural, fields(node, &["handler"]))),
         LAMBDA => Some(Closure),
         _ if is_call_block(node) => Some(Closure),
-        "parenthesized_statements" => match named_children(node).as_slice() {
-            [inner] => Some(BooleanGroup(*inner)),
-            _ => None,
-        },
+        // decision: Ruby's parentheses are statements, so the group reading is the shared one:
+        // a comment inside them is not part of the expression.
+        "parenthesized_statements" => group(node),
         _ => None,
     }
 }

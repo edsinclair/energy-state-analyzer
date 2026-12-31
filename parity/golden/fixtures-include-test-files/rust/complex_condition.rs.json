@@ -1,0 +1,62 @@
+{
+  "filePath": "rust/complex_condition.rs",
+  "score": 12,
+  "counts": {
+    "low": 4,
+    "medium": 2,
+    "high": 0
+  },
+  "byType": {
+    "complex-condition": 6
+  },
+  "violations": [
+    {
+      "line": 13,
+      "column": 4,
+      "type": "complex-condition",
+      "severity": "low",
+      "message": "Complex condition: 4 boolean operators (&&) join 5 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
+      "hotspots": []
+    },
+    {
+      "line": 18,
+      "column": 4,
+      "type": "complex-condition",
+      "severity": "medium",
+      "message": "Complex condition: 3 boolean operators (&& and ||) join 4 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
+      "hotspots": []
+    },
+    {
+      "line": 33,
+      "column": 4,
+      "type": "complex-condition",
+      "severity": "medium",
+      "message": "Complex condition: 3 boolean operators (&& and ||) join 4 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
+      "hotspots": []
+    },
+    {
+      "line": 42,
+      "column": 12,
+      "type": "complex-condition",
+      "severity": "low",
+      "message": "Complex condition: 5 boolean operators (&&) join 6 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
+      "hotspots": []
+    },
+    {
+      "line": 55,
+      "column": 8,
+      "type": "complex-condition",
+      "severity": "low",
+      "message": "Complex condition: 4 boolean operators (&&) join 5 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
+      "hotspots": []
+    },
+    {
+      "line": 63,
+      "column": 4,
+      "type": "complex-condition",
+      "severity": "low",
+      "message": "Complex condition: 4 boolean operators (&&) join 5 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
+      "hotspots": []
+    }
+  ]
+}

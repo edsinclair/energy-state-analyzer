@@ -25,11 +25,12 @@ pub enum Rule {
     ImpedanceMismatch,
     NestedConditional,
     TypeDispatch,
+    ComplexCondition,
 }
 
 impl Rule {
     /// Every rule.
-    pub const ALL: [Rule; 19] = [
+    pub const ALL: [Rule; 20] = [
         Rule::Nesting,
         Rule::Complexity,
         Rule::Cognitive,
@@ -49,6 +50,7 @@ impl Rule {
         Rule::ImpedanceMismatch,
         Rule::NestedConditional,
         Rule::TypeDispatch,
+        Rule::ComplexCondition,
     ];
 
     /// The rule's public name: the `type` of a JSON finding and the word written after
@@ -77,6 +79,7 @@ impl Rule {
             Self::ImpedanceMismatch => "impedance-mismatch",
             Self::NestedConditional => "nested-conditional",
             Self::TypeDispatch => "type-dispatch",
+            Self::ComplexCondition => "complex-condition",
         }
     }
 
@@ -130,7 +133,7 @@ const DOCUMENTATION_ROOT: &str =
 /// names, so renaming a rule never breaks a stored SARIF baseline, an editor link, or a
 /// documentation reference.
 /// invariant: every rule has exactly one row; a test checks it.
-const PUBLISHED: [Published; 19] = [
+const PUBLISHED: [Published; 20] = [
     Published {
         rule: Rule::Nesting,
         id: "ESA001",
@@ -244,6 +247,12 @@ const PUBLISHED: [Published; 19] = [
         id: "ESA022",
         type_name: "TypeDispatch",
         page: "type-dispatch",
+    },
+    Published {
+        rule: Rule::ComplexCondition,
+        id: "ESA023",
+        type_name: "ComplexCondition",
+        page: "complex-condition",
     },
 ];
 

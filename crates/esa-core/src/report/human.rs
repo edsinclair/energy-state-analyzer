@@ -118,7 +118,7 @@ struct Category {
 }
 
 /// invariant: every rule has exactly one row; a test checks it.
-const CATEGORIES: [Category; 19] = [
+const CATEGORIES: [Category; 20] = [
     Category {
         rule: Rule::Nesting,
         label: "Nesting depth",
@@ -183,6 +183,13 @@ const CATEGORIES: [Category; 19] = [
         rule: Rule::LogicalControlFlow,
         label: "Logical operator as control flow",
         blurb: Some("&&/|| used to hide an if statement"),
+    },
+    Category {
+        rule: Rule::ComplexCondition,
+        label: "Complex conditions",
+        blurb: Some(
+            "one boolean expression combining more &&/|| operators than a reader can hold at once",
+        ),
     },
     Category {
         rule: Rule::OpaqueBoolean,

@@ -1,0 +1,351 @@
+{
+  "filePath": "ruby/complex_condition.rb",
+  "score": 142,
+  "counts": {
+    "low": 3,
+    "medium": 10,
+    "high": 11
+  },
+  "byType": {
+    "cognitive": 7,
+    "complex-condition": 4,
+    "complexity": 7,
+    "parameters": 6
+  },
+  "violations": [
+    {
+      "line": 5,
+      "column": 2,
+      "type": "complex-condition",
+      "severity": "low",
+      "message": "Complex condition: 4 boolean operators (&&) join 5 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
+      "hotspots": []
+    },
+    {
+      "line": 10,
+      "column": 2,
+      "type": "complex-condition",
+      "severity": "medium",
+      "message": "Complex condition: 3 boolean operators (&& and ||) join 4 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
+      "hotspots": []
+    },
+    {
+      "line": 25,
+      "column": 16,
+      "type": "complex-condition",
+      "severity": "low",
+      "message": "Complex condition: 4 boolean operators (&&) join 5 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
+      "hotspots": []
+    },
+    {
+      "line": 32,
+      "column": 2,
+      "type": "complex-condition",
+      "severity": "low",
+      "message": "Complex condition: 4 boolean operators (&&) join 5 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
+      "hotspots": []
+    },
+    {
+      "line": 3,
+      "column": 0,
+      "type": "parameters",
+      "severity": "high",
+      "message": "Parameter explosion: 5 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 9,
+      "column": 0,
+      "type": "parameters",
+      "severity": "high",
+      "message": "Parameter explosion: 4 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 14,
+      "column": 0,
+      "type": "parameters",
+      "severity": "high",
+      "message": "Parameter explosion: 4 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 19,
+      "column": 0,
+      "type": "parameters",
+      "severity": "high",
+      "message": "Parameter explosion: 3 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 24,
+      "column": 0,
+      "type": "parameters",
+      "severity": "high",
+      "message": "Parameter explosion: 5 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 31,
+      "column": 0,
+      "type": "parameters",
+      "severity": "high",
+      "message": "Parameter explosion: 3 parameters. Group related parameters into a value object, or split the method.",
+      "hotspots": []
+    },
+    {
+      "line": 3,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 1. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 5,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 3. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 10,
+          "weight": 1
+        },
+        {
+          "line": 10,
+          "weight": 1
+        },
+        {
+          "line": 10,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 1. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 15,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 19,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 2. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 20,
+          "weight": 1
+        },
+        {
+          "line": 20,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 24,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 2. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 25,
+          "weight": 1
+        },
+        {
+          "line": 26,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 25,
+      "column": 11,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 1. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 25,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 31,
+      "column": 0,
+      "type": "cognitive",
+      "severity": "medium",
+      "message": "High cognitive complexity: 1. This function is hard to read; consider extracting its most deeply nested block into a named function, then flattening what remains.",
+      "hotspots": [
+        {
+          "line": 32,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "column": 0,
+      "type": "complexity",
+      "severity": "high",
+      "message": "High cyclomatic complexity: 5. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 5,
+          "weight": 1
+        },
+        {
+          "line": 5,
+          "weight": 2
+        },
+        {
+          "line": 5,
+          "weight": 3
+        },
+        {
+          "line": 5,
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "column": 0,
+      "type": "complexity",
+      "severity": "high",
+      "message": "High cyclomatic complexity: 4. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 10,
+          "weight": 1
+        },
+        {
+          "line": 10,
+          "weight": 2
+        },
+        {
+          "line": 10,
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "column": 0,
+      "type": "complexity",
+      "severity": "high",
+      "message": "High cyclomatic complexity: 4. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 15,
+          "weight": 1
+        },
+        {
+          "line": 15,
+          "weight": 2
+        },
+        {
+          "line": 15,
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "line": 19,
+      "column": 0,
+      "type": "complexity",
+      "severity": "medium",
+      "message": "High cyclomatic complexity: 3. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 20,
+          "weight": 1
+        },
+        {
+          "line": 20,
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "line": 24,
+      "column": 0,
+      "type": "complexity",
+      "severity": "medium",
+      "message": "High cyclomatic complexity: 2. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 26,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "line": 25,
+      "column": 11,
+      "type": "complexity",
+      "severity": "high",
+      "message": "High cyclomatic complexity: 5. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 25,
+          "weight": 1
+        },
+        {
+          "line": 25,
+          "weight": 2
+        },
+        {
+          "line": 25,
+          "weight": 3
+        },
+        {
+          "line": 25,
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "line": 31,
+      "column": 0,
+      "type": "complexity",
+      "severity": "high",
+      "message": "High cyclomatic complexity: 5. Consider extracting each coherent decision into a named function, so that no one function has many independent paths.",
+      "hotspots": [
+        {
+          "line": 32,
+          "weight": 1
+        },
+        {
+          "line": 32,
+          "weight": 2
+        },
+        {
+          "line": 32,
+          "weight": 3
+        },
+        {
+          "line": 32,
+          "weight": 4
+        }
+      ]
+    }
+  ]
+}

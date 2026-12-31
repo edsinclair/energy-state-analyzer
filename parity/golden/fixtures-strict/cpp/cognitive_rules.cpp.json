@@ -1,13 +1,14 @@
 {
   "filePath": "cpp/cognitive_rules.cpp",
-  "score": 455,
+  "score": 459,
   "counts": {
     "low": 0,
-    "medium": 62,
+    "medium": 63,
     "high": 23
   },
   "byType": {
     "cognitive": 19,
+    "complex-condition": 1,
     "complexity": 17,
     "inversion": 1,
     "nesting": 8,
@@ -173,6 +174,14 @@
       "type": "primitive-obsession",
       "severity": "medium",
       "message": "Boolean blindness: this signature takes 3 boolean parameters (ready, enabled, urgent), adjacent or not — a call site like f(true, false, ...) doesn't say which flag is which, and combinations invalid in this domain still type-check. Consider an enum class for the valid combinations instead of independent booleans.",
+      "hotspots": []
+    },
+    {
+      "line": 12,
+      "column": 11,
+      "type": "complex-condition",
+      "severity": "medium",
+      "message": "Complex condition: 3 boolean operators (&& and ||) join 4 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
       "hotspots": []
     },
     {

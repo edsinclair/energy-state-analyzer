@@ -1,12 +1,13 @@
 {
   "filePath": "typescript/cognitiveRules.ts",
-  "score": 112,
+  "score": 116,
   "counts": {
     "low": 0,
-    "medium": 28,
+    "medium": 29,
     "high": 0
   },
   "byType": {
+    "complex-condition": 1,
     "inversion": 1,
     "primitive-obsession": 27
   },
@@ -225,6 +226,14 @@
       "type": "primitive-obsession",
       "severity": "medium",
       "message": "Boolean blindness: this signature takes 3 boolean parameters (ready, enabled, urgent), adjacent or not — a call site like f(true, false, ...) doesn't say which flag is which, and combinations invalid in this domain still type-check. Consider a union of string literals or an enum for the valid combinations instead of independent booleans.",
+      "hotspots": []
+    },
+    {
+      "line": 12,
+      "column": 11,
+      "type": "complex-condition",
+      "severity": "medium",
+      "message": "Complex condition: 3 boolean operators (&& and ||) join 4 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
       "hotspots": []
     },
     {

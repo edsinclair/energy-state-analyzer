@@ -1,6 +1,6 @@
 # Energy State Report
 
-**323 files scanned** — 72 with no findings, 251 with findings
+**334 files scanned** — 72 with no findings, 262 with findings
 
 | File | Score | High | Medium | Low |
 | --- | --- | --- | --- | --- |
@@ -8,7 +8,7 @@
 | cpp/anonymous_callable_analysis.cpp | 210 | 5 | 29 | 49 |
 | cpp/anonymous_callables.cpp | 4 | 0 | 1 | 0 |
 | cpp/cognitive_complexity.cpp | 53 | 2 | 7 | 7 |
-| cpp/cognitive_rules.cpp | 84 | 0 | 21 | 0 |
+| cpp/cognitive_rules.cpp | 88 | 0 | 22 | 0 |
 | cpp/coherence/bound_callables.cpp | 0 | 0 | 0 | 0 |
 | cpp/coherence/class_boundaries.cpp | 0 | 0 | 0 | 0 |
 | cpp/coherence/clean.cpp | 4 | 0 | 1 | 0 |
@@ -24,6 +24,7 @@
 | cpp/coherence/static_bound_callables.cpp | 0 | 0 | 0 | 0 |
 | cpp/coherence/type_cohesive.cpp | 0 | 0 | 0 | 0 |
 | cpp/coherence/unrelated_classes.cpp | 4 | 0 | 1 | 0 |
+| cpp/complex_condition.cpp | 11 | 0 | 2 | 3 |
 | cpp/cyclomatic_branches.cpp | 0 | 0 | 0 | 0 |
 | cpp/cyclomatic_complexity.cpp | 42 | 1 | 2 | 25 |
 | cpp/flag_argument.cpp | 3 | 0 | 0 | 3 |
@@ -47,7 +48,8 @@
 | csharp/AnonymousCallableAnalysis.cs | 191 | 6 | 22 | 49 |
 | csharp/AnonymousCallables.cs | 0 | 0 | 0 | 0 |
 | csharp/CognitiveComplexity.cs | 53 | 2 | 7 | 7 |
-| csharp/CognitiveRules.cs | 96 | 0 | 24 | 0 |
+| csharp/CognitiveRules.cs | 100 | 0 | 25 | 0 |
+| csharp/ComplexCondition.cs | 7 | 0 | 1 | 3 |
 | csharp/CyclomaticComplexity.cs | 42 | 1 | 2 | 25 |
 | csharp/FlagArgument.cs | 12 | 1 | 0 | 3 |
 | csharp/FlatArms.cs | 4 | 0 | 1 | 0 |
@@ -72,6 +74,7 @@
 | erlang/Adapter.erl | 10 | 0 | 1 | 6 |
 | erlang/Anonymous.erl | 33 | 1 | 6 | 0 |
 | erlang/Attributes.erl | 4 | 0 | 1 | 0 |
+| erlang/ComplexCondition.erl | 11 | 0 | 2 | 3 |
 | erlang/ControlFlow.erl | 17 | 0 | 4 | 1 |
 | erlang/FlatArms.erl | 4 | 0 | 1 | 0 |
 | erlang/FlowForms.erl | 1 | 0 | 0 | 1 |
@@ -85,7 +88,8 @@
 | fsharp/AnonymousCallableAnalysis.fs | 125 | 4 | 9 | 53 |
 | fsharp/AnonymousCallables.fs | 0 | 0 | 0 | 0 |
 | fsharp/CognitiveComplexity.fs | 41 | 2 | 4 | 7 |
-| fsharp/CognitiveRules.fs | 76 | 0 | 19 | 0 |
+| fsharp/CognitiveRules.fs | 80 | 0 | 20 | 0 |
+| fsharp/ComplexCondition.fs | 11 | 0 | 2 | 3 |
 | fsharp/CyclomaticBranches.fs | 0 | 0 | 0 | 0 |
 | fsharp/CyclomaticComplexity.fs | 44 | 1 | 2 | 27 |
 | fsharp/FlagArgument.fs | 3 | 0 | 0 | 3 |
@@ -114,6 +118,7 @@
 | fsharp/coherence/NestedModules.fs | 20 | 0 | 0 | 20 |
 | fsharp/coherence/SiblingImports.fs | 4 | 0 | 1 | 0 |
 | fsharp/coherence/TypeCohesive.fs | 0 | 0 | 0 | 0 |
+| javascript/complexCondition.js | 6 | 0 | 1 | 2 |
 | javascript/index.mjs | 0 | 0 | 0 | 0 |
 | javascript/loader.cjs | 0 | 0 | 0 | 0 |
 | javascript/nesting.js | 27 | 0 | 3 | 15 |
@@ -123,7 +128,8 @@
 | kotlin/AnonymousCallables.kt | 4 | 0 | 1 | 0 |
 | kotlin/BlockCommentArgument.kt | 1 | 0 | 0 | 1 |
 | kotlin/CognitiveComplexity.kt | 53 | 2 | 7 | 7 |
-| kotlin/CognitiveRules.kt | 104 | 0 | 26 | 0 |
+| kotlin/CognitiveRules.kt | 108 | 0 | 27 | 0 |
+| kotlin/ComplexCondition.kt | 7 | 0 | 1 | 3 |
 | kotlin/CyclomaticBranches.kt | 0 | 0 | 0 | 0 |
 | kotlin/CyclomaticComplexity.kt | 44 | 1 | 2 | 27 |
 | kotlin/FlagArgument.kt | 3 | 0 | 0 | 3 |
@@ -160,7 +166,7 @@
 | python/anonymous_callable_analysis.py | 110 | 5 | 4 | 49 |
 | python/anonymous_callables.py | 0 | 0 | 0 | 0 |
 | python/cognitive_complexity.py | 53 | 2 | 7 | 7 |
-| python/cognitive_rules.py | 8 | 0 | 2 | 0 |
+| python/cognitive_rules.py | 12 | 0 | 3 | 0 |
 | python/coherence/absolute/__init__.py | 4 | 0 | 1 | 0 |
 | python/coherence/active/__init__.py | 4 | 0 | 1 | 0 |
 | python/coherence/aliases/__init__.py | 0 | 0 | 0 | 0 |
@@ -201,6 +207,7 @@
 | python/coherence/unrelated_classes.py | 4 | 0 | 1 | 0 |
 | python/coherence/wide_fan_out.py | 9 | 1 | 0 | 0 |
 | python/coherence/wildcard_import.py | 4 | 0 | 1 | 0 |
+| python/complex_condition.py | 13 | 0 | 2 | 5 |
 | python/cyclomatic_branches.py | 0 | 0 | 0 | 0 |
 | python/cyclomatic_complexity.py | 44 | 1 | 2 | 27 |
 | python/flag_argument.py | 4 | 0 | 0 | 4 |
@@ -229,6 +236,7 @@
 | python/syntax_error_unrecovered.py | 1 | 0 | 0 | 1 |
 | ruby/class_shapes.rb | 0 | 0 | 0 | 0 |
 | ruby/cognitive.rb | 16 | 0 | 4 | 0 |
+| ruby/complex_condition.rb | 7 | 0 | 1 | 3 |
 | ruby/cyclomatic.rb | 16 | 0 | 1 | 12 |
 | ruby/endless_method.rb | 1 | 0 | 0 | 1 |
 | ruby/impedance_mismatch.rb | 0 | 0 | 0 | 0 |
@@ -259,6 +267,7 @@
 | rust/coherence/module_closures.rs | 9 | 1 | 0 | 0 |
 | rust/coherence/private/mod.rs | 4 | 0 | 1 | 0 |
 | rust/coherence/unrelated_types.rs | 9 | 1 | 0 | 0 |
+| rust/complex_condition.rs | 12 | 0 | 2 | 4 |
 | rust/constants.rs | 4 | 0 | 0 | 4 |
 | rust/cyclomatic_branches.rs | 1 | 0 | 0 | 1 |
 | rust/explicit_imports.rs | 4 | 0 | 1 | 0 |
@@ -279,13 +288,14 @@
 | rust/oversized_block.rs | 18 | 1 | 1 | 5 |
 | rust/parse_dont_validate.rs | 10 | 0 | 1 | 6 |
 | rust/primitive_obsession.rs | 16 | 0 | 4 | 0 |
+| tsx/complexCondition.tsx | 6 | 0 | 1 | 2 |
 | tsx/components.tsx | 37 | 0 | 7 | 9 |
 | tsx/magicNumbers.tsx | 4 | 0 | 0 | 4 |
 | typescript/anonymousCallableAnalysis.ts | 210 | 5 | 29 | 49 |
 | typescript/anonymousCallables.ts | 4 | 0 | 1 | 0 |
 | typescript/anonymousMagicNumbers.ts | 4 | 0 | 0 | 4 |
 | typescript/cognitiveComplexity.ts | 53 | 2 | 7 | 7 |
-| typescript/cognitiveRules.ts | 112 | 0 | 28 | 0 |
+| typescript/cognitiveRules.ts | 116 | 0 | 29 | 0 |
 | typescript/coherence/active/index.ts | 4 | 0 | 1 | 0 |
 | typescript/coherence/barrel/index.ts | 0 | 0 | 0 | 0 |
 | typescript/coherence/boundCallables.ts | 0 | 0 | 0 | 0 |
@@ -308,6 +318,7 @@
 | typescript/coherence/typeOnlyFanOut/index.ts | 4 | 0 | 1 | 0 |
 | typescript/coherence/typeOnlyRequire/index.ts | 4 | 0 | 1 | 0 |
 | typescript/coherence/unrelatedClasses.ts | 4 | 0 | 1 | 0 |
+| typescript/complexCondition.ts | 11 | 0 | 2 | 3 |
 | typescript/cyclomaticBranches.ts | 0 | 0 | 0 | 0 |
 | typescript/cyclomaticComplexity.ts | 44 | 1 | 2 | 27 |
 | typescript/flagArgument.ts | 3 | 0 | 0 | 3 |
@@ -328,4 +339,4 @@
 | typescript/parseDontValidate.ts | 58 | 0 | 11 | 14 |
 | typescript/primitiveObsession.ts | 19 | 0 | 4 | 3 |
 
-**Total score: 7031** (85 high, 926 medium, 2562 low)
+**Total score: 7157** (85 high, 949 medium, 2596 low)

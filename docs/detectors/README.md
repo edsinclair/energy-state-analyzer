@@ -47,6 +47,7 @@ surrounds it.
 - [ESA008: Inversion opportunities](inversion-opportunities.md), nested conditionals that could be guard clauses.
 - [ESA010: Match opportunities](match-opportunities.md), if/elif chains that could be a match/switch.
 - [ESA011: Logical operator as control flow](logical-operator-control-flow.md), an `if` hidden behind `&&`/`||`.
+- [ESA023: Complex condition](complex-condition.md), one boolean expression that combines more `&&`/`||` operators than a reader can hold at once.
 - [ESA015: Parse, don't validate](parse-dont-validate.md), checks whose successful return loses the checked property.
 - [ESA012: Opaque boolean literal](opaque-boolean-literal.md), an unlabeled `true`/`false` at a call site.
 

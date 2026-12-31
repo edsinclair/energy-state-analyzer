@@ -1,0 +1,46 @@
+{
+  "filePath": "csharp/ComplexCondition.cs",
+  "score": 7,
+  "counts": {
+    "low": 3,
+    "medium": 1,
+    "high": 0
+  },
+  "byType": {
+    "complex-condition": 4
+  },
+  "violations": [
+    {
+      "line": 17,
+      "column": 15,
+      "type": "complex-condition",
+      "severity": "low",
+      "message": "Complex condition: 4 boolean operators (&&) join 5 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
+      "hotspots": []
+    },
+    {
+      "line": 23,
+      "column": 15,
+      "type": "complex-condition",
+      "severity": "medium",
+      "message": "Complex condition: 3 boolean operators (&& and ||) join 4 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
+      "hotspots": []
+    },
+    {
+      "line": 41,
+      "column": 34,
+      "type": "complex-condition",
+      "severity": "low",
+      "message": "Complex condition: 4 boolean operators (&&) join 5 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
+      "hotspots": []
+    },
+    {
+      "line": 49,
+      "column": 15,
+      "type": "complex-condition",
+      "severity": "low",
+      "message": "Complex condition: 4 boolean operators (&&) join 5 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
+      "hotspots": []
+    }
+  ]
+}

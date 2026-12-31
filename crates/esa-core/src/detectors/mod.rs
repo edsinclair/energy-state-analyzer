@@ -3,10 +3,12 @@
 //! Each detector is a pure function from one parsed document to the findings of one rule family.
 
 pub mod block_steps;
+mod boolean;
 pub mod callables;
 pub mod callbacks;
 pub mod cognitive;
 pub mod coherence;
+pub mod complex_condition;
 pub mod cyclomatic;
 pub mod idioms;
 pub mod impedance_mismatch;
@@ -41,11 +43,11 @@ pub struct Detector {
 /// The detectors in the order their findings appear in a result.
 ///
 /// invariant: this order is part of the report contract: primitive obsession,
-/// parse-don't-validate, impedance mismatch, opaque boolean, logical control flow, type dispatch, nested conditional, match
-/// opportunity, inversion,
-/// oversized block, parameter count, magic string, magic number, coherence, cognitive, cyclomatic, and
-/// nesting. A new detector is placed where its findings should appear among these.
-pub const DETECTORS: [Detector; 17] = [
+/// parse-don't-validate, impedance mismatch, opaque boolean, logical control flow, complex
+/// condition, type dispatch, nested conditional, match opportunity, inversion, oversized block,
+/// parameter count, magic string, magic number, coherence, cognitive, cyclomatic, and nesting. A
+/// new detector is placed where its findings should appear among these.
+pub const DETECTORS: [Detector; 18] = [
     Detector {
         rules: &[Rule::PrimitiveObsession],
         run: primitive_obsession::primitive_obsession,
@@ -65,6 +67,10 @@ pub const DETECTORS: [Detector; 17] = [
     Detector {
         rules: &[Rule::LogicalControlFlow],
         run: logical_control_flow::logical_control_flow,
+    },
+    Detector {
+        rules: &[Rule::ComplexCondition],
+        run: complex_condition::complex_condition,
     },
     Detector {
         rules: &[Rule::TypeDispatch],

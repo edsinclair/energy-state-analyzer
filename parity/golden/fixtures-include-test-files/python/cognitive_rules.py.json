@@ -1,16 +1,25 @@
 {
   "filePath": "python/cognitive_rules.py",
-  "score": 8,
+  "score": 12,
   "counts": {
     "low": 0,
-    "medium": 2,
+    "medium": 3,
     "high": 0
   },
   "byType": {
     "coherence": 1,
+    "complex-condition": 1,
     "inversion": 1
   },
   "violations": [
+    {
+      "line": 10,
+      "column": 11,
+      "type": "complex-condition",
+      "severity": "medium",
+      "message": "Complex condition: 3 boolean operators (&& and ||) join 4 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
+      "hotspots": []
+    },
     {
       "line": 46,
       "column": 4,

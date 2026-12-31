@@ -14,7 +14,7 @@ _Scores use the familiar [CVSS 0–10 severity bands](https://www.first.org/cvss
 
 _Cyclomatic complexity describes independent control-flow paths; cognitive complexity estimates reading effort. The report applies the same numeric curve to both as a prioritization heuristic, not evidence that they measure equivalent effort. A file with no complexity violations instead gets a fixed score from its worst other finding (Low 2.0 / Medium 5.0 / High 7.5)._
 
-**70 files scanned** — 24 with no findings, 46 flagged
+**71 files scanned** — 24 with no findings, 47 flagged
 
 ## python/anonymous_callable_analysis.py — Critical (score 10.0)
 
@@ -60,6 +60,7 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 
 ## python/cognitive_rules.py — Medium (score 5.0)
 
+- **Complex conditions**: 1 finding (1 medium) — one boolean expression combining more &&/|| operators than a reader can hold at once.
 - **Inversion opportunities**: 1 finding (1 medium) — terminal conditionals or deep if-nesting that may be easier to read with guard clauses or a named operation.
 - **File coherence**: 1 finding (1 medium) — the file mixes too many responsibilities (too many functions/imports, or too many large functions) to read as one coherent unit.
 
@@ -131,6 +132,11 @@ _Cyclomatic complexity describes independent control-flow paths; cognitive compl
 ## python/coherence/wildcard_import.py — Medium (score 5.0)
 
 - **File coherence**: 1 finding (1 medium) — the file mixes too many responsibilities (too many functions/imports, or too many large functions) to read as one coherent unit.
+
+## python/complex_condition.py — Medium (score 5.0)
+
+- **Primitive obsession**: 1 finding (1 low) — adjacent same-typed values a caller could silently swap without the compiler noticing.
+- **Complex conditions**: 6 findings (2 medium, 4 low) — one boolean expression combining more &&/|| operators than a reader can hold at once.
 
 ## python/impedance_mismatch.py — Medium (score 5.0)
 
@@ -252,8 +258,8 @@ This is the _maximum_ file score, not an average across files — see the note a
 | --- | --- |
 | None | 24 |
 | Low | 12 |
-| Medium | 28 |
+| Medium | 29 |
 | High | 5 |
 | Critical | 1 |
 
-**648 total findings** (13 high, 95 medium, 540 low) — breadth of issues across the scan, independent of peak severity.
+**656 total findings** (13 high, 98 medium, 545 low) — breadth of issues across the scan, independent of peak severity.

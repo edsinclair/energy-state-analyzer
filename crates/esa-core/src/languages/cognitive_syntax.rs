@@ -7,7 +7,7 @@
 use esa_grammars::{Node, NodeKind, ParsedSource};
 
 use super::{BooleanOperator, CognitiveIncrement, CognitiveStructure};
-use crate::traversal::{children, is_comment, named_children};
+use crate::traversal::{children, is_comment, named_children, without_comments};
 
 const CONDITIONAL_KINDS: [&str; 2] = ["if_statement", "if_expression"];
 const ELIF_KINDS: [&str; 2] = ["elif_clause", "elif_expression"];
@@ -183,9 +183,9 @@ fn ternary_branches(node: Node<'_>) -> Vec<Node<'_>> {
         .collect()
 }
 
-/// Parentheses are a boolean group only around exactly one expression.
-fn group<'tree>(node: Node<'tree>) -> Option<CognitiveStructure<'tree>> {
-    match named_children(node).as_slice() {
+/// Parentheses are a boolean group only around exactly one expression, a comment not counting.
+pub(crate) fn group<'tree>(node: Node<'tree>) -> Option<CognitiveStructure<'tree>> {
+    match without_comments(named_children(node)).as_slice() {
         [inner] => Some(CognitiveStructure::BooleanGroup(*inner)),
         _ => None,
     }

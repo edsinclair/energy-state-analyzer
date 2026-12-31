@@ -7,91 +7,12 @@
 
 use esa_grammars::Node;
 
+use super::boolean::{BooleanPart, cognitive_parts};
 use super::callables::{Measure, MeasuredRule, callables, finding_above};
 use crate::analyze::Document;
-use crate::languages::{BooleanOperator, CallableView, CognitiveIncrement, CognitiveStructure};
-use crate::traversal::{children, named_children};
+use crate::languages::{CallableView, CognitiveIncrement, CognitiveStructure};
+use crate::traversal::children;
 use crate::violation::{Hotspot, Rule, Violation};
-
-/// One part of a boolean expression in source order, with parentheses removed.
-enum BooleanPart<'tree> {
-    /// An operator, located at its token so a multi-line condition gets accurate heatmap lines.
-    Operator(Node<'tree>, BooleanOperator),
-    Operand(Node<'tree>),
-}
-
-/// The operator token between two operands, or the whole expression when no child lies between.
-fn operator_anchor<'tree>(node: Node<'tree>, left: Node, right: Node) -> Node<'tree> {
-    children(node)
-        .into_iter()
-        .find(|child| {
-            child.start_byte() >= left.end_byte() && child.end_byte() <= right.start_byte()
-        })
-        .unwrap_or(node)
-}
-
-/// One step of flattening a boolean expression: a node still to read, or a part already read
-/// that waits for its place in source order.
-enum Pending<'tree> {
-    Expand(Node<'tree>),
-    Emit(BooleanPart<'tree>),
-}
-
-/// Read one node of a boolean expression. An operator schedules its operands around itself,
-/// parentheses schedule what they hold, and any other node is an operand, which is returned.
-///
-/// invariant: what is scheduled is pushed last to first, so it is read in source order.
-fn expand<'tree>(
-    document: &Document,
-    node: Node<'tree>,
-    pending: &mut Vec<Pending<'tree>>,
-) -> Option<BooleanPart<'tree>> {
-    let language = document.language;
-    if let Some(operator) = (language.boolean_operator)(node, document.parsed) {
-        let operands = named_children(node);
-        match (operands.first(), operands.last()) {
-            (Some(&left), Some(&right)) if left != right => {
-                let anchor = operator_anchor(node, left, right);
-                pending.push(Pending::Expand(right));
-                pending.push(Pending::Emit(BooleanPart::Operator(anchor, operator)));
-                pending.push(Pending::Expand(left));
-            }
-            _ => pending.extend(
-                operands
-                    .into_iter()
-                    .rev()
-                    .map(|operand| Pending::Emit(BooleanPart::Operand(operand))),
-            ),
-        }
-        return None;
-    }
-    match (language.cognitive_structure)(node, document.parsed) {
-        Some(CognitiveStructure::BooleanGroup(inner)) => {
-            pending.push(Pending::Expand(inner));
-            None
-        }
-        _ => Some(BooleanPart::Operand(node)),
-    }
-}
-
-/// Flatten a boolean expression into operators and operands in source order.
-///
-/// decision: parentheses around one expression continue the sequence; a negation or any other
-/// expression is an operand, so a boolean sequence inside it is scored on its own.
-/// invariant: an operator with fewer than two distinct named operands contributes no operator
-/// part; its named children become operands.
-fn boolean_parts<'tree>(document: &Document, expression: Node<'tree>) -> Vec<BooleanPart<'tree>> {
-    let mut parts = Vec::new();
-    let mut pending = vec![Pending::Expand(expression)];
-    while let Some(next) = pending.pop() {
-        let part = match next {
-            Pending::Emit(part) => Some(part),
-            Pending::Expand(node) => expand(document, node, &mut pending),
-        };
-        parts.extend(part);
-    }
-    parts
-}
 
 /// One step of a walk.
 enum Work<'tree> {
@@ -112,7 +33,7 @@ fn boolean_steps<'tree>(
     nesting: usize,
 ) -> Vec<Work<'tree>> {
     let mut previous = None;
-    boolean_parts(document, expression)
+    cognitive_parts(document, expression)
         .into_iter()
         .filter_map(|part| match part {
             BooleanPart::Operand(operand) => Some(Work::Visit(operand, nesting)),

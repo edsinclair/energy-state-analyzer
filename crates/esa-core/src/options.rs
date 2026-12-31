@@ -66,7 +66,7 @@ impl Default for RuleSelection {
 ///
 /// decision: `suppression` and `syntax-error` are absent — both describe how far the report itself
 /// can be trusted, so no selection may hide them. `naming` is absent because no detector emits it.
-pub const SELECTABLE_RULES: [Rule; 16] = [
+pub const SELECTABLE_RULES: [Rule; 17] = [
     Rule::Nesting,
     Rule::Complexity,
     Rule::Cognitive,
@@ -83,6 +83,7 @@ pub const SELECTABLE_RULES: [Rule; 16] = [
     Rule::ImpedanceMismatch,
     Rule::NestedConditional,
     Rule::TypeDispatch,
+    Rule::ComplexCondition,
 ];
 
 /// The rules that run only when a host asks for them.
@@ -173,6 +174,14 @@ const DEFAULT_COGNITIVE: Thresholds = Thresholds {
     medium: 15,
     high: 25,
 };
+/// An expression is reported above a weighted operator count of 3 and is top severity above 7.
+///
+/// decision: the weight is the operators of one expression plus one when it mixes `&&` with
+/// `||`, so a mixed expression is reported one operator earlier than a single-operator run,
+/// which matches the evidence that a mixed expression is the harder one to read. A run of one
+/// operator reports a step below a mixed expression of the same weight: a long field-by-field
+/// equality chain still fires, but ranks lower than a confusing mix.
+const DEFAULT_COMPLEX_CONDITION: Thresholds = Thresholds { medium: 3, high: 7 };
 
 /// Values so common as structure that a literal of them needs no name.
 pub const STRUCTURAL_NUMBERS: [f64; 4] = [0.0, 1.0, -1.0, 2.0];
@@ -351,6 +360,7 @@ pub struct Options {
     pub nesting: Thresholds,
     pub cyclomatic: Thresholds,
     pub cognitive: Thresholds,
+    pub complex_condition: Thresholds,
     pub parameter_count: Thresholds,
     pub magic_number: MagicNumberOptions,
     pub magic_string: MagicStringOptions,
@@ -379,6 +389,7 @@ impl Default for Options {
             nesting: DEFAULT_NESTING,
             cyclomatic: DEFAULT_CYCLOMATIC,
             cognitive: DEFAULT_COGNITIVE,
+            complex_condition: DEFAULT_COMPLEX_CONDITION,
             parameter_count: DEFAULT_PARAMETER_COUNT,
             magic_number: MagicNumberOptions::default(),
             magic_string: MagicStringOptions::default(),

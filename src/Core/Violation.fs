@@ -48,6 +48,8 @@ type ViolationType =
     | NestedConditional
     // Branches chosen by the type of a value.
     | TypeDispatch
+    // One boolean expression that combines more operators than a reader can hold at once.
+    | ComplexCondition
 
 /// A single source line's severity weight, used to paint a progressive heatmap across a function body.
 ///
@@ -92,6 +94,7 @@ let violationTypeName =
     | ImpedanceMismatch -> "impedance-mismatch"
     | NestedConditional -> "nested-conditional"
     | TypeDispatch -> "type-dispatch"
+    | ComplexCondition -> "complex-condition"
 
 /// Every finding type, in the order the rules were added.
 let allViolationTypes =
@@ -115,6 +118,7 @@ let allViolationTypes =
         ImpedanceMismatch
         NestedConditional
         TypeDispatch
+        ComplexCondition
     ]
 
 /// Read a finding type from its public report name; None for any other text.
@@ -144,6 +148,7 @@ let violationRuleName =
     | ImpedanceMismatch -> "ImpedanceMismatch"
     | NestedConditional -> "NestedConditional"
     | TypeDispatch -> "TypeDispatch"
+    | ComplexCondition -> "ComplexCondition"
 
 /// Display the oversized block rule's title while preserving its public wire identity.
 let violationDisplayName kind =
@@ -176,6 +181,7 @@ let violationRuleId =
     | ImpedanceMismatch -> "ESA020"
     | NestedConditional -> "ESA021"
     | TypeDispatch -> "ESA022"
+    | ComplexCondition -> "ESA023"
 
 /// Canonical documentation for each user-facing analyzer rule.
 ///
@@ -215,6 +221,8 @@ let violationHelpUri =
         "https://github.com/cardamomcode/energy-state-analyzer/tree/main/docs/detectors/nested-conditional.md"
     | TypeDispatch ->
         "https://github.com/cardamomcode/energy-state-analyzer/tree/main/docs/detectors/type-dispatch.md"
+    | ComplexCondition ->
+        "https://github.com/cardamomcode/energy-state-analyzer/tree/main/docs/detectors/complex-condition.md"
 
 /// Render a severity as the stable lowercase name used in JSON reports.
 let severityName =

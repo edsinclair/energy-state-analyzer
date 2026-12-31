@@ -189,6 +189,7 @@ Each detector has its own page with examples, rationale, and known limitations. 
 | [Impedance mismatch](docs/detectors/impedance-mismatch.md) | A function that a file defines and whose callers in that file adapt to it in the same way, before the call or after it. Opt-in: `--enable impedance-mismatch` |
 | [Nested conditional](docs/detectors/nested-conditional.md) | A conditional inside another, or an `if` that only filters an iteration. Ruby only |
 | [Type dispatch](docs/detectors/type-dispatch.md) | A `case` or `if` chain that picks a branch by type. Ruby only |
+| [Complex condition](docs/detectors/complex-condition.md) | One boolean expression that combines more `&&` or `\|\|` operators than a reader can hold at once |
 
 ## The idea behind it
 

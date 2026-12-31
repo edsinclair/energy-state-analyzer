@@ -135,6 +135,9 @@ let tests =
                             SyntaxError
                             OversizedBlock
                             ImpedanceMismatch
+                            NestedConditional
+                            TypeDispatch
+                            ComplexCondition
                         ]
                         |> List.map violationRuleId
 
@@ -159,6 +162,9 @@ let tests =
                                 "ESA018"
                                 "ESA019"
                                 "ESA020"
+                                "ESA021"
+                                "ESA022"
+                                "ESA023"
                             ])
 
                     assertThat (ids |> Set.ofList |> Set.count) (isEqualTo ids.Length)
@@ -185,6 +191,9 @@ let tests =
                             ParseDontValidate, "parse-dont-validate.md"
                             SyntaxError, "syntax-errors.md"
                             ImpedanceMismatch, "impedance-mismatch.md"
+                            NestedConditional, "nested-conditional.md"
+                            TypeDispatch, "type-dispatch.md"
+                            ComplexCondition, "complex-condition.md"
                         ]
 
                     documentation

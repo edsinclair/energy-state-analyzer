@@ -70,6 +70,7 @@ let private rootSchema =
             "cyclomaticComplexity", thresholdPair
             "cognitiveComplexity", thresholdPair
             "parameterCount", thresholdPair
+            "complexCondition", thresholdPair
             "coherence",
             Section
                 [

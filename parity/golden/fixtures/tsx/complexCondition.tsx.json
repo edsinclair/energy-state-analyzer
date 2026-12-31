@@ -1,0 +1,38 @@
+{
+  "filePath": "tsx/complexCondition.tsx",
+  "score": 6,
+  "counts": {
+    "low": 2,
+    "medium": 1,
+    "high": 0
+  },
+  "byType": {
+    "complex-condition": 3
+  },
+  "violations": [
+    {
+      "line": 13,
+      "column": 11,
+      "type": "complex-condition",
+      "severity": "low",
+      "message": "Complex condition: 4 boolean operators (&&) join 5 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
+      "hotspots": []
+    },
+    {
+      "line": 18,
+      "column": 11,
+      "type": "complex-condition",
+      "severity": "medium",
+      "message": "Complex condition: 3 boolean operators (&& and ||) join 4 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
+      "hotspots": []
+    },
+    {
+      "line": 28,
+      "column": 25,
+      "type": "complex-condition",
+      "severity": "low",
+      "message": "Complex condition: 4 boolean operators (&&) join 5 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
+      "hotspots": []
+    }
+  ]
+}

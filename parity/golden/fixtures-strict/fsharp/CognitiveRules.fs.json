@@ -1,13 +1,14 @@
 {
   "filePath": "fsharp/CognitiveRules.fs",
-  "score": 418,
+  "score": 422,
   "counts": {
     "low": 0,
-    "medium": 55,
+    "medium": 56,
     "high": 22
   },
   "byType": {
     "cognitive": 17,
+    "complex-condition": 1,
     "complexity": 16,
     "nesting": 6,
     "parameters": 19,
@@ -164,6 +165,14 @@
       "type": "primitive-obsession",
       "severity": "medium",
       "message": "Boolean blindness: this signature takes 3 boolean parameters (ready, enabled, urgent), adjacent or not — a call site like f(true, false, ...) doesn't say which flag is which, and combinations invalid in this domain still type-check. Consider a discriminated union for the valid combinations instead of independent booleans.",
+      "hotspots": []
+    },
+    {
+      "line": 9,
+      "column": 61,
+      "type": "complex-condition",
+      "severity": "medium",
+      "message": "Complex condition: 3 boolean operators (&& and ||) join 4 operands in one expression. Consider naming its parts or splitting the check into smaller conditions.",
       "hotspots": []
     },
     {

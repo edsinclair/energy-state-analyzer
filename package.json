@@ -295,6 +295,11 @@
           "default": true,
           "description": "Whether to flag branches chosen by the type of a value (Ruby)."
         },
+        "energyStateAnalyzer.complexCondition.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to flag one boolean expression that combines more && or || operators than a reader can hold at once. Thresholds are set in .esaconfig.json."
+        },
         "energyStateAnalyzer.impedanceMismatch.enabled": {
           "type": "boolean",
           "default": false,

@@ -26,6 +26,14 @@
               "helpUri": "https://github.com/cardamomcode/energy-state-analyzer/tree/main/docs/detectors/file-coherence.md"
             },
             {
+              "id": "ESA023",
+              "name": "ComplexCondition",
+              "shortDescription": {
+                "text": "Energy State Analyzer complex-condition finding"
+              },
+              "helpUri": "https://github.com/cardamomcode/energy-state-analyzer/tree/main/docs/detectors/complex-condition.md"
+            },
+            {
               "id": "ESA002",
               "name": "Complexity",
               "shortDescription": {
@@ -2234,6 +2242,30 @@
           ],
           "properties": {
             "energyStateSeverity": "high",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA023",
+          "level": "warning",
+          "message": {
+            "text": "Complex condition: 3 boolean operators (&& and ||) join 4 operands in one expression. Consider naming its parts or splitting the check into smaller conditions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/cognitive_rules.py"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "medium",
             "hotspots": []
           }
         },
@@ -11138,6 +11170,174 @@
           ],
           "properties": {
             "energyStateSeverity": "medium",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA009",
+          "level": "note",
+          "message": {
+            "text": "Stringly-typed control flow: 'character' is compared against 5 distinct string literals (a, b, c, d, …). Consider an Enum or Literal type to catch typos and get exhaustiveness checking."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/complex_condition.py"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA023",
+          "level": "note",
+          "message": {
+            "text": "Complex condition: 4 boolean operators (&&) join 5 operands in one expression. Consider naming its parts or splitting the check into smaller conditions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/complex_condition.py"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA023",
+          "level": "warning",
+          "message": {
+            "text": "Complex condition: 3 boolean operators (&& and ||) join 4 operands in one expression. Consider naming its parts or splitting the check into smaller conditions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/complex_condition.py"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "medium",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA023",
+          "level": "warning",
+          "message": {
+            "text": "Complex condition: 3 boolean operators (&& and ||) join 4 operands in one expression. Consider naming its parts or splitting the check into smaller conditions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/complex_condition.py"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "medium",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA023",
+          "level": "note",
+          "message": {
+            "text": "Complex condition: 4 boolean operators (&&) join 5 operands in one expression. Consider naming its parts or splitting the check into smaller conditions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/complex_condition.py"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA023",
+          "level": "note",
+          "message": {
+            "text": "Complex condition: 4 boolean operators (&&) join 5 operands in one expression. Consider naming its parts or splitting the check into smaller conditions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/complex_condition.py"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
+            "hotspots": []
+          }
+        },
+        {
+          "ruleId": "ESA023",
+          "level": "note",
+          "message": {
+            "text": "Complex condition: 4 boolean operators (||) join 5 operands in one expression. Consider naming its parts or splitting the check into smaller conditions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/complex_condition.py"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "energyStateSeverity": "low",
             "hotspots": []
           }
         },

@@ -54,6 +54,7 @@ const ROOT: Entry = Entry::Section(&[
     (CYCLOMATIC_KEY, THRESHOLD_PAIR),
     (COGNITIVE_KEY, THRESHOLD_PAIR),
     (PARAMETER_COUNT_KEY, THRESHOLD_PAIR),
+    (COMPLEX_CONDITION_KEY, THRESHOLD_PAIR),
     (
         COHERENCE_KEY,
         Entry::Section(&[
@@ -106,6 +107,7 @@ const ROOT: Entry = Entry::Section(&[
 const NESTING_KEY: &str = "nesting";
 const CYCLOMATIC_KEY: &str = "cyclomaticComplexity";
 const COGNITIVE_KEY: &str = "cognitiveComplexity";
+const COMPLEX_CONDITION_KEY: &str = "complexCondition";
 const PARAMETER_COUNT_KEY: &str = "parameterCount";
 const MAGIC_NUMBER_KEY: &str = "magicNumber";
 const MAGIC_STRING_KEY: &str = "magicString";
@@ -260,6 +262,7 @@ pub fn options_from(document: &Value) -> Result<Options, Vec<String>> {
         nesting: thresholds(NESTING_KEY, defaults.nesting),
         cyclomatic: thresholds(CYCLOMATIC_KEY, defaults.cyclomatic),
         cognitive: thresholds(COGNITIVE_KEY, defaults.cognitive),
+        complex_condition: thresholds(COMPLEX_CONDITION_KEY, defaults.complex_condition),
         parameter_count: thresholds(PARAMETER_COUNT_KEY, defaults.parameter_count),
         magic_number: defaults.magic_number.clone().allowing(allowed_numbers),
         match_min_branches: sections
@@ -563,7 +566,7 @@ mod tests {
                 "\"nesting.mediumThreshold\" must be an integer",
                 "\"nesting.highThreshold\" must be an integer",
                 "unknown key \"nesting.depth\" (expected one of: mediumThreshold, highThreshold)",
-                "unknown key \"nestng\" (expected one of: $schema, extends, nesting, cyclomaticComplexity, cognitiveComplexity, parameterCount, coherence, matchOpportunity, oversizedBlock, impedanceMismatch, magicNumber, magicString)",
+                "unknown key \"nestng\" (expected one of: $schema, extends, nesting, cyclomaticComplexity, cognitiveComplexity, parameterCount, complexCondition, coherence, matchOpportunity, oversizedBlock, impedanceMismatch, magicNumber, magicString)",
                 "\"magicNumber.allowlist\" must be an array of numbers",
                 "\"oversizedBlock\" must be an object",
             ]

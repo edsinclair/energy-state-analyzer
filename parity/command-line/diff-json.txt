@@ -5,8 +5,8 @@ exit code 0
 [
   {
     "filePath": "python/cognitive_rules.py",
-    "baseScore": 8,
-    "headScore": 8,
+    "baseScore": 12,
+    "headScore": 12,
     "delta": 0,
     "status": "unchanged"
   }

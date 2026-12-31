@@ -135,6 +135,8 @@ The CLI exits `2`. The editor shows the message as a notification and displays n
 | `impedanceMismatch` | `minShare` | `0.75` | Share of a function's calls in the file, from 0 to 1, that must make that adaptation. |
 | `parameterCount` | `mediumThreshold` | `5` | Parameter count above which a function is flagged for parameter explosion as medium energy. |
 | `parameterCount` | `highThreshold` | `8` | Parameter count above which a parameter-explosion violation is flagged as high energy instead of medium. |
+| `complexCondition` | `mediumThreshold` | `3` | Weighted operator count above which one boolean expression is flagged as a complex condition. The weight is the operators of the expression plus one when it mixes the two operators, so a mixed expression is reported one operator earlier than a run of one operator. |
+| `complexCondition` | `highThreshold` | `7` | Weighted operator count above which a complex-condition violation reaches its top severity: high for a mixed expression, medium for a single-operator run. |
 | `magicNumber` | `allowlist` | `[0, 1, -1, 2]` | Additional numeric literals to exempt alongside the structural values (see below). The `enabled` toggle stays in VS Code settings. |
 | `magicString` | `minDuplicates` | `2` | Times the same string literal must recur at a decision point before it's flagged. |
 | `magicString` | `allowlist` | `["", "utf-8", "__main__"]` | String literals never flagged as magic strings, regardless of context. The `enabled` toggle stays in VS Code settings. |

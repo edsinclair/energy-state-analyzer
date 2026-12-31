@@ -45,6 +45,7 @@ let switchNames =
         "impedanceMismatch"
         "nestedConditional"
         "typeDispatch"
+        "complexCondition"
         "magicNumber"
         "magicString"
     ]
