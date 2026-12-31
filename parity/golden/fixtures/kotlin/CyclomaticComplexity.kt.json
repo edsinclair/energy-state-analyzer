@@ -1,17 +1,16 @@
 {
   "filePath": "kotlin/CyclomaticComplexity.kt",
-  "score": 195,
+  "score": 44,
   "counts": {
     "low": 27,
-    "medium": 6,
-    "high": 16
+    "medium": 2,
+    "high": 1
   },
   "byType": {
     "cognitive": 1,
     "complexity": 2,
     "magic": 23,
     "match-opportunity": 2,
-    "nesting": 19,
     "primitive-obsession": 2
   },
   "violations": [
@@ -429,158 +428,6 @@
           "weight": 16
         }
       ]
-    },
-    {
-      "line": 18,
-      "column": 11,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 20,
-      "column": 11,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 5. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 22,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 6. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 24,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 7. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 26,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 8. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 28,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 9. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 30,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 10. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 46,
-      "column": 11,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 48,
-      "column": 11,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 5. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 50,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 6. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 52,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 7. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 54,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 8. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 56,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 9. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 58,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 10. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 60,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 11. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 62,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 12. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 64,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 13. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 66,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 14. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 68,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 15. Consider extracting the innermost block into a named function.",
-      "hotspots": []
     }
   ]
 }

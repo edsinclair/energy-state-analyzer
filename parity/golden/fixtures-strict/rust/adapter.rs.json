@@ -1,10 +1,10 @@
 {
   "filePath": "rust/adapter.rs",
-  "score": 350,
+  "score": 337,
   "counts": {
     "low": 29,
-    "medium": 42,
-    "high": 17
+    "medium": 41,
+    "high": 16
   },
   "byType": {
     "cognitive": 11,
@@ -13,7 +13,7 @@
     "logical-control-flow": 1,
     "magic": 26,
     "match-opportunity": 1,
-    "nesting": 9,
+    "nesting": 7,
     "opaque-boolean": 1,
     "parameters": 16,
     "primitive-obsession": 13
@@ -985,22 +985,6 @@
       "type": "nesting",
       "severity": "high",
       "message": "Excessive nesting depth: 5. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 91,
-      "column": 9,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 92,
-      "column": 9,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 2. Consider extracting the innermost block into a named function.",
       "hotspots": []
     }
   ]

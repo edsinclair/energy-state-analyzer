@@ -25,7 +25,7 @@
 | cpp/coherence/type_cohesive.cpp | 0 | 0 | 0 | 0 |
 | cpp/coherence/unrelated_classes.cpp | 4 | 0 | 1 | 0 |
 | cpp/cyclomatic_branches.cpp | 0 | 0 | 0 | 0 |
-| cpp/cyclomatic_complexity.cpp | 193 | 16 | 6 | 25 |
+| cpp/cyclomatic_complexity.cpp | 42 | 1 | 2 | 25 |
 | cpp/flag_argument.cpp | 3 | 0 | 0 | 3 |
 | cpp/flat_arms.cpp | 4 | 0 | 1 | 0 |
 | cpp/impedance_mismatch.cpp | 12 | 0 | 3 | 0 |
@@ -35,7 +35,7 @@
 | cpp/magic_number.cpp | 4 | 0 | 0 | 4 |
 | cpp/magic_string.cpp | 12 | 0 | 2 | 4 |
 | cpp/match_opportunity.cpp | 17 | 0 | 0 | 17 |
-| cpp/nesting.cpp | 106 | 4 | 12 | 22 |
+| cpp/nesting.cpp | 80 | 2 | 10 | 22 |
 | cpp/opaque_boolean.cpp | 3 | 0 | 0 | 3 |
 | cpp/oversized_block.cpp | 17 | 0 | 3 | 5 |
 | cpp/parameter_count.cpp | 69 | 1 | 15 | 0 |
@@ -48,7 +48,7 @@
 | csharp/AnonymousCallables.cs | 0 | 0 | 0 | 0 |
 | csharp/CognitiveComplexity.cs | 53 | 2 | 7 | 7 |
 | csharp/CognitiveRules.cs | 96 | 0 | 24 | 0 |
-| csharp/CyclomaticComplexity.cs | 193 | 16 | 6 | 25 |
+| csharp/CyclomaticComplexity.cs | 42 | 1 | 2 | 25 |
 | csharp/FlagArgument.cs | 12 | 1 | 0 | 3 |
 | csharp/FlatArms.cs | 4 | 0 | 1 | 0 |
 | csharp/ImpedanceMismatch.cs | 12 | 0 | 3 | 0 |
@@ -59,7 +59,7 @@
 | csharp/MagicNumberSpellings.cs | 6 | 0 | 0 | 6 |
 | csharp/MagicString.cs | 30 | 1 | 4 | 5 |
 | csharp/MatchOpportunity.cs | 20 | 1 | 0 | 11 |
-| csharp/Nesting.cs | 115 | 5 | 12 | 22 |
+| csharp/Nesting.cs | 89 | 3 | 10 | 22 |
 | csharp/OpaqueBoolean.cs | 3 | 0 | 0 | 3 |
 | csharp/OversizedBlock.cs | 22 | 0 | 4 | 6 |
 | csharp/ParameterCount.cs | 69 | 1 | 15 | 0 |
@@ -97,7 +97,7 @@
 | fsharp/MagicString.fs | 26 | 0 | 5 | 6 |
 | fsharp/MatchFallback.fs | 1 | 0 | 0 | 1 |
 | fsharp/MatchOpportunity.fs | 12 | 0 | 0 | 12 |
-| fsharp/Nesting.fs | 80 | 2 | 8 | 30 |
+| fsharp/Nesting.fs | 72 | 2 | 6 | 30 |
 | fsharp/OpaqueBoolean.fs | 6 | 0 | 0 | 6 |
 | fsharp/OversizedBlock.fs | 19 | 0 | 3 | 7 |
 | fsharp/ParameterCount.fs | 93 | 1 | 21 | 0 |
@@ -116,7 +116,7 @@
 | fsharp/coherence/TypeCohesive.fs | 0 | 0 | 0 | 0 |
 | javascript/index.mjs | 0 | 0 | 0 | 0 |
 | javascript/loader.cjs | 0 | 0 | 0 | 0 |
-| javascript/nesting.js | 53 | 2 | 5 | 15 |
+| javascript/nesting.js | 27 | 0 | 3 | 15 |
 | javascript/panel.jsx | 4 | 0 | 1 | 0 |
 | javascript/rules.js | 19 | 0 | 3 | 7 |
 | kotlin/AnonymousCallableAnalysis.kt | 194 | 5 | 25 | 49 |
@@ -125,7 +125,7 @@
 | kotlin/CognitiveComplexity.kt | 53 | 2 | 7 | 7 |
 | kotlin/CognitiveRules.kt | 104 | 0 | 26 | 0 |
 | kotlin/CyclomaticBranches.kt | 0 | 0 | 0 | 0 |
-| kotlin/CyclomaticComplexity.kt | 195 | 16 | 6 | 27 |
+| kotlin/CyclomaticComplexity.kt | 44 | 1 | 2 | 27 |
 | kotlin/FlagArgument.kt | 3 | 0 | 0 | 3 |
 | kotlin/FlatArms.kt | 8 | 0 | 2 | 0 |
 | kotlin/ImpedanceMismatch.kt | 29 | 1 | 5 | 0 |
@@ -136,7 +136,7 @@
 | kotlin/MagicNumberSpellings.kt | 5 | 0 | 0 | 5 |
 | kotlin/MagicString.kt | 27 | 0 | 5 | 7 |
 | kotlin/MatchOpportunity.kt | 9 | 0 | 0 | 9 |
-| kotlin/Nesting.kt | 131 | 4 | 17 | 27 |
+| kotlin/Nesting.kt | 105 | 2 | 15 | 27 |
 | kotlin/OpaqueBoolean.kt | 3 | 0 | 0 | 3 |
 | kotlin/OversizedBlock.kt | 18 | 0 | 3 | 6 |
 | kotlin/ParameterCount.kt | 69 | 1 | 15 | 0 |
@@ -275,7 +275,7 @@
 | rust/magic_string.rs | 19 | 0 | 3 | 7 |
 | rust/magic_string_spellings.rs | 4 | 0 | 0 | 4 |
 | rust/nested_imports.rs | 0 | 0 | 0 | 0 |
-| rust/nesting.rs | 53 | 2 | 5 | 15 |
+| rust/nesting.rs | 27 | 0 | 3 | 15 |
 | rust/oversized_block.rs | 18 | 1 | 1 | 5 |
 | rust/parse_dont_validate.rs | 10 | 0 | 1 | 6 |
 | rust/primitive_obsession.rs | 16 | 0 | 4 | 0 |
@@ -309,7 +309,7 @@
 | typescript/coherence/typeOnlyRequire/index.ts | 4 | 0 | 1 | 0 |
 | typescript/coherence/unrelatedClasses.ts | 4 | 0 | 1 | 0 |
 | typescript/cyclomaticBranches.ts | 0 | 0 | 0 | 0 |
-| typescript/cyclomaticComplexity.ts | 195 | 16 | 6 | 27 |
+| typescript/cyclomaticComplexity.ts | 44 | 1 | 2 | 27 |
 | typescript/flagArgument.ts | 3 | 0 | 0 | 3 |
 | typescript/flatArms.ts | 4 | 0 | 1 | 0 |
 | typescript/impedanceMismatch.ts | 32 | 1 | 5 | 3 |
@@ -321,11 +321,11 @@
 | typescript/magicString.ts | 27 | 0 | 5 | 7 |
 | typescript/magic_number_spellings.ts | 5 | 0 | 0 | 5 |
 | typescript/matchOpportunity.ts | 9 | 0 | 0 | 9 |
-| typescript/nesting.ts | 131 | 4 | 17 | 27 |
+| typescript/nesting.ts | 105 | 2 | 15 | 27 |
 | typescript/opaqueBoolean.ts | 3 | 0 | 0 | 3 |
 | typescript/oversizedBlock.ts | 18 | 0 | 3 | 6 |
 | typescript/parameterCount.ts | 69 | 1 | 15 | 0 |
 | typescript/parseDontValidate.ts | 58 | 0 | 11 | 14 |
 | typescript/primitiveObsession.ts | 19 | 0 | 4 | 3 |
 
-**Total score: 7799** (157 high, 956 medium, 2562 low)
+**Total score: 7031** (85 high, 926 medium, 2562 low)

@@ -18,6 +18,25 @@ def process(orders):
                         apply_discount(item)
 ```
 
+## How chains are counted
+
+A chain of conditions is one level, however many branches it has: `else if` in C++, C#, JavaScript,
+TypeScript, Kotlin and Rust, `elif` in Python and F#, `elsif` in Ruby, and `else if` in F#. Code in
+any branch is measured from the chain's own level, and a chain that sits too deep is reported once,
+at its first `if`.
+
+An `if` inside braces after `else` (`else { if (ready) { ... } }`) is a level of its own, and so is a
+loop, `switch`, or `try` directly after `else`.
+
+F# has no braces, so layout decides. An `if` on the same line as its `else`, as in
+`else (* note *) if`, continues the chain. So does an `if` on a later line that is indented no further
+than that `else` and the `if` it continues. An `if` indented on a later line under its own `else` is
+a level.
+
+The F# grammar reads only the first commented link of a chain reliably. From the second
+`else (* note *) if` on, a link may be read outside the chain, so nesting inside it can be counted
+too low.
+
 ## How this differs from cognitive complexity
 
 Both detectors account for nesting, but they answer different questions:

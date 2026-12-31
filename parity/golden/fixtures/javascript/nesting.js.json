@@ -1,17 +1,17 @@
 {
   "filePath": "javascript/nesting.js",
-  "score": 53,
+  "score": 27,
   "counts": {
     "low": 15,
-    "medium": 5,
-    "high": 2
+    "medium": 3,
+    "high": 0
   },
   "byType": {
     "cognitive": 1,
     "inversion": 1,
     "magic": 14,
     "match-opportunity": 1,
-    "nesting": 5
+    "nesting": 1
   },
   "violations": [
     {
@@ -182,38 +182,6 @@
           "weight": 5
         }
       ]
-    },
-    {
-      "line": 10,
-      "column": 15,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 12,
-      "column": 15,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 5. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 14,
-      "column": 15,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 6. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 16,
-      "column": 15,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 7. Consider extracting the innermost block into a named function.",
-      "hotspots": []
     },
     {
       "line": 36,

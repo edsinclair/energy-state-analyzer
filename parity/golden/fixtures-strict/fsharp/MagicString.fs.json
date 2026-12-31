@@ -1,16 +1,15 @@
 {
   "filePath": "fsharp/MagicString.fs",
-  "score": 126,
+  "score": 122,
   "counts": {
     "low": 6,
-    "medium": 30,
+    "medium": 29,
     "high": 0
   },
   "byType": {
     "cognitive": 8,
     "complexity": 6,
     "magic": 6,
-    "nesting": 1,
     "parameters": 10,
     "primitive-obsession": 5
   },
@@ -376,14 +375,6 @@
           "weight": 1
         }
       ]
-    },
-    {
-      "line": 8,
-      "column": 4,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
     }
   ]
 }

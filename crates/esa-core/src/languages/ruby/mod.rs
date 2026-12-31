@@ -142,6 +142,7 @@ pub static ADAPTER: LanguageAdapter = LanguageAdapter {
         control_flow::BRACE_BLOCK,
         control_flow::DO_BLOCK,
     ],
+    is_else_if: |_| false,
     decision_kinds: &[
         control_flow::IF,
         control_flow::UNLESS,

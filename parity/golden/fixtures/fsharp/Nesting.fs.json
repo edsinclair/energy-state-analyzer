@@ -1,16 +1,16 @@
 {
   "filePath": "fsharp/Nesting.fs",
-  "score": 80,
+  "score": 72,
   "counts": {
     "low": 30,
-    "medium": 8,
+    "medium": 6,
     "high": 2
   },
   "byType": {
     "cognitive": 2,
     "magic": 25,
     "match-opportunity": 4,
-    "nesting": 8,
+    "nesting": 6,
     "oversized-block": 1
   },
   "violations": [
@@ -406,22 +406,6 @@
       "type": "nesting",
       "severity": "medium",
       "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 114,
-      "column": 8,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 117,
-      "column": 8,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 5. Consider extracting the innermost block into a named function.",
       "hotspots": []
     },
     {

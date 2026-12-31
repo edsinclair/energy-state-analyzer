@@ -92,11 +92,16 @@ fn after_else(node: Node<'_>) -> Option<Node<'_>> {
 ///
 /// invariant: decided by position alone — an `if` inside braces after `else` is genuine nesting,
 /// not an else-if, however little else the braces hold.
-fn is_else_if(node: Node) -> bool {
+fn follows_else(node: Node) -> bool {
     node.parent().is_some_and(|parent| {
         parent.kind_name() == ELSE_CLAUSE
             || (is_conditional(parent) && after_else(parent) == Some(node))
     })
+}
+
+/// Whether a node is the `if` of an `else if`, which continues its chain.
+pub fn is_else_if(node: Node) -> bool {
+    is_conditional(node) && follows_else(node)
 }
 
 /// The children of a control structure that are its bodies, whether spelled as blocks or as single
@@ -129,11 +134,8 @@ fn nested_children(node: Node<'_>) -> Vec<Node<'_>> {
         }
     };
 
-    let continues = |child: Node| {
-        child.kind_name() == ELSE_CLAUSE
-            || is_elif(child)
-            || (is_conditional(child) && is_else_if(child))
-    };
+    let continues =
+        |child: Node| child.kind_name() == ELSE_CLAUSE || is_elif(child) || is_else_if(child);
     bodies
         .into_iter()
         .filter(|child| !continues(*child))
@@ -221,7 +223,7 @@ fn flow<'tree>(
     use CognitiveStructure::Flow;
 
     let kind = node.kind_name();
-    if is_elif(node) || (is_conditional(node) && is_else_if(node)) {
+    if is_elif(node) || is_else_if(node) {
         Some(Flow(Hybrid, nested_children(node)))
     } else if decisions.contains(&kind) || is_catch_rule(node) {
         Some(Flow(Structural, nested_children(node)))

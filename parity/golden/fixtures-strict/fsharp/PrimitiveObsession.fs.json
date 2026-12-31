@@ -1,9 +1,9 @@
 {
   "filePath": "fsharp/PrimitiveObsession.fs",
-  "score": 199,
+  "score": 183,
   "counts": {
     "low": 14,
-    "medium": 35,
+    "medium": 31,
     "high": 5
   },
   "byType": {
@@ -11,7 +11,6 @@
     "complexity": 8,
     "magic": 9,
     "match-opportunity": 2,
-    "nesting": 4,
     "parameters": 15,
     "primitive-obsession": 7
   },
@@ -580,38 +579,6 @@
           "weight": 3
         }
       ]
-    },
-    {
-      "line": 18,
-      "column": 4,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 19,
-      "column": 4,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 42,
-      "column": 4,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 43,
-      "column": 4,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
     }
   ]
 }

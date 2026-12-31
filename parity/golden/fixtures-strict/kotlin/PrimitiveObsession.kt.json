@@ -1,17 +1,16 @@
 {
   "filePath": "kotlin/PrimitiveObsession.kt",
-  "score": 115,
+  "score": 102,
   "counts": {
     "low": 3,
-    "medium": 19,
-    "high": 4
+    "medium": 18,
+    "high": 3
   },
   "byType": {
     "cognitive": 4,
     "complexity": 4,
     "magic": 1,
     "match-opportunity": 1,
-    "nesting": 2,
     "parameters": 9,
     "primitive-obsession": 5
   },
@@ -283,22 +282,6 @@
           "weight": 3
         }
       ]
-    },
-    {
-      "line": 14,
-      "column": 11,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 16,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 2. Consider extracting the innermost block into a named function.",
-      "hotspots": []
     }
   ]
 }

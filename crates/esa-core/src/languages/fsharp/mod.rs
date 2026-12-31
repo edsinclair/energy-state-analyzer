@@ -21,8 +21,8 @@ use self::arguments::{
     result_says_nothing,
 };
 use self::control_flow::{
-    ARM_SYNTAX, CONTROL_KINDS, IF_EXPRESSION, boolean_operator, cognitive_structure, dispatch,
-    else_if_branches,
+    ARM_SYNTAX, CONTROL_KINDS, IF_EXPRESSION, NESTING_KINDS, boolean_operator, cognitive_structure,
+    dispatch, else_if_branches, is_else_if,
 };
 use self::declarations::{
     FUNCTION_DEFINITION, callable_views, function_heads, import_info, is_function_definition,
@@ -170,7 +170,8 @@ pub static ADAPTER: LanguageAdapter = LanguageAdapter {
     nested_conditional: |_, _, _| None,
     type_dispatch: |_, _| None,
     flat_nesting_kinds: |_| &[],
-    nesting_control_kinds: &CONTROL_KINDS,
+    nesting_control_kinds: &NESTING_KINDS,
+    is_else_if,
     decision_kinds: &CONTROL_KINDS,
     callable_views,
     is_function_definition,

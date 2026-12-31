@@ -1,16 +1,15 @@
 {
   "filePath": "cpp/primitive_obsession.cpp",
-  "score": 143,
+  "score": 130,
   "counts": {
     "low": 2,
-    "medium": 24,
-    "high": 5
+    "medium": 23,
+    "high": 4
   },
   "byType": {
     "cognitive": 5,
     "complexity": 5,
     "magic": 1,
-    "nesting": 2,
     "parameters": 11,
     "primitive-obsession": 7
   },
@@ -328,22 +327,6 @@
           "weight": 1
         }
       ]
-    },
-    {
-      "line": 19,
-      "column": 11,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 21,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 2. Consider extracting the innermost block into a named function.",
-      "hotspots": []
     }
   ]
 }

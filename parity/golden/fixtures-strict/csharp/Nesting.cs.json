@@ -1,10 +1,10 @@
 {
   "filePath": "csharp/Nesting.cs",
-  "score": 373,
+  "score": 319,
   "counts": {
     "low": 22,
     "medium": 18,
-    "high": 31
+    "high": 25
   },
   "byType": {
     "cognitive": 6,
@@ -13,7 +13,7 @@
     "inversion": 4,
     "magic": 21,
     "match-opportunity": 1,
-    "nesting": 26,
+    "nesting": 20,
     "parameters": 6
   },
   "violations": [
@@ -783,54 +783,6 @@
       "type": "nesting",
       "severity": "medium",
       "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 51,
-      "column": 17,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 2. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 55,
-      "column": 17,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 3. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 59,
-      "column": 17,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 63,
-      "column": 17,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 5. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 67,
-      "column": 17,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 6. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 71,
-      "column": 17,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 7. Consider extracting the innermost block into a named function.",
       "hotspots": []
     },
     {

@@ -1,10 +1,10 @@
 {
   "filePath": "rust/nesting.rs",
-  "score": 152,
+  "score": 98,
   "counts": {
     "low": 15,
     "medium": 5,
-    "high": 13
+    "high": 7
   },
   "byType": {
     "cognitive": 2,
@@ -12,7 +12,7 @@
     "inversion": 1,
     "magic": 14,
     "match-opportunity": 1,
-    "nesting": 11,
+    "nesting": 5,
     "parameters": 2
   },
   "violations": [
@@ -318,54 +318,6 @@
       "type": "nesting",
       "severity": "medium",
       "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 6,
-      "column": 15,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 2. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 8,
-      "column": 15,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 3. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 10,
-      "column": 15,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 12,
-      "column": 15,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 5. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 14,
-      "column": 15,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 6. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 16,
-      "column": 15,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 7. Consider extracting the innermost block into a named function.",
       "hotspots": []
     },
     {

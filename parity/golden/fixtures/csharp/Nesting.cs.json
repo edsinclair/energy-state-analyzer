@@ -1,10 +1,10 @@
 {
   "filePath": "csharp/Nesting.cs",
-  "score": 115,
+  "score": 89,
   "counts": {
     "low": 22,
-    "medium": 12,
-    "high": 5
+    "medium": 10,
+    "high": 3
   },
   "byType": {
     "cognitive": 2,
@@ -12,7 +12,7 @@
     "inversion": 4,
     "magic": 21,
     "match-opportunity": 1,
-    "nesting": 10
+    "nesting": 6
   },
   "violations": [
     {
@@ -347,38 +347,6 @@
       "type": "nesting",
       "severity": "medium",
       "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 59,
-      "column": 17,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 63,
-      "column": 17,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 5. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 67,
-      "column": 17,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 6. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 71,
-      "column": 17,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 7. Consider extracting the innermost block into a named function.",
       "hotspots": []
     },
     {

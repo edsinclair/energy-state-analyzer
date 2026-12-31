@@ -1,15 +1,15 @@
 {
   "filePath": "fsharp/CognitiveRules.fs",
-  "score": 431,
+  "score": 418,
   "counts": {
     "low": 0,
-    "medium": 56,
-    "high": 23
+    "medium": 55,
+    "high": 22
   },
   "byType": {
     "cognitive": 17,
     "complexity": 16,
-    "nesting": 8,
+    "nesting": 6,
     "parameters": 19,
     "primitive-obsession": 19
   },
@@ -860,27 +860,11 @@
       ]
     },
     {
-      "line": 23,
-      "column": 4,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
       "line": 29,
       "column": 8,
       "type": "nesting",
       "severity": "medium",
       "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 31,
-      "column": 8,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 2. Consider extracting the innermost block into a named function.",
       "hotspots": []
     },
     {

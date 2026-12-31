@@ -1,10 +1,10 @@
 {
   "filePath": "kotlin/Nesting.kt",
-  "score": 531,
+  "score": 477,
   "counts": {
     "low": 27,
     "medium": 27,
-    "high": 44
+    "high": 38
   },
   "byType": {
     "cognitive": 9,
@@ -12,7 +12,7 @@
     "inversion": 7,
     "magic": 26,
     "match-opportunity": 1,
-    "nesting": 37,
+    "nesting": 31,
     "parameters": 9
   },
   "violations": [
@@ -1116,54 +1116,6 @@
       "type": "nesting",
       "severity": "medium",
       "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 129,
-      "column": 15,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 2. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 131,
-      "column": 15,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 3. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 133,
-      "column": 15,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 135,
-      "column": 15,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 5. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 137,
-      "column": 15,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 6. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 139,
-      "column": 15,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 7. Consider extracting the innermost block into a named function.",
       "hotspots": []
     },
     {

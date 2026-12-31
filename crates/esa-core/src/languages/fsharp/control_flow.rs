@@ -6,7 +6,7 @@
 use esa_grammars::{Node, NodeKind, ParsedSource};
 
 use super::expressions::{INFIX_EXPRESSION, MATCH_EXPRESSION, operator_of};
-use crate::languages::cognitive_syntax::classify;
+use crate::languages::cognitive_syntax::{self, classify};
 
 use crate::languages::{Arm, ArmSyntax, BooleanOperator, CognitiveStructure, Dispatch};
 use crate::traversal::{children, named_children};
@@ -21,8 +21,7 @@ const RULE: &str = "rule";
 const WILDCARD_PATTERN: &str = "wildcard_pattern";
 const IDENTIFIER_PATTERN: &str = "identifier_pattern";
 
-/// Every construct that branches or nests. A `try` nests and is a decision for cyclomatic
-/// complexity.
+/// The decisions for cyclomatic complexity, `elif` among them. A `try` is one.
 pub const CONTROL_KINDS: [&str; 6] = [
     IF_EXPRESSION,
     ELIF_EXPRESSION,
@@ -31,6 +30,38 @@ pub const CONTROL_KINDS: [&str; 6] = [
     TRY_EXPRESSION,
     MATCH_EXPRESSION,
 ];
+
+/// The constructs that open a level of nesting. An `elif` continues its chain and opens none.
+pub const NESTING_KINDS: [&str; 5] = [
+    IF_EXPRESSION,
+    FOR_EXPRESSION,
+    WHILE_EXPRESSION,
+    TRY_EXPRESSION,
+    MATCH_EXPRESSION,
+];
+
+/// Whether an `if` after `else` continues its chain.
+///
+/// decision: it does when it is on the line of that `else`, or on a later line and indented no
+/// further than both that `else` and the `if` it continues. An `if` indented under its own `else`
+/// is a level, unlike the position test the other languages share: the layout states a nested
+/// case, which takes more effort to read.
+pub fn is_else_if(node: Node) -> bool {
+    if !cognitive_syntax::is_else_if(node) {
+        return false;
+    }
+    node.parent().is_some_and(|parent| {
+        let start = node.start_position();
+        children(parent)
+            .into_iter()
+            .find(|child| child.kind_name() == "else")
+            .is_some_and(|keyword| {
+                let keyword = keyword.start_position();
+                let limit = keyword.column.min(parent.start_position().column);
+                keyword.row == start.row || start.column <= limit
+            })
+    })
+}
 
 pub fn boolean_operator(node: Node, parsed: &ParsedSource) -> Option<BooleanOperator> {
     if node.kind_name() != INFIX_EXPRESSION {

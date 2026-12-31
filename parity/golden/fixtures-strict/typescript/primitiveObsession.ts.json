@@ -1,17 +1,16 @@
 {
   "filePath": "typescript/primitiveObsession.ts",
-  "score": 119,
+  "score": 106,
   "counts": {
     "low": 3,
-    "medium": 20,
-    "high": 4
+    "medium": 19,
+    "high": 3
   },
   "byType": {
     "cognitive": 4,
     "complexity": 4,
     "magic": 1,
     "match-opportunity": 1,
-    "nesting": 2,
     "parameters": 10,
     "primitive-obsession": 5
   },
@@ -287,22 +286,6 @@
           "weight": 3
         }
       ]
-    },
-    {
-      "line": 14,
-      "column": 11,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 16,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 2. Consider extracting the innermost block into a named function.",
-      "hotspots": []
     }
   ]
 }

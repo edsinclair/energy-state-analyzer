@@ -1,17 +1,16 @@
 {
   "filePath": "typescript/matchOpportunity.ts",
-  "score": 104,
+  "score": 65,
   "counts": {
     "low": 9,
-    "medium": 8,
-    "high": 7
+    "medium": 5,
+    "high": 4
   },
   "byType": {
     "cognitive": 3,
     "complexity": 3,
     "magic": 7,
     "match-opportunity": 1,
-    "nesting": 6,
     "parameters": 3,
     "primitive-obsession": 1
   },
@@ -237,54 +236,6 @@
           "weight": 3
         }
       ]
-    },
-    {
-      "line": 4,
-      "column": 11,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 6,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 2. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 16,
-      "column": 11,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 18,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 2. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 28,
-      "column": 11,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 30,
-      "column": 11,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 2. Consider extracting the innermost block into a named function.",
-      "hotspots": []
     }
   ]
 }

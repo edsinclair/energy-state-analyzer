@@ -116,6 +116,7 @@ pub static ADAPTER: LanguageAdapter = LanguageAdapter {
     type_dispatch: |_, _| None,
     flat_nesting_kinds: |_| &[],
     nesting_control_kinds: &[CASE_EXPR, IF_EXPR, RECEIVE_EXPR, TRY_EXPR],
+    is_else_if: |_| false,
     decision_kinds: &[CASE_EXPR, IF_EXPR, RECEIVE_EXPR, CATCH_CLAUSE],
     callable_views,
     is_function_definition: |node| node.kind_name() == FUN_DECL,

@@ -1,16 +1,16 @@
 {
   "filePath": "csharp/Adapter.cs",
-  "score": 55,
+  "score": 46,
   "counts": {
     "low": 2,
     "medium": 2,
-    "high": 5
+    "high": 4
   },
   "byType": {
     "cognitive": 1,
     "complexity": 1,
     "magic": 1,
-    "nesting": 3,
+    "nesting": 2,
     "opaque-boolean": 1,
     "parameters": 2
   },
@@ -119,14 +119,6 @@
       "type": "nesting",
       "severity": "high",
       "message": "Excessive nesting depth: 2. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 19,
-      "column": 21,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 3. Consider extracting the innermost block into a named function.",
       "hotspots": []
     }
   ]

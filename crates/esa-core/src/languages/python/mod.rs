@@ -127,6 +127,7 @@ pub static ADAPTER: LanguageAdapter = LanguageAdapter {
         "try_statement",
         MATCH_STATEMENT,
     ],
+    is_else_if: |_| false,
     decision_kinds: &[
         IF_STATEMENT,
         ELIF_CLAUSE,

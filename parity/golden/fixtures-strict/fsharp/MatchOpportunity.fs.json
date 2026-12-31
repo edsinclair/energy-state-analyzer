@@ -1,9 +1,9 @@
 {
   "filePath": "fsharp/MatchOpportunity.fs",
-  "score": 117,
+  "score": 85,
   "counts": {
     "low": 12,
-    "medium": 15,
+    "medium": 7,
     "high": 5
   },
   "byType": {
@@ -11,7 +11,6 @@
     "complexity": 4,
     "magic": 8,
     "match-opportunity": 2,
-    "nesting": 8,
     "parameters": 4,
     "primitive-obsession": 2
   },
@@ -327,70 +326,6 @@
           "weight": 2
         }
       ]
-    },
-    {
-      "line": 5,
-      "column": 4,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 6,
-      "column": 4,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 12,
-      "column": 4,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 13,
-      "column": 4,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 19,
-      "column": 4,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 20,
-      "column": 4,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 26,
-      "column": 4,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 27,
-      "column": 4,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
     }
   ]
 }

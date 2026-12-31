@@ -362,6 +362,9 @@ pub struct LanguageAdapter {
     pub flat_nesting_kinds: fn(&str) -> &'static [&'static str],
     /// Node kinds that open one more level of control-flow nesting.
     pub nesting_control_kinds: &'static [&'static str],
+    /// Whether a node of a nesting kind is the `if` of an `else if`, which continues its chain
+    /// instead of nesting in it.
+    pub is_else_if: fn(Node) -> bool,
     /// Node kinds that are a decision for cyclomatic complexity, boolean operators excluded.
     pub decision_kinds: &'static [&'static str],
     /// The callables this node starts. Most nodes start none.

@@ -149,6 +149,7 @@ pub static ADAPTER: LanguageAdapter = LanguageAdapter {
         "try_expression",
         WHEN_EXPRESSION,
     ],
+    is_else_if: super::cognitive_syntax::is_else_if,
     decision_kinds: &[
         IF_EXPRESSION,
         FOR_STATEMENT,

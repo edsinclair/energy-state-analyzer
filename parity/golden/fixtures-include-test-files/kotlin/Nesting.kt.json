@@ -1,17 +1,17 @@
 {
   "filePath": "kotlin/Nesting.kt",
-  "score": 131,
+  "score": 105,
   "counts": {
     "low": 27,
-    "medium": 17,
-    "high": 4
+    "medium": 15,
+    "high": 2
   },
   "byType": {
     "cognitive": 2,
     "inversion": 7,
     "magic": 26,
     "match-opportunity": 1,
-    "nesting": 12
+    "nesting": 8
   },
   "violations": [
     {
@@ -418,38 +418,6 @@
       "type": "nesting",
       "severity": "medium",
       "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 133,
-      "column": 15,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 4. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 135,
-      "column": 15,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 5. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 137,
-      "column": 15,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 6. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 139,
-      "column": 15,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 7. Consider extracting the innermost block into a named function.",
       "hotspots": []
     },
     {

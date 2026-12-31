@@ -1,16 +1,16 @@
 {
   "filePath": "cpp/cognitive_rules.cpp",
-  "score": 468,
+  "score": 455,
   "counts": {
     "low": 0,
-    "medium": 63,
-    "high": 24
+    "medium": 62,
+    "high": 23
   },
   "byType": {
     "cognitive": 19,
     "complexity": 17,
     "inversion": 1,
-    "nesting": 10,
+    "nesting": 8,
     "parameters": 20,
     "primitive-obsession": 20
   },
@@ -944,27 +944,11 @@
       ]
     },
     {
-      "line": 32,
-      "column": 35,
-      "type": "nesting",
-      "severity": "medium",
-      "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
       "line": 37,
       "column": 19,
       "type": "nesting",
       "severity": "medium",
       "message": "Excessive nesting depth: 1. Consider extracting the innermost block into a named function.",
-      "hotspots": []
-    },
-    {
-      "line": 37,
-      "column": 50,
-      "type": "nesting",
-      "severity": "high",
-      "message": "Excessive nesting depth: 2. Consider extracting the innermost block into a named function.",
       "hotspots": []
     },
     {
