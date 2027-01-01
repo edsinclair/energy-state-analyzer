@@ -32,6 +32,7 @@ just parity-bless  # Rebuild the native analyzer and rewrite parity/golden/ from
 just command-line-parity # Check standard error, exit codes, and path arguments against parity/command-line/
 just wasm-parity   # Build the WebAssembly modules and check them against the native analyzer
 just wasi-parity   # Build the CLI as WebAssembly and check it against the recorded output
+just check-push    # Before a push: Rust checks, both parity checks, and the Markdown lint
 just pack          # Production bundle + .vsix
 just clean         # Generated outputs and packages
 ```
@@ -259,9 +260,9 @@ reset it back to `origin/main` and carry the work on a feature branch instead. T
 change reviewable through a PR and preserves ShipIt's release flow, which reads conventional
 commit subjects from merged PRs.
 
-Run `just format`, `just lint`, `just md-lint`, and `just analyze`. After changing Rust, run
-`just rust-check`, `just parity`, and `just command-line-parity`. After changing F#, run
-`just test`, which needs `npm run modules` once. CI runs the F# suites (`npm run test:extension`,
+Run `just format`, `just lint`, `just check-push`, and `just analyze`. `check-push` covers
+`just rust-check`, `just parity`, `just command-line-parity`, and `just md-lint`. After changing
+F#, run `just test`, which needs `npm run modules` once. CI runs the F# suites (`npm run test:extension`,
 and `npm run test:modules` where the modules are built) but not the Fantomas check. Triage every
 analyzer finding:
 

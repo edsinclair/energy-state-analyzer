@@ -111,6 +111,11 @@ rust-check:
     cargo clippy --all-targets -- -D warnings
     cargo test
 
+# Run the CI checks that need neither .NET nor the WebAssembly toolchain; run it before pushing.
+# CI also runs the F# suites and the WebAssembly checks. Local notes (*.local.md) are not linted.
+check-push: rust-check parity command-line-parity
+    npm run md-lint -- --ignore '**/*.local.md'
+
 # Format, lint, and unit-test the Zed extension, and build it for the target Zed builds it for.
 # Needs `rustup target add wasm32-wasip2`. The crate is not a member of the workspace.
 zed-check:
